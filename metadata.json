@@ -1,0 +1,8 @@
+{
+  "name": "RajTechBox.online",
+  "description": "Build Smarter. Test Faster. Explore Technology. Free browser-based developer tools, code formatters, minifiers, encoders, and programming utilities by RajToolBox Network.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
