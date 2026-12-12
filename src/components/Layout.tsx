@@ -1,5 +1,6 @@
 import { useEffect } from 'react';
 import { Outlet, useLocation } from 'react-router-dom';
+import { AdsterraSocialBar } from './ads/AdsterraUnits';
 import { Footer } from './Footer';
 import { Header } from './Header';
 
@@ -17,6 +18,7 @@ export function Layout() {
         <Outlet />
       </main>
       <Footer />
+      <AdsterraSocialBar />
     </div>
   );
 }

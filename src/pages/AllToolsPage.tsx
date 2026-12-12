@@ -5,6 +5,10 @@ import { Breadcrumbs } from '../components/Breadcrumbs';
 import { SearchBar } from '../components/SearchBar';
 import { SeoHead } from '../components/SeoHead';
 import { ToolCard } from '../components/ToolCard';
+import {
+  AdsterraBanner160x300,
+  AdsterraBanner320x50,
+} from '../components/ads/AdsterraUnits';
 import { getCategoriesWithCounts, searchCatalog, SITE_CONFIG } from '../data';
 import { useBookmarks } from '../hooks/useBookmarks';
 
@@ -191,44 +195,60 @@ export function AllToolsPage() {
           </div>
         </div>
 
-        {/* Results Grid */}
-        {visibleTools.length > 0 ? (
-          <>
-            <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-              {visibleTools.map((tool) => (
-                <ToolCard key={tool.slug} tool={tool} />
-              ))}
-            </div>
+        {/* Mobile-only 320x50 Banner */}
+        <div className="mt-6 flex justify-center md:hidden">
+          <AdsterraBanner320x50 />
+        </div>
 
-            {hasMore && (
-              <div className="mt-10 text-center">
+        {/* Results Grid + Desktop 160x300 Sidebar */}
+        <div className="mt-8 flex flex-col gap-6 xl:flex-row xl:items-start">
+          <div className="min-w-0 flex-1">
+            {visibleTools.length > 0 ? (
+              <>
+                <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+                  {visibleTools.map((tool) => (
+                    <ToolCard key={tool.slug} tool={tool} />
+                  ))}
+                </div>
+
+                {hasMore && (
+                  <div className="mt-10 text-center">
+                    <button
+                      type="button"
+                      onClick={() => setVisibleCount((prev) => prev + PAGE_SIZE)}
+                      className="rounded-full border border-slate-200 bg-white px-7 py-3 text-sm font-bold text-[#172554] shadow-xs transition hover:border-[#2563EB] hover:text-[#2563EB] dark:border-slate-700 dark:bg-[#0D1E38] dark:text-white dark:hover:border-[#06B6D4]"
+                    >
+                      Load More Tools ({filteredTools.length - visibleTools.length} remaining)
+                    </button>
+                  </div>
+                )}
+              </>
+            ) : (
+              <div className="rounded-2xl border border-slate-200 bg-white p-10 text-center dark:border-slate-800 dark:bg-[#0D1E38]">
+                <h2 className="text-lg font-bold text-[#172554] dark:text-white">No matching tools found</h2>
+                <p className="mt-1.5 text-sm text-slate-600 dark:text-slate-400">
+                  {sortBy === 'bookmarked'
+                    ? 'You have not bookmarked any tools matching this filter yet. Click the bookmark icon on any tool card to save it.'
+                    : 'Try adjusting your search keywords or resetting the active category filter.'}
+                </p>
                 <button
                   type="button"
-                  onClick={() => setVisibleCount((prev) => prev + PAGE_SIZE)}
-                  className="rounded-full border border-slate-200 bg-white px-7 py-3 text-sm font-bold text-[#172554] shadow-xs transition hover:border-[#2563EB] hover:text-[#2563EB] dark:border-slate-700 dark:bg-[#0D1E38] dark:text-white dark:hover:border-[#06B6D4]"
+                  onClick={() => updateQueryParam('', 'all', 'popular')}
+                  className="mt-5 rounded-xl bg-[#2563EB] px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-blue-700"
                 >
-                  Load More Tools ({filteredTools.length - visibleTools.length} remaining)
+                  Show All Tools
                 </button>
               </div>
             )}
-          </>
-        ) : (
-          <div className="mt-8 rounded-2xl border border-slate-200 bg-white p-10 text-center dark:border-slate-800 dark:bg-[#0D1E38]">
-            <h2 className="text-lg font-bold text-[#172554] dark:text-white">No matching tools found</h2>
-            <p className="mt-1.5 text-sm text-slate-600 dark:text-slate-400">
-              {sortBy === 'bookmarked'
-                ? 'You have not bookmarked any tools matching this filter yet. Click the bookmark icon on any tool card to save it.'
-                : 'Try adjusting your search keywords or resetting the active category filter.'}
-            </p>
-            <button
-              type="button"
-              onClick={() => updateQueryParam('', 'all', 'popular')}
-              className="mt-5 rounded-xl bg-[#2563EB] px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-blue-700"
-            >
-              Show All Tools
-            </button>
           </div>
-        )}
+
+          {/* Desktop Sidebar 160x300 Banner (mounts only >= 1280px) */}
+          <div className="hidden xl:block xl:w-[176px] xl:shrink-0">
+            <div className="sticky top-24">
+              <AdsterraBanner160x300 />
+            </div>
+          </div>
+        </div>
       </div>
     </>
   );

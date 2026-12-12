@@ -4,6 +4,7 @@ import { Breadcrumbs } from '../components/Breadcrumbs';
 import { IconResolver } from '../components/IconResolver';
 import { SeoHead } from '../components/SeoHead';
 import { ToolCard } from '../components/ToolCard';
+import { AdsterraBanner160x300 } from '../components/ads/AdsterraUnits';
 import {
   getCategoriesWithCounts,
   getCategoryBySlug,
@@ -104,18 +105,28 @@ export function CategoryPage() {
           </div>
         </div>
 
-        {/* Tool Listing */}
-        {visibleTools.length > 0 ? (
-          <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-            {visibleTools.map((tool) => (
-              <ToolCard key={tool.slug} tool={tool} />
-            ))}
+        {/* Tool Listing + Desktop Sidebar 160x300 */}
+        <div className="mt-8 flex flex-col gap-6 xl:flex-row xl:items-start">
+          <div className="min-w-0 flex-1">
+            {visibleTools.length > 0 ? (
+              <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+                {visibleTools.map((tool) => (
+                  <ToolCard key={tool.slug} tool={tool} />
+                ))}
+              </div>
+            ) : (
+              <div className="rounded-2xl border border-slate-200 bg-white p-8 text-center text-sm text-slate-600 dark:border-slate-800 dark:bg-[#0D1E38] dark:text-slate-300">
+                No tools matched &ldquo;{search}&rdquo; in {category.name}.
+              </div>
+            )}
           </div>
-        ) : (
-          <div className="mt-8 rounded-2xl border border-slate-200 bg-white p-8 text-center text-sm text-slate-600 dark:border-slate-800 dark:bg-[#0D1E38] dark:text-slate-300">
-            No tools matched &ldquo;{search}&rdquo; in {category.name}.
+
+          <div className="hidden xl:block xl:w-[176px] xl:shrink-0">
+            <div className="sticky top-24">
+              <AdsterraBanner160x300 />
+            </div>
           </div>
-        )}
+        </div>
 
         {/* Explore Other Categories */}
         <section className="mt-14 border-t border-slate-200/80 pt-10 dark:border-slate-800">

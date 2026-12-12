@@ -4,6 +4,7 @@ import { Breadcrumbs } from '../components/Breadcrumbs';
 import { FaqAccordion } from '../components/FaqAccordion';
 import { SeoHead } from '../components/SeoHead';
 import { ToolCard } from '../components/ToolCard';
+import { AdsterraBanner300x250 } from '../components/ads/AdsterraUnits';
 import {
   getArticleBySlug,
   getToolBySlug,
@@ -179,6 +180,11 @@ export function ArticleDetailPage() {
               Back to All Articles
             </Link>
           </div>
+        </div>
+
+        {/* 300x250 Banner between article content and related sections */}
+        <div className="mt-8 flex justify-center">
+          <AdsterraBanner300x250 />
         </div>
 
         {/* Related Working Tools */}

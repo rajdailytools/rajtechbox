@@ -16,6 +16,11 @@ import { SeoHead } from '../components/SeoHead';
 import { ToolCard } from '../components/ToolCard';
 import { ToolWorkspace } from '../components/tools/ToolWorkspace';
 import {
+  AdsterraBanner160x600,
+  AdsterraBanner320x50,
+  AdsterraBanner468x60,
+} from '../components/ads/AdsterraUnits';
+import {
   getCategoryBySlug,
   getRelatedArticlesForTool,
   getRelatedTools,
@@ -183,8 +188,15 @@ export function ToolDetailPage() {
           <ToolWorkspace tool={tool} />
         </section>
 
-        {/* DOCUMENTATION SECTIONS (4 through 12) */}
-        <div className="mt-10 space-y-8">
+        {/* Responsive Horizontal Banner below Tool Workspace: 468x60 desktop / 320x50 mobile */}
+        <div className="mt-8 flex justify-center">
+          <AdsterraBanner468x60 />
+          <AdsterraBanner320x50 />
+        </div>
+
+        {/* DOCUMENTATION SECTIONS (4 through 12) + Long Desktop Sidebar 160x600 */}
+        <div className="mt-8 flex flex-col gap-6 xl:flex-row xl:items-start">
+          <div className="min-w-0 flex-1 space-y-8">
           {/* 4 & 5. HOW TO USE & STEP-BY-STEP INSTRUCTIONS */}
           <section className="rounded-2xl border border-slate-200/85 bg-white p-6 sm:p-8 dark:border-slate-800 dark:bg-[#0D1E38]">
             <h2 className="text-xl font-extrabold text-[#172554] sm:text-2xl dark:text-white">
@@ -337,6 +349,17 @@ export function ToolDetailPage() {
               <FaqAccordion items={tool.faqs} />
             </section>
           )}
+          </div>
+
+          {/* Long Desktop Sidebar 160x600 Banner (mounts only >= 1280px alongside long documentation) */}
+          <div className="hidden xl:block xl:w-[176px] xl:shrink-0">
+            <div className="sticky top-24">
+              <AdsterraBanner160x600 />
+            </div>
+          </div>
+        </div>
+
+        <div className="mt-10 space-y-8">
 
           {/* 13. RELATED TOOLS */}
           {relatedTools.length > 0 && (

@@ -2,6 +2,10 @@ import { Link } from 'react-router-dom';
 import { ArrowRight, BookOpen, Clock } from 'lucide-react';
 import { Breadcrumbs } from '../components/Breadcrumbs';
 import { SeoHead } from '../components/SeoHead';
+import {
+  AdsterraNativeBanner,
+  AdsterraSmartlinkCard,
+} from '../components/ads/AdsterraUnits';
 import { getAllArticles, isArticlePublished, SITE_CONFIG } from '../data';
 
 export function ArticlesPage() {
@@ -48,7 +52,7 @@ export function ArticlesPage() {
         </div>
 
         <div className="mt-8 grid gap-5 sm:grid-cols-2">
-          {articles.map((article) => {
+          {articles.slice(0, 2).map((article) => {
             const published = isArticlePublished(article);
             return (
               <article
@@ -101,6 +105,74 @@ export function ArticlesPage() {
               </article>
             );
           })}
+        </div>
+
+        {/* Native Banner placed between technology articles */}
+        <div className="my-6">
+          <AdsterraNativeBanner />
+        </div>
+
+        {articles.length > 2 && (
+          <div className="grid gap-5 sm:grid-cols-2">
+            {articles.slice(2).map((article) => {
+              const published = isArticlePublished(article);
+              return (
+                <article
+                  key={article.slug}
+                  className="flex flex-col rounded-2xl border border-slate-200/85 bg-white p-6 shadow-sm transition hover:border-[#2563EB]/45 dark:border-slate-800 dark:bg-[#0D1E38] dark:hover:border-[#06B6D4]/50"
+                >
+                  <div className="flex items-center justify-between gap-2 text-xs font-semibold">
+                    <span className="text-[#2563EB] dark:text-[#06B6D4]">{article.category}</span>
+                    <span
+                      className={
+                        published
+                          ? 'text-emerald-700 dark:text-emerald-400'
+                          : 'text-amber-700 dark:text-amber-400'
+                      }
+                    >
+                      {published ? `Published ${article.publishedDate}` : 'Draft · Awaiting Content'}
+                    </span>
+                  </div>
+
+                  <div className="mt-4 flex h-11 w-11 items-center justify-center rounded-xl bg-violet-50 text-[#7C3AED] dark:bg-violet-950/60 dark:text-violet-300">
+                    <BookOpen className="h-5 w-5" />
+                  </div>
+
+                  <h2 className="mt-4 text-xl font-bold text-[#172554] dark:text-white">
+                    <Link
+                      to={`/articles/${article.slug}`}
+                      className="transition hover:text-[#2563EB] dark:hover:text-[#06B6D4]"
+                    >
+                      {article.title}
+                    </Link>
+                  </h2>
+
+                  <p className="mt-2 text-sm leading-relaxed text-slate-600 dark:text-slate-300">
+                    {article.introduction}
+                  </p>
+
+                  <div className="mt-auto flex items-center justify-between border-t border-slate-100 pt-4 text-xs dark:border-slate-800">
+                    <span className="inline-flex items-center gap-1.5 text-slate-500 dark:text-slate-400">
+                      <Clock className="h-3.5 w-3.5" />
+                      Author: {article.author}
+                    </span>
+                    <Link
+                      to={`/articles/${article.slug}`}
+                      className="inline-flex items-center gap-1.5 font-semibold text-[#2563EB] hover:text-blue-700 dark:text-[#06B6D4]"
+                    >
+                      <span>{published ? 'Read Full Guide' : 'View Draft Entry'}</span>
+                      <ArrowRight className="h-3.5 w-3.5" />
+                    </Link>
+                  </div>
+                </article>
+              );
+            })}
+          </div>
+        )}
+
+        {/* Optional Clearly Labeled Sponsored Smartlink */}
+        <div className="mt-8">
+          <AdsterraSmartlinkCard />
         </div>
       </div>
     </>

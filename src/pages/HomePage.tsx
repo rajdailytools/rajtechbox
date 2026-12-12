@@ -16,6 +16,13 @@ import { SearchBar } from '../components/SearchBar';
 import { SeoHead } from '../components/SeoHead';
 import { ToolCard } from '../components/ToolCard';
 import {
+  AdsterraBanner300x250,
+  AdsterraBanner320x50,
+  AdsterraBanner468x60,
+  AdsterraNativeBanner,
+  AdsterraSmartlinkCard,
+} from '../components/ads/AdsterraUnits';
+import {
   getAllArticles,
   getCategoriesWithCounts,
   getPublishedTools,
@@ -236,6 +243,12 @@ export function HomePage() {
             <ToolCard key={tool.slug} tool={tool} />
           ))}
         </div>
+
+        {/* Responsive Horizontal Ad Slot: 468x60 on desktop/tablet, 320x50 on mobile */}
+        <div className="mt-10 flex justify-center">
+          <AdsterraBanner468x60 />
+          <AdsterraBanner320x50 />
+        </div>
       </section>
 
       {/* 7. POPULAR TOOLS */}
@@ -304,6 +317,11 @@ export function HomePage() {
             {recentTools.map((tool) => (
               <ToolCard key={tool.slug} tool={tool} />
             ))}
+          </div>
+
+          {/* 300x250 Content Banner between sections */}
+          <div className="mt-10 flex justify-center">
+            <AdsterraBanner300x250 />
           </div>
         </div>
       </section>
@@ -447,6 +465,11 @@ export function HomePage() {
             );
           })}
         </div>
+
+        {/* Native Banner below Technology Guides & Articles */}
+        <div className="mt-8">
+          <AdsterraNativeBanner />
+        </div>
       </section>
 
       {/* 14. FREQUENTLY ASKED QUESTIONS */}
@@ -515,6 +538,11 @@ export function HomePage() {
               </div>
             </div>
           ))}
+        </div>
+
+        {/* Optional Clearly Labeled Sponsored Smartlink */}
+        <div className="mt-8">
+          <AdsterraSmartlinkCard />
         </div>
       </section>
     </>
