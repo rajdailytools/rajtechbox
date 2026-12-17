@@ -19,6 +19,7 @@ import {
   AdsterraBanner300x250,
   AdsterraBanner320x50,
   AdsterraBanner468x60,
+  AdsterraBanner728x90,
   AdsterraNativeBanner,
   AdsterraSmartlinkCard,
 } from '../components/ads/AdsterraUnits';
@@ -244,9 +245,10 @@ export function HomePage() {
           ))}
         </div>
 
-        {/* Responsive Horizontal Ad Slot: 468x60 on desktop/tablet, 320x50 on mobile */}
+        {/* Responsive Horizontal Ad Slot: 728x90 wide desktop (>=1024px), 468x60 tablet (768-1023px), 320x50 mobile (<768px) */}
         <div className="mt-10 flex justify-center">
-          <AdsterraBanner468x60 />
+          <AdsterraBanner728x90 />
+          <AdsterraBanner468x60 tabletOnly />
           <AdsterraBanner320x50 />
         </div>
       </section>

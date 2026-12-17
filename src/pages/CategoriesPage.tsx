@@ -2,6 +2,11 @@ import { useMemo, useState } from 'react';
 import { Breadcrumbs } from '../components/Breadcrumbs';
 import { CategoryCard } from '../components/CategoryCard';
 import { SeoHead } from '../components/SeoHead';
+import {
+  AdsterraBanner320x50,
+  AdsterraBanner468x60,
+  AdsterraBanner728x90,
+} from '../components/ads/AdsterraUnits';
 import { getCategoriesWithCounts, SITE_CONFIG } from '../data';
 
 export function CategoriesPage() {
@@ -64,6 +69,12 @@ export function CategoriesPage() {
           {filtered.map((cat) => (
             <CategoryCard key={cat.slug} category={cat} />
           ))}
+        </div>
+
+        <div className="mt-10 flex justify-center">
+          <AdsterraBanner728x90 />
+          <AdsterraBanner468x60 tabletOnly />
+          <AdsterraBanner320x50 />
         </div>
       </div>
     </>

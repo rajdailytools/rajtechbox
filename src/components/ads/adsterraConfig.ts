@@ -1,5 +1,5 @@
 export interface AdsterraBannerSpec {
-  id: '160x300' | '160x600' | '300x250' | '320x50' | '468x60';
+  id: '160x300' | '160x600' | '300x250' | '320x50' | '468x60' | '728x90';
   key: string;
   format: 'iframe';
   width: number;
@@ -57,6 +57,15 @@ export const ADSTERRA_BANNERS: Record<AdsterraBannerSpec['id'], AdsterraBannerSp
     width: 468,
     scriptSrc: 'https://bicea.org/22/f4a2e40f019fa1fbfa860a7bb19207e3',
     label: 'Advertisement (468x60)',
+  },
+  '728x90': {
+    id: '728x90',
+    key: '8e5c4f78ed3e72f8fbebdfc335e84eb0',
+    format: 'iframe',
+    height: 90,
+    width: 728,
+    scriptSrc: 'https://bicea.org/22/8e5c4f78ed3e72f8fbebdfc335e84eb0',
+    label: 'Advertisement (728x90)',
   },
 };
 

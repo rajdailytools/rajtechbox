@@ -126,11 +126,27 @@ export function AdsterraBanner320x50({ className = '' }: { className?: string })
   return <AdsterraIsolatedBanner unit="320x50" className={className} />;
 }
 
-/** 5. Desktop Horizontal 468x60 Banner — mounts only on tablet/desktop (>= 768px) */
-export function AdsterraBanner468x60({ className = '' }: { className?: string }) {
-  const isDesktopOrTablet = useMediaQuery('(min-width: 768px)');
-  if (!isDesktopOrTablet) return null;
+/** 5. Desktop/Tablet Horizontal 468x60 Banner — mounts when width permits (>= 768px, or 768–1023px when paired with 728x90) */
+export function AdsterraBanner468x60({
+  className = '',
+  tabletOnly = false,
+}: {
+  className?: string;
+  tabletOnly?: boolean;
+}) {
+  const query = tabletOnly
+    ? '(min-width: 768px) and (max-width: 1023px)'
+    : '(min-width: 768px)';
+  const matches = useMediaQuery(query);
+  if (!matches) return null;
   return <AdsterraIsolatedBanner unit="468x60" className={className} />;
+}
+
+/** 6. Wide Desktop 728x90 Leaderboard Banner — mounts only on wide desktop screens (>= 1024px) */
+export function AdsterraBanner728x90({ className = '' }: { className?: string }) {
+  const isWideDesktop = useMediaQuery('(min-width: 1024px)');
+  if (!isWideDesktop) return null;
+  return <AdsterraIsolatedBanner unit="728x90" className={className} />;
 }
 
 /**
