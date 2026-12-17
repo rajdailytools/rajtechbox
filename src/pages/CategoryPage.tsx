@@ -63,7 +63,7 @@ export function CategoryPage() {
         structuredData={breadcrumbSchema}
       />
 
-      <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
+      <div className="mx-auto w-full max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
         <Breadcrumbs
           items={[
             { label: 'Home', to: '/' },
@@ -73,17 +73,17 @@ export function CategoryPage() {
         />
 
         {/* Category Header */}
-        <div className="rounded-2xl border border-slate-200/85 bg-white p-6 shadow-sm sm:p-8 dark:border-slate-800 dark:bg-[#0D1E38]">
+        <div className="w-full max-w-full min-w-0 rounded-2xl border border-slate-200/85 bg-white p-5 shadow-sm sm:p-8 dark:border-slate-800 dark:bg-[#0D1E38]">
           <div className="flex flex-col gap-5 sm:flex-row sm:items-center sm:justify-between">
-            <div className="flex items-start gap-4">
-              <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-blue-50 text-[#2563EB] dark:bg-[#13294B] dark:text-[#06B6D4]">
-                <IconResolver name={category.iconName} className="h-7 w-7" />
+            <div className="flex min-w-0 flex-1 items-start gap-3 sm:gap-4">
+              <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-blue-50 text-[#2563EB] sm:h-14 sm:w-14 dark:bg-[#13294B] dark:text-[#06B6D4]">
+                <IconResolver name={category.iconName} className="h-6 w-6 sm:h-7 sm:w-7" />
               </div>
-              <div>
+              <div className="min-w-0 flex-1">
                 <div className="text-xs font-semibold tabular-nums text-[#2563EB] dark:text-[#06B6D4]">
                   {categoryTools.length} Available {categoryTools.length === 1 ? 'Tool' : 'Tools'}
                 </div>
-                <h1 className="mt-1 text-2xl font-extrabold tracking-tight text-[#172554] sm:text-3xl dark:text-white">
+                <h1 className="mt-1 break-words text-2xl font-extrabold tracking-tight text-[#172554] sm:text-3xl dark:text-white">
                   {category.name}
                 </h1>
                 <p className="mt-2 max-w-2xl text-sm text-slate-600 sm:text-base dark:text-slate-300">
@@ -92,7 +92,7 @@ export function CategoryPage() {
               </div>
             </div>
 
-            <div className="w-full sm:w-64">
+            <div className="w-full sm:w-64 sm:shrink-0">
               <input
                 type="search"
                 value={search}
@@ -106,8 +106,8 @@ export function CategoryPage() {
         </div>
 
         {/* Tool Listing + Desktop Sidebar 160x300 */}
-        <div className="mt-8 flex flex-col gap-6 xl:flex-row xl:items-start">
-          <div className="min-w-0 flex-1">
+        <div className="mt-8 flex w-full min-w-0 flex-col gap-6 xl:flex-row xl:items-start">
+          <div className="w-full min-w-0 flex-1">
             {visibleTools.length > 0 ? (
               <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
                 {visibleTools.map((tool) => (

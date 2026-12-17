@@ -30,10 +30,10 @@ export function ArticlesPage() {
         structuredData={breadcrumbSchema}
       />
 
-      <div className="mx-auto max-w-6xl px-4 py-10 sm:px-6 lg:px-8">
+      <div className="mx-auto w-full max-w-6xl px-4 py-10 sm:px-6 lg:px-8">
         <Breadcrumbs items={[{ label: 'Home', to: '/' }, { label: 'Articles' }]} />
 
-        <div className="rounded-2xl border border-slate-200/85 bg-white p-6 shadow-sm sm:p-8 dark:border-slate-800 dark:bg-[#0D1E38]">
+        <div className="w-full max-w-full min-w-0 rounded-2xl border border-slate-200/85 bg-white p-5 shadow-sm sm:p-8 dark:border-slate-800 dark:bg-[#0D1E38]">
           <h1 className="text-3xl font-extrabold tracking-tight text-[#172554] sm:text-4xl dark:text-white">
             Technology Guides &amp; Articles
           </h1>
@@ -42,7 +42,7 @@ export function ArticlesPage() {
             are clearly labeled and excluded from public search sitemaps until approved and
             published.
           </p>
-          <div className="mt-4 flex flex-wrap items-center gap-4 text-xs font-semibold text-slate-500 dark:text-slate-400">
+          <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-1 text-xs font-semibold text-slate-500 dark:text-slate-400">
             <span className="tabular-nums">Total Entries: {articles.length}</span>
             <span aria-hidden="true">·</span>
             <span className="tabular-nums">Published: {publishedCount}</span>
@@ -57,9 +57,9 @@ export function ArticlesPage() {
             return (
               <article
                 key={article.slug}
-                className="flex flex-col rounded-2xl border border-slate-200/85 bg-white p-6 shadow-sm transition hover:border-[#2563EB]/45 dark:border-slate-800 dark:bg-[#0D1E38] dark:hover:border-[#06B6D4]/50"
+                className="flex w-full min-w-0 flex-col rounded-2xl border border-slate-200/85 bg-white p-6 shadow-sm transition hover:border-[#2563EB]/45 dark:border-slate-800 dark:bg-[#0D1E38] dark:hover:border-[#06B6D4]/50"
               >
-                <div className="flex items-center justify-between gap-2 text-xs font-semibold">
+                <div className="flex flex-wrap items-center justify-between gap-2 text-xs font-semibold">
                   <span className="text-[#2563EB] dark:text-[#06B6D4]">{article.category}</span>
                   <span
                     className={
@@ -76,7 +76,7 @@ export function ArticlesPage() {
                   <BookOpen className="h-5 w-5" />
                 </div>
 
-                <h2 className="mt-4 text-xl font-bold text-[#172554] dark:text-white">
+                <h2 className="mt-4 break-words text-xl font-bold text-[#172554] dark:text-white">
                   <Link
                     to={`/articles/${article.slug}`}
                     className="transition hover:text-[#2563EB] dark:hover:text-[#06B6D4]"
@@ -89,9 +89,9 @@ export function ArticlesPage() {
                   {article.introduction}
                 </p>
 
-                <div className="mt-auto flex items-center justify-between border-t border-slate-100 pt-4 text-xs dark:border-slate-800">
+                <div className="mt-auto flex flex-wrap items-center justify-between gap-2 border-t border-slate-100 pt-4 text-xs dark:border-slate-800">
                   <span className="inline-flex items-center gap-1.5 text-slate-500 dark:text-slate-400">
-                    <Clock className="h-3.5 w-3.5" />
+                    <Clock className="h-3.5 w-3.5 shrink-0" />
                     Author: {article.author}
                   </span>
                   <Link
@@ -119,9 +119,9 @@ export function ArticlesPage() {
               return (
                 <article
                   key={article.slug}
-                  className="flex flex-col rounded-2xl border border-slate-200/85 bg-white p-6 shadow-sm transition hover:border-[#2563EB]/45 dark:border-slate-800 dark:bg-[#0D1E38] dark:hover:border-[#06B6D4]/50"
+                  className="flex w-full min-w-0 flex-col rounded-2xl border border-slate-200/85 bg-white p-6 shadow-sm transition hover:border-[#2563EB]/45 dark:border-slate-800 dark:bg-[#0D1E38] dark:hover:border-[#06B6D4]/50"
                 >
-                  <div className="flex items-center justify-between gap-2 text-xs font-semibold">
+                  <div className="flex flex-wrap items-center justify-between gap-2 text-xs font-semibold">
                     <span className="text-[#2563EB] dark:text-[#06B6D4]">{article.category}</span>
                     <span
                       className={
@@ -138,7 +138,7 @@ export function ArticlesPage() {
                     <BookOpen className="h-5 w-5" />
                   </div>
 
-                  <h2 className="mt-4 text-xl font-bold text-[#172554] dark:text-white">
+                  <h2 className="mt-4 break-words text-xl font-bold text-[#172554] dark:text-white">
                     <Link
                       to={`/articles/${article.slug}`}
                       className="transition hover:text-[#2563EB] dark:hover:text-[#06B6D4]"
@@ -151,9 +151,9 @@ export function ArticlesPage() {
                     {article.introduction}
                   </p>
 
-                  <div className="mt-auto flex items-center justify-between border-t border-slate-100 pt-4 text-xs dark:border-slate-800">
+                  <div className="mt-auto flex flex-wrap items-center justify-between gap-2 border-t border-slate-100 pt-4 text-xs dark:border-slate-800">
                     <span className="inline-flex items-center gap-1.5 text-slate-500 dark:text-slate-400">
-                      <Clock className="h-3.5 w-3.5" />
+                      <Clock className="h-3.5 w-3.5 shrink-0" />
                       Author: {article.author}
                     </span>
                     <Link

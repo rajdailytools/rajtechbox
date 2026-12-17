@@ -13,7 +13,7 @@ export function NotFoundPage() {
         noindex
       />
 
-      <div className="mx-auto max-w-2xl px-4 py-20 text-center sm:px-6">
+      <div className="mx-auto w-full max-w-2xl px-4 py-20 text-center sm:px-6">
         <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-2xl bg-blue-50 text-[#2563EB] dark:bg-[#0D1E38] dark:text-[#06B6D4]">
           <Compass className="h-8 w-8" />
         </div>

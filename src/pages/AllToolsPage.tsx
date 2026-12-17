@@ -97,10 +97,10 @@ export function AllToolsPage() {
         structuredData={breadcrumbSchema}
       />
 
-      <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
+      <div className="mx-auto w-full max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
         <Breadcrumbs items={[{ label: 'Home', to: '/' }, { label: 'All Tools' }]} />
 
-        <div className="rounded-2xl border border-slate-200/85 bg-white p-6 shadow-sm sm:p-8 dark:border-slate-800 dark:bg-[#0D1E38]">
+        <div className="w-full max-w-full min-w-0 rounded-2xl border border-slate-200/85 bg-white p-5 shadow-sm sm:p-8 dark:border-slate-800 dark:bg-[#0D1E38]">
           <h1 className="text-3xl font-extrabold tracking-tight text-[#172554] sm:text-4xl dark:text-white">
             All Technology Tools
           </h1>
@@ -109,7 +109,7 @@ export function AllToolsPage() {
             real validation and zero uploads.
           </p>
 
-          <div className="mt-6 max-w-2xl">
+          <div className="mt-6 w-full max-w-2xl">
             <SearchBar
               variant="hero"
               initialQuery={query}
@@ -148,7 +148,7 @@ export function AllToolsPage() {
               ))}
             </div>
 
-            <div className="flex items-center gap-3 text-xs font-semibold text-slate-500 dark:text-slate-400">
+            <div className="flex flex-wrap items-center gap-3 text-xs font-semibold text-slate-500 dark:text-slate-400">
               <span className="tabular-nums">
                 Showing {visibleTools.length} of {filteredTools.length} tools
               </span>
@@ -196,13 +196,13 @@ export function AllToolsPage() {
         </div>
 
         {/* Mobile-only 320x50 Banner */}
-        <div className="mt-6 flex justify-center md:hidden">
+        <div className="mt-6 flex w-full max-w-full justify-center md:hidden">
           <AdsterraBanner320x50 />
         </div>
 
         {/* Results Grid + Desktop 160x300 Sidebar */}
-        <div className="mt-8 flex flex-col gap-6 xl:flex-row xl:items-start">
-          <div className="min-w-0 flex-1">
+        <div className="mt-8 flex w-full min-w-0 flex-col gap-6 xl:flex-row xl:items-start">
+          <div className="w-full min-w-0 flex-1">
             {visibleTools.length > 0 ? (
               <>
                 <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">

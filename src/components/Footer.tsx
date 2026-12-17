@@ -10,11 +10,11 @@ export function Footer() {
     .slice(0, 6);
 
   return (
-    <footer className="border-t border-slate-200/90 bg-white text-slate-600 dark:border-slate-800 dark:bg-[#071426] dark:text-slate-300">
-      <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
+    <footer className="w-full max-w-full border-t border-slate-200/90 bg-white text-slate-600 dark:border-slate-800 dark:bg-[#071426] dark:text-slate-300">
+      <div className="mx-auto w-full max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
         <div className="grid gap-10 md:grid-cols-2 lg:grid-cols-12">
           {/* Brand Column (matches RajToolBox Screenshot 5) */}
-          <div className="space-y-4 lg:col-span-4">
+          <div className="min-w-0 space-y-4 lg:col-span-4">
             <BrandLogo size="lg" />
             <p className="text-sm font-semibold text-[#172554] dark:text-white">
               &ldquo;{SITE_CONFIG.tagline}&rdquo;
@@ -28,7 +28,7 @@ export function Footer() {
             <div className="space-y-2.5 pt-2 text-sm">
               <a
                 href={`mailto:${SITE_CONFIG.contactEmail}`}
-                className="flex items-center gap-2.5 text-[#172554] underline decoration-slate-300 underline-offset-4 transition hover:text-[#2563EB] dark:text-slate-200 dark:hover:text-[#06B6D4]"
+                className="flex min-w-0 items-center gap-2.5 break-all text-[#172554] underline decoration-slate-300 underline-offset-4 transition hover:text-[#2563EB] dark:text-slate-200 dark:hover:text-[#06B6D4]"
               >
                 <Mail className="h-4 w-4 shrink-0 text-[#2563EB] dark:text-[#06B6D4]" />
                 <span>{SITE_CONFIG.contactEmail}</span>
@@ -46,7 +46,7 @@ export function Footer() {
           </div>
 
           {/* Categories Column */}
-          <div className="lg:col-span-3">
+          <div className="min-w-0 lg:col-span-3">
             <h2 className="text-xs font-bold uppercase tracking-wider text-[#2563EB] dark:text-[#06B6D4]">
               Categories
             </h2>
@@ -74,7 +74,7 @@ export function Footer() {
           </div>
 
           {/* Popular Tools Column */}
-          <div className="lg:col-span-3">
+          <div className="min-w-0 lg:col-span-3">
             <h2 className="text-xs font-bold uppercase tracking-wider text-[#2563EB] dark:text-[#06B6D4]">
               Popular Tools
             </h2>
@@ -102,7 +102,7 @@ export function Footer() {
           </div>
 
           {/* Company & Trust Column */}
-          <div className="lg:col-span-2">
+          <div className="min-w-0 lg:col-span-2">
             <h2 className="text-xs font-bold uppercase tracking-wider text-[#2563EB] dark:text-[#06B6D4]">
               Information
             </h2>

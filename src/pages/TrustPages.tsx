@@ -35,9 +35,9 @@ function TrustPageShell({
         path={path}
         structuredData={breadcrumbSchema}
       />
-      <div className="mx-auto max-w-4xl px-4 py-10 sm:px-6 lg:px-8">
+      <div className="mx-auto w-full max-w-4xl px-4 py-10 sm:px-6 lg:px-8">
         <Breadcrumbs items={[{ label: 'Home', to: '/' }, { label: title }]} />
-        <div className="rounded-2xl border border-slate-200/85 bg-white p-6 shadow-sm sm:p-10 dark:border-slate-800 dark:bg-[#0D1E38]">
+        <div className="w-full max-w-full min-w-0 rounded-2xl border border-slate-200/85 bg-white p-5 shadow-sm sm:p-10 dark:border-slate-800 dark:bg-[#0D1E38]">
           <h1 className="text-3xl font-extrabold tracking-tight text-[#172554] sm:text-4xl dark:text-white">
             {title}
           </h1>
@@ -45,7 +45,7 @@ function TrustPageShell({
             Owner / Founder: {SITE_CONFIG.founder} · Parent Brand: {SITE_CONFIG.parentBrand} · Last
             updated: {SITE_CONFIG.lastUpdated}
           </p>
-          <div className="mt-7 space-y-6 text-sm leading-relaxed text-slate-700 sm:text-base dark:text-slate-300">
+          <div className="mt-7 min-w-0 space-y-6 text-sm leading-relaxed text-slate-700 sm:text-base dark:text-slate-300">
             {children}
           </div>
         </div>
@@ -148,22 +148,22 @@ export function ContactPage() {
       </p>
 
       <div className="grid gap-4 sm:grid-cols-2">
-        <div className="rounded-xl border border-slate-200 bg-[#F4F8FF] p-5 dark:border-slate-800 dark:bg-[#071426]">
+        <div className="min-w-0 rounded-xl border border-slate-200 bg-[#F4F8FF] p-5 dark:border-slate-800 dark:bg-[#071426]">
           <div className="flex items-center gap-2 text-sm font-bold text-[#172554] dark:text-white">
-            <Mail className="h-4 w-4 text-[#2563EB] dark:text-[#06B6D4]" />
+            <Mail className="h-4 w-4 shrink-0 text-[#2563EB] dark:text-[#06B6D4]" />
             Direct Email
           </div>
           <a
             href={`mailto:${SITE_CONFIG.contactEmail}`}
-            className="mt-2 block font-mono text-sm font-semibold text-[#2563EB] hover:underline dark:text-[#06B6D4]"
+            className="mt-2 block break-all font-mono text-sm font-semibold text-[#2563EB] hover:underline dark:text-[#06B6D4]"
           >
             {SITE_CONFIG.contactEmail}
           </a>
         </div>
 
-        <div className="rounded-xl border border-slate-200 bg-[#F4F8FF] p-5 dark:border-slate-800 dark:bg-[#071426]">
+        <div className="min-w-0 rounded-xl border border-slate-200 bg-[#F4F8FF] p-5 dark:border-slate-800 dark:bg-[#071426]">
           <div className="flex items-center gap-2 text-sm font-bold text-[#172554] dark:text-white">
-            <ShieldCheck className="h-4 w-4 text-[#06B6D4]" />
+            <ShieldCheck className="h-4 w-4 shrink-0 text-[#06B6D4]" />
             Platform Ownership
           </div>
           <p className="mt-2 text-sm">

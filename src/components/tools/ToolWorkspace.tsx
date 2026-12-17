@@ -86,7 +86,7 @@ function ErrorAlert({ message, detail }: { message: string; detail?: string }) {
       className="flex items-start gap-3 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-800 dark:border-red-900/60 dark:bg-red-950/50 dark:text-red-200"
     >
       <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-red-600 dark:text-red-400" />
-      <div className="space-y-1">
+      <div className="min-w-0 flex-1 space-y-1 break-words">
         <p className="font-semibold">Validation Error: {message}</p>
         {detail && <p className="text-xs opacity-90">{detail}</p>}
       </div>
@@ -142,7 +142,7 @@ function JsonFormatterWorkspace({ tool }: { tool: ToolDefinition }) {
   }, [tool.exampleInput]);
 
   return (
-    <div className="space-y-4">
+    <div className="w-full min-w-0 space-y-4">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div className="flex flex-wrap items-center gap-3">
           <label className="flex items-center gap-2 text-sm font-medium text-slate-700 dark:text-slate-300">
@@ -198,10 +198,10 @@ function JsonFormatterWorkspace({ tool }: { tool: ToolDefinition }) {
       {error && <ErrorAlert message={error} />}
 
       <div className="grid gap-4 lg:grid-cols-2">
-        <div className="space-y-2">
-          <div className="flex items-center justify-between text-xs font-semibold text-slate-600 dark:text-slate-400">
+        <div className="min-w-0 space-y-2">
+          <div className="flex items-center justify-between gap-2 text-xs font-semibold text-slate-600 dark:text-slate-400">
             <label htmlFor="json-input">Input JSON</label>
-            <span className="font-mono tabular-nums">{getByteLength(input)} B</span>
+            <span className="shrink-0 font-mono tabular-nums">{getByteLength(input)} B</span>
           </div>
           <textarea
             id="json-input"
@@ -210,13 +210,13 @@ function JsonFormatterWorkspace({ tool }: { tool: ToolDefinition }) {
             rows={12}
             spellCheck={false}
             placeholder='Paste JSON here, e.g. {"name": "RajTechBox"}'
-            className="code-editor w-full rounded-xl border border-slate-200 bg-[#F8FBFF] p-3.5 text-sm text-[#172554] placeholder:text-slate-400 focus:border-[#2563EB] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#2563EB]/20 dark:border-slate-700 dark:bg-[#071426] dark:text-slate-100"
+            className="code-editor w-full max-w-full min-w-0 rounded-xl border border-slate-200 bg-[#F8FBFF] p-3.5 text-sm text-[#172554] placeholder:text-slate-400 focus:border-[#2563EB] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#2563EB]/20 dark:border-slate-700 dark:bg-[#071426] dark:text-slate-100"
           />
         </div>
-        <div className="space-y-2">
-          <div className="flex items-center justify-between text-xs font-semibold text-slate-600 dark:text-slate-400">
+        <div className="min-w-0 space-y-2">
+          <div className="flex items-center justify-between gap-2 text-xs font-semibold text-slate-600 dark:text-slate-400">
             <label htmlFor="json-output">Formatted Output</label>
-            <span className="font-mono tabular-nums">{getByteLength(output)} B</span>
+            <span className="shrink-0 font-mono tabular-nums">{getByteLength(output)} B</span>
           </div>
           <textarea
             id="json-output"
@@ -225,7 +225,7 @@ function JsonFormatterWorkspace({ tool }: { tool: ToolDefinition }) {
             rows={12}
             spellCheck={false}
             placeholder="Formatted JSON output will appear here..."
-            className="code-editor w-full rounded-xl border border-slate-200 bg-slate-50 p-3.5 text-sm text-[#172554] focus:outline-none dark:border-slate-700 dark:bg-[#081931] dark:text-cyan-100"
+            className="code-editor w-full max-w-full min-w-0 rounded-xl border border-slate-200 bg-slate-50 p-3.5 text-sm text-[#172554] focus:outline-none dark:border-slate-700 dark:bg-[#081931] dark:text-cyan-100"
           />
         </div>
       </div>
@@ -281,12 +281,12 @@ function JsonValidatorWorkspace({ tool }: { tool: ToolDefinition }) {
   };
 
   return (
-    <div className="space-y-4">
+    <div className="w-full min-w-0 space-y-4">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <span className="text-xs font-semibold text-slate-600 dark:text-slate-400">
           RFC 8259 Strict Syntax Check
         </span>
-        <div className="flex items-center gap-2">
+        <div className="flex flex-wrap items-center gap-2">
           <button
             type="button"
             onClick={() => {
@@ -328,7 +328,7 @@ function JsonValidatorWorkspace({ tool }: { tool: ToolDefinition }) {
         rows={10}
         spellCheck={false}
         placeholder="Paste JSON document to validate..."
-        className="code-editor w-full rounded-xl border border-slate-200 bg-[#F8FBFF] p-3.5 text-sm text-[#172554] focus:border-[#2563EB] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#2563EB]/20 dark:border-slate-700 dark:bg-[#071426] dark:text-slate-100"
+        className="code-editor w-full max-w-full min-w-0 rounded-xl border border-slate-200 bg-[#F8FBFF] p-3.5 text-sm text-[#172554] focus:border-[#2563EB] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#2563EB]/20 dark:border-slate-700 dark:bg-[#071426] dark:text-slate-100"
       />
 
       <div className="flex flex-wrap items-center gap-3">
@@ -367,10 +367,10 @@ function JsonValidatorWorkspace({ tool }: { tool: ToolDefinition }) {
             ].map((item) => (
               <div
                 key={item.label}
-                className="rounded-lg bg-white/90 px-3 py-2 dark:bg-[#0D1E38]"
+                className="min-w-0 rounded-lg bg-white/90 px-3 py-2 dark:bg-[#0D1E38]"
               >
                 <div className="text-xs text-slate-500 dark:text-slate-400">{item.label}</div>
-                <div className="mt-0.5 font-mono text-sm font-semibold tabular-nums text-[#172554] dark:text-white">
+                <div className="mt-0.5 break-words font-mono text-sm font-semibold tabular-nums text-[#172554] dark:text-white">
                   {item.value}
                 </div>
               </div>
@@ -433,7 +433,7 @@ function CodeFormatterWorkspace({
   }, [tool.slug]);
 
   return (
-    <div className="space-y-4">
+    <div className="w-full min-w-0 space-y-4">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <label className="flex items-center gap-2 text-sm font-medium text-slate-700 dark:text-slate-300">
           <span>Indentation</span>
@@ -447,7 +447,7 @@ function CodeFormatterWorkspace({
             <option value="tab">Tab</option>
           </select>
         </label>
-        <div className="flex items-center gap-2">
+        <div className="flex flex-wrap items-center gap-2">
           <button
             type="button"
             onClick={() => {
@@ -476,10 +476,10 @@ function CodeFormatterWorkspace({
       {error && <ErrorAlert message={error} />}
 
       <div className="grid gap-4 lg:grid-cols-2">
-        <div className="space-y-2">
-          <div className="flex items-center justify-between text-xs font-semibold text-slate-600 dark:text-slate-400">
+        <div className="min-w-0 space-y-2">
+          <div className="flex items-center justify-between gap-2 text-xs font-semibold text-slate-600 dark:text-slate-400">
             <span>Input {label}</span>
-            <span className="font-mono tabular-nums">{getByteLength(input)} B</span>
+            <span className="shrink-0 font-mono tabular-nums">{getByteLength(input)} B</span>
           </div>
           <textarea
             value={input}
@@ -487,13 +487,13 @@ function CodeFormatterWorkspace({
             rows={12}
             spellCheck={false}
             placeholder={`Paste unformatted ${label} code here...`}
-            className="code-editor w-full rounded-xl border border-slate-200 bg-[#F8FBFF] p-3.5 text-sm text-[#172554] focus:border-[#2563EB] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#2563EB]/20 dark:border-slate-700 dark:bg-[#071426] dark:text-slate-100"
+            className="code-editor w-full max-w-full min-w-0 rounded-xl border border-slate-200 bg-[#F8FBFF] p-3.5 text-sm text-[#172554] focus:border-[#2563EB] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#2563EB]/20 dark:border-slate-700 dark:bg-[#071426] dark:text-slate-100"
           />
         </div>
-        <div className="space-y-2">
-          <div className="flex items-center justify-between text-xs font-semibold text-slate-600 dark:text-slate-400">
+        <div className="min-w-0 space-y-2">
+          <div className="flex items-center justify-between gap-2 text-xs font-semibold text-slate-600 dark:text-slate-400">
             <span>Formatted {label}</span>
-            <span className="font-mono tabular-nums">{getByteLength(output)} B</span>
+            <span className="shrink-0 font-mono tabular-nums">{getByteLength(output)} B</span>
           </div>
           <textarea
             readOnly
@@ -501,7 +501,7 @@ function CodeFormatterWorkspace({
             rows={12}
             spellCheck={false}
             placeholder="Formatted code output..."
-            className="code-editor w-full rounded-xl border border-slate-200 bg-slate-50 p-3.5 text-sm text-[#172554] focus:outline-none dark:border-slate-700 dark:bg-[#081931] dark:text-cyan-100"
+            className="code-editor w-full max-w-full min-w-0 rounded-xl border border-slate-200 bg-slate-50 p-3.5 text-sm text-[#172554] focus:outline-none dark:border-slate-700 dark:bg-[#081931] dark:text-cyan-100"
           />
         </div>
       </div>
@@ -597,11 +597,11 @@ function CodeMinifierWorkspace({
   }, [tool.slug]);
 
   return (
-    <div className="space-y-4">
+    <div className="w-full min-w-0 space-y-4">
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <div className="flex flex-wrap items-center gap-3">
+        <div className="flex min-w-0 flex-wrap items-center gap-3">
           {!fixedLanguage && (
-            <div className="inline-flex items-center gap-1 rounded-xl border border-slate-200 bg-[#F4F8FF] p-1 dark:border-slate-700 dark:bg-[#071426]">
+            <div className="flex max-w-full flex-wrap items-center gap-1 rounded-xl border border-slate-200 bg-[#F4F8FF] p-1 dark:border-slate-700 dark:bg-[#071426]">
               {(['html', 'css', 'javascript', 'json'] as const).map((lang) => (
                 <button
                   key={lang}
@@ -634,7 +634,7 @@ function CodeMinifierWorkspace({
             </label>
           )}
         </div>
-        <div className="flex items-center gap-2">
+        <div className="flex flex-wrap items-center gap-2">
           <button
             type="button"
             onClick={() => {
@@ -666,7 +666,7 @@ function CodeMinifierWorkspace({
       {stats && <StatsBar stats={stats} />}
 
       <div className="grid gap-4 lg:grid-cols-2">
-        <div className="space-y-2">
+        <div className="min-w-0 space-y-2">
           <span className="text-xs font-semibold text-slate-600 dark:text-slate-400">
             Source {activeLang.toUpperCase()}
           </span>
@@ -676,10 +676,10 @@ function CodeMinifierWorkspace({
             rows={11}
             spellCheck={false}
             placeholder={`Paste ${activeLang.toUpperCase()} code to minify...`}
-            className="code-editor w-full rounded-xl border border-slate-200 bg-[#F8FBFF] p-3.5 text-sm text-[#172554] focus:border-[#2563EB] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#2563EB]/20 dark:border-slate-700 dark:bg-[#071426] dark:text-slate-100"
+            className="code-editor w-full max-w-full min-w-0 rounded-xl border border-slate-200 bg-[#F8FBFF] p-3.5 text-sm text-[#172554] focus:border-[#2563EB] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#2563EB]/20 dark:border-slate-700 dark:bg-[#071426] dark:text-slate-100"
           />
         </div>
-        <div className="space-y-2">
+        <div className="min-w-0 space-y-2">
           <span className="text-xs font-semibold text-slate-600 dark:text-slate-400">
             Minified Output
           </span>
@@ -689,7 +689,7 @@ function CodeMinifierWorkspace({
             rows={11}
             spellCheck={false}
             placeholder="Minified code will appear here..."
-            className="code-editor w-full rounded-xl border border-slate-200 bg-slate-50 p-3.5 text-sm text-[#172554] focus:outline-none dark:border-slate-700 dark:bg-[#081931] dark:text-cyan-100"
+            className="code-editor w-full max-w-full min-w-0 rounded-xl border border-slate-200 bg-slate-50 p-3.5 text-sm text-[#172554] focus:outline-none dark:border-slate-700 dark:bg-[#081931] dark:text-cyan-100"
           />
         </div>
       </div>
@@ -753,7 +753,7 @@ function Base64Workspace({ tool, mode }: { tool: ToolDefinition; mode: 'encode' 
   }, [tool.slug]);
 
   return (
-    <div className="space-y-4">
+    <div className="w-full min-w-0 space-y-4">
       <div className="flex flex-wrap items-center justify-between gap-3">
         {mode === 'encode' ? (
           <label className="flex cursor-pointer items-center gap-2 text-sm text-slate-700 dark:text-slate-300">
@@ -764,7 +764,7 @@ function Base64Workspace({ tool, mode }: { tool: ToolDefinition; mode: 'encode' 
                 setUrlSafe(e.target.checked);
                 if (input) run(input, e.target.checked);
               }}
-              className="h-4 w-4 rounded border-slate-300 accent-[#2563EB]"
+              className="h-4 w-4 shrink-0 rounded border-slate-300 accent-[#2563EB]"
             />
             <span>URL-Safe Base64 (RFC 4648 — replaces + / with - _ and omits =)</span>
           </label>
@@ -773,7 +773,7 @@ function Base64Workspace({ tool, mode }: { tool: ToolDefinition; mode: 'encode' 
             Supports UTF-8 Unicode, standard Base64, and URL-safe Base64 automatically
           </span>
         )}
-        <div className="flex items-center gap-2">
+        <div className="flex flex-wrap items-center gap-2">
           <button
             type="button"
             onClick={() => {
@@ -802,10 +802,10 @@ function Base64Workspace({ tool, mode }: { tool: ToolDefinition; mode: 'encode' 
       {error && <ErrorAlert message={error} />}
 
       <div className="grid gap-4 lg:grid-cols-2">
-        <div className="space-y-2">
-          <div className="flex items-center justify-between text-xs font-semibold text-slate-600 dark:text-slate-400">
+        <div className="min-w-0 space-y-2">
+          <div className="flex items-center justify-between gap-2 text-xs font-semibold text-slate-600 dark:text-slate-400">
             <span>{mode === 'encode' ? 'Plain UTF-8 Text' : 'Base64 Input'}</span>
-            <span className="font-mono tabular-nums">{getByteLength(input)} B</span>
+            <span className="shrink-0 font-mono tabular-nums">{getByteLength(input)} B</span>
           </div>
           <textarea
             value={input}
@@ -817,13 +817,13 @@ function Base64Workspace({ tool, mode }: { tool: ToolDefinition; mode: 'encode' 
                 ? 'Enter text, JSON, or Unicode characters to encode...'
                 : 'Paste Base64 string to decode...'
             }
-            className="code-editor w-full rounded-xl border border-slate-200 bg-[#F8FBFF] p-3.5 text-sm text-[#172554] focus:border-[#2563EB] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#2563EB]/20 dark:border-slate-700 dark:bg-[#071426] dark:text-slate-100"
+            className="code-editor w-full max-w-full min-w-0 rounded-xl border border-slate-200 bg-[#F8FBFF] p-3.5 text-sm text-[#172554] focus:border-[#2563EB] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#2563EB]/20 dark:border-slate-700 dark:bg-[#071426] dark:text-slate-100"
           />
         </div>
-        <div className="space-y-2">
-          <div className="flex items-center justify-between text-xs font-semibold text-slate-600 dark:text-slate-400">
+        <div className="min-w-0 space-y-2">
+          <div className="flex items-center justify-between gap-2 text-xs font-semibold text-slate-600 dark:text-slate-400">
             <span>{mode === 'encode' ? 'Base64 Output' : 'Decoded UTF-8 Text'}</span>
-            <span className="font-mono tabular-nums">{getByteLength(output)} B</span>
+            <span className="shrink-0 font-mono tabular-nums">{getByteLength(output)} B</span>
           </div>
           <textarea
             readOnly
@@ -831,7 +831,7 @@ function Base64Workspace({ tool, mode }: { tool: ToolDefinition; mode: 'encode' 
             rows={9}
             spellCheck={false}
             placeholder="Result will appear here..."
-            className="code-editor w-full rounded-xl border border-slate-200 bg-slate-50 p-3.5 text-sm text-[#172554] focus:outline-none dark:border-slate-700 dark:bg-[#081931] dark:text-cyan-100"
+            className="code-editor w-full max-w-full min-w-0 rounded-xl border border-slate-200 bg-slate-50 p-3.5 text-sm text-[#172554] focus:outline-none dark:border-slate-700 dark:bg-[#081931] dark:text-cyan-100"
           />
         </div>
       </div>
@@ -902,11 +902,11 @@ function UrlWorkspace({ tool, mode }: { tool: ToolDefinition; mode: 'encode' | '
   }, [tool.slug]);
 
   return (
-    <div className="space-y-4">
+    <div className="w-full min-w-0 space-y-4">
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <div className="flex flex-wrap items-center gap-4">
+        <div className="flex min-w-0 flex-wrap items-center gap-3 sm:gap-4">
           {mode === 'encode' && (
-            <div className="inline-flex items-center gap-1 rounded-xl border border-slate-200 bg-[#F4F8FF] p-1 dark:border-slate-700 dark:bg-[#071426]">
+            <div className="flex max-w-full flex-wrap items-center gap-1 rounded-xl border border-slate-200 bg-[#F4F8FF] p-1 dark:border-slate-700 dark:bg-[#071426]">
               <button
                 type="button"
                 onClick={() => {
@@ -950,7 +950,7 @@ function UrlWorkspace({ tool, mode }: { tool: ToolDefinition; mode: 'encode' | '
             <span>{mode === 'encode' ? 'Encode spaces as "+"' : 'Decode "+" as space'}</span>
           </label>
         </div>
-        <div className="flex items-center gap-2">
+        <div className="flex flex-wrap items-center gap-2">
           <button
             type="button"
             onClick={() => {
@@ -980,7 +980,7 @@ function UrlWorkspace({ tool, mode }: { tool: ToolDefinition; mode: 'encode' | '
       {error && <ErrorAlert message={error} />}
 
       <div className="grid gap-4 lg:grid-cols-2">
-        <div className="space-y-2">
+        <div className="min-w-0 space-y-2">
           <span className="text-xs font-semibold text-slate-600 dark:text-slate-400">
             {mode === 'encode' ? 'Unencoded URL / Text' : 'Encoded URL Input'}
           </span>
@@ -989,10 +989,10 @@ function UrlWorkspace({ tool, mode }: { tool: ToolDefinition; mode: 'encode' | '
             onChange={(e) => setInput(e.target.value)}
             rows={7}
             spellCheck={false}
-            className="code-editor w-full rounded-xl border border-slate-200 bg-[#F8FBFF] p-3.5 text-sm text-[#172554] focus:border-[#2563EB] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#2563EB]/20 dark:border-slate-700 dark:bg-[#071426] dark:text-slate-100"
+            className="code-editor w-full max-w-full min-w-0 rounded-xl border border-slate-200 bg-[#F8FBFF] p-3.5 text-sm text-[#172554] focus:border-[#2563EB] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#2563EB]/20 dark:border-slate-700 dark:bg-[#071426] dark:text-slate-100"
           />
         </div>
-        <div className="space-y-2">
+        <div className="min-w-0 space-y-2">
           <span className="text-xs font-semibold text-slate-600 dark:text-slate-400">
             {mode === 'encode' ? 'Encoded Output' : 'Decoded Output'}
           </span>
@@ -1001,7 +1001,7 @@ function UrlWorkspace({ tool, mode }: { tool: ToolDefinition; mode: 'encode' | '
             value={output}
             rows={7}
             spellCheck={false}
-            className="code-editor w-full rounded-xl border border-slate-200 bg-slate-50 p-3.5 text-sm text-[#172554] focus:outline-none dark:border-slate-700 dark:bg-[#081931] dark:text-cyan-100"
+            className="code-editor w-full max-w-full min-w-0 rounded-xl border border-slate-200 bg-slate-50 p-3.5 text-sm text-[#172554] focus:outline-none dark:border-slate-700 dark:bg-[#081931] dark:text-cyan-100"
           />
         </div>
       </div>
@@ -1026,26 +1026,26 @@ function UrlWorkspace({ tool, mode }: { tool: ToolDefinition; mode: 'encode' | '
       </div>
 
       {parsed && (
-        <div className="rounded-xl border border-slate-200 bg-[#F8FBFF] p-4 dark:border-slate-800 dark:bg-[#071426]">
+        <div className="min-w-0 rounded-xl border border-slate-200 bg-[#F8FBFF] p-4 dark:border-slate-800 dark:bg-[#071426]">
           <h3 className="text-xs font-bold uppercase tracking-wider text-[#2563EB] dark:text-[#06B6D4]">
             Parsed URL Components
           </h3>
           <div className="mt-3 grid gap-2 text-sm sm:grid-cols-3">
-            <div>
+            <div className="min-w-0">
               <span className="text-xs text-slate-500 dark:text-slate-400">Host</span>
-              <p className="font-mono text-xs font-semibold text-[#172554] dark:text-white">{parsed.host}</p>
+              <p className="break-all font-mono text-xs font-semibold text-[#172554] dark:text-white">{parsed.host}</p>
             </div>
-            <div>
+            <div className="min-w-0">
               <span className="text-xs text-slate-500 dark:text-slate-400">Pathname</span>
-              <p className="font-mono text-xs font-semibold text-[#172554] dark:text-white">{parsed.pathname}</p>
+              <p className="break-all font-mono text-xs font-semibold text-[#172554] dark:text-white">{parsed.pathname}</p>
             </div>
-            <div>
+            <div className="min-w-0">
               <span className="text-xs text-slate-500 dark:text-slate-400">Protocol</span>
-              <p className="font-mono text-xs font-semibold text-[#172554] dark:text-white">{parsed.protocol}</p>
+              <p className="break-all font-mono text-xs font-semibold text-[#172554] dark:text-white">{parsed.protocol}</p>
             </div>
           </div>
           {parsed.params.length > 0 && (
-            <div className="mt-3 overflow-x-auto">
+            <div className="mt-3 w-full max-w-full overflow-x-auto">
               <table className="w-full text-left text-xs">
                 <thead>
                   <tr className="border-b border-slate-200 text-slate-500 dark:border-slate-700 dark:text-slate-400">
@@ -1057,7 +1057,7 @@ function UrlWorkspace({ tool, mode }: { tool: ToolDefinition; mode: 'encode' | '
                   {parsed.params.map((p, i) => (
                     <tr key={`${p.key}-${i}`}>
                       <td className="py-1.5 pr-4 font-semibold text-[#2563EB] dark:text-[#06B6D4]">{p.key}</td>
-                      <td className="py-1.5 text-[#172554] dark:text-slate-200">{p.value}</td>
+                      <td className="break-all py-1.5 text-[#172554] dark:text-slate-200">{p.value}</td>
                     </tr>
                   ))}
                 </tbody>
@@ -1091,7 +1091,7 @@ function UuidGeneratorWorkspace() {
   };
 
   return (
-    <div className="space-y-4">
+    <div className="w-full min-w-0 space-y-4">
       <div className="flex flex-wrap items-center gap-4 rounded-xl border border-slate-200 bg-[#F8FBFF] p-4 dark:border-slate-800 dark:bg-[#071426]">
         <label className="flex items-center gap-2 text-sm font-medium text-[#172554] dark:text-slate-200">
           <span>Quantity (1–100)</span>
@@ -1185,7 +1185,7 @@ function UuidGeneratorWorkspace() {
               className="flex items-center justify-between gap-3 px-4 py-2.5 hover:bg-[#F4F8FF] dark:hover:bg-[#0D1E38]"
             >
               <div className="flex min-w-0 items-center gap-3">
-                <span className="w-6 font-mono text-xs tabular-nums text-slate-400">
+                <span className="w-6 shrink-0 font-mono text-xs tabular-nums text-slate-400">
                   {index + 1}.
                 </span>
                 <code className="truncate font-mono text-sm font-medium text-[#172554] dark:text-cyan-100">
@@ -1264,7 +1264,7 @@ function RegexTesterWorkspace() {
   const result = useMemo(() => runRegexTest(pattern, flags, testText), [pattern, flags, testText]);
 
   return (
-    <div className="space-y-4">
+    <div className="w-full min-w-0 space-y-4">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div className="flex flex-wrap items-center gap-2">
           <span className="text-xs font-semibold text-slate-500 dark:text-slate-400">Presets:</span>
@@ -1297,20 +1297,20 @@ function RegexTesterWorkspace() {
       </div>
 
       <div className="grid gap-3 md:grid-cols-[1fr_auto]">
-        <div className="flex items-center rounded-xl border border-slate-200 bg-[#F8FBFF] px-3 focus-within:border-[#2563EB] focus-within:bg-white focus-within:ring-2 focus-within:ring-[#2563EB]/20 dark:border-slate-700 dark:bg-[#071426]">
-          <span className="font-mono text-base text-slate-400">/</span>
+        <div className="flex w-full min-w-0 items-center rounded-xl border border-slate-200 bg-[#F8FBFF] px-3 focus-within:border-[#2563EB] focus-within:bg-white focus-within:ring-2 focus-within:ring-[#2563EB]/20 dark:border-slate-700 dark:bg-[#071426]">
+          <span className="shrink-0 font-mono text-base text-slate-400">/</span>
           <input
             type="text"
             value={pattern}
             onChange={(e) => setPattern(e.target.value)}
             spellCheck={false}
             placeholder="Enter regular expression pattern..."
-            className="w-full bg-transparent px-2 py-2.5 font-mono text-sm text-[#172554] focus:outline-none dark:text-white"
+            className="w-full min-w-0 flex-1 bg-transparent px-2 py-2.5 font-mono text-sm text-[#172554] focus:outline-none dark:text-white"
           />
-          <span className="font-mono text-base text-slate-400">/{flags}</span>
+          <span className="shrink-0 font-mono text-base text-slate-400">/{flags}</span>
         </div>
 
-        <div className="flex items-center gap-1.5 rounded-xl border border-slate-200 bg-[#F4F8FF] p-1 dark:border-slate-700 dark:bg-[#071426]">
+        <div className="flex w-fit max-w-full flex-wrap items-center gap-1.5 rounded-xl border border-slate-200 bg-[#F4F8FF] p-1 dark:border-slate-700 dark:bg-[#071426]">
           {[
             { f: 'g', title: 'Global' },
             { f: 'i', title: 'Ignore Case' },
@@ -1343,7 +1343,7 @@ function RegexTesterWorkspace() {
       )}
 
       <div className="grid gap-4 lg:grid-cols-2">
-        <div className="space-y-2">
+        <div className="min-w-0 space-y-2">
           <label className="text-xs font-semibold text-slate-600 dark:text-slate-400">
             Test String
           </label>
@@ -1353,17 +1353,17 @@ function RegexTesterWorkspace() {
             rows={7}
             spellCheck={false}
             placeholder="Enter sample text to test matches against..."
-            className="code-editor w-full rounded-xl border border-slate-200 bg-[#F8FBFF] p-3.5 text-sm text-[#172554] focus:border-[#2563EB] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#2563EB]/20 dark:border-slate-700 dark:bg-[#071426] dark:text-slate-100"
+            className="code-editor w-full max-w-full min-w-0 rounded-xl border border-slate-200 bg-[#F8FBFF] p-3.5 text-sm text-[#172554] focus:border-[#2563EB] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#2563EB]/20 dark:border-slate-700 dark:bg-[#071426] dark:text-slate-100"
           />
         </div>
-        <div className="space-y-2">
-          <div className="flex items-center justify-between text-xs font-semibold text-slate-600 dark:text-slate-400">
+        <div className="min-w-0 space-y-2">
+          <div className="flex items-center justify-between gap-2 text-xs font-semibold text-slate-600 dark:text-slate-400">
             <span>Highlighted Match Preview</span>
-            <span className="font-mono tabular-nums text-[#2563EB] dark:text-[#06B6D4]">
+            <span className="shrink-0 font-mono tabular-nums text-[#2563EB] dark:text-[#06B6D4]">
               {result.matches.length} {result.matches.length === 1 ? 'match' : 'matches'}
             </span>
           </div>
-          <div className="min-h-[178px] whitespace-pre-wrap break-words rounded-xl border border-slate-200 bg-slate-50 p-3.5 font-mono text-sm text-[#172554] dark:border-slate-700 dark:bg-[#081931] dark:text-slate-200">
+          <div className="min-h-[178px] w-full max-w-full min-w-0 overflow-x-auto whitespace-pre-wrap [overflow-wrap:anywhere] rounded-xl border border-slate-200 bg-slate-50 p-3.5 font-mono text-sm text-[#172554] dark:border-slate-700 dark:bg-[#081931] dark:text-slate-200">
             {result.segments.length === 0 ? (
               <span className="text-slate-400">Matches will highlight here live...</span>
             ) : (
@@ -1397,7 +1397,7 @@ function RegexTesterWorkspace() {
       </div>
 
       {result.valid && result.matches.length > 0 && (
-        <div className="overflow-x-auto rounded-xl border border-slate-200 dark:border-slate-800">
+        <div className="w-full max-w-full overflow-x-auto rounded-xl border border-slate-200 dark:border-slate-800">
           <table className="w-full text-left text-xs">
             <thead className="bg-[#F4F8FF] text-slate-600 dark:bg-[#071426] dark:text-slate-300">
               <tr>
@@ -1460,14 +1460,14 @@ function TimestampConverterWorkspace() {
   const currentSec = Math.floor(nowMs / 1000);
 
   return (
-    <div className="space-y-6">
+    <div className="w-full min-w-0 space-y-6">
       {/* Live Unix Clock Strip */}
       <div className="flex flex-wrap items-center justify-between gap-4 rounded-xl border border-blue-200/80 bg-[#F4F8FF] p-4 dark:border-slate-800 dark:bg-[#071426]">
-        <div className="flex items-center gap-3">
-          <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#2563EB]/10 text-[#2563EB] dark:bg-[#2563EB]/20 dark:text-[#06B6D4]">
+        <div className="flex min-w-0 items-center gap-3">
+          <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#2563EB]/10 text-[#2563EB] dark:bg-[#2563EB]/20 dark:text-[#06B6D4]">
             <Clock className="h-5 w-5" />
           </div>
-          <div>
+          <div className="min-w-0">
             <div className="text-xs font-medium text-slate-500 dark:text-slate-400">
               Live Current Unix Epoch
             </div>
@@ -1490,12 +1490,12 @@ function TimestampConverterWorkspace() {
       </div>
 
       {/* Unix -> Human Date */}
-      <div className="space-y-4">
+      <div className="min-w-0 space-y-4">
         <h3 className="text-base font-bold text-[#172554] dark:text-white">
           Unix Timestamp to Human-Readable Date
         </h3>
         <div className="grid gap-3 md:grid-cols-3">
-          <div className="space-y-1.5">
+          <div className="min-w-0 space-y-1.5">
             <label className="text-xs font-semibold text-slate-600 dark:text-slate-400">
               Unix Timestamp
             </label>
@@ -1504,31 +1504,31 @@ function TimestampConverterWorkspace() {
               value={timestampInput}
               onChange={(e) => setTimestampInput(e.target.value)}
               placeholder="e.g. 1735689600"
-              className="w-full rounded-xl border border-slate-200 bg-[#F8FBFF] px-3.5 py-2.5 font-mono text-sm tabular-nums text-[#172554] focus:border-[#2563EB] focus:bg-white focus:outline-none dark:border-slate-700 dark:bg-[#071426] dark:text-white"
+              className="w-full max-w-full min-w-0 rounded-xl border border-slate-200 bg-[#F8FBFF] px-3.5 py-2.5 font-mono text-sm tabular-nums text-[#172554] focus:border-[#2563EB] focus:bg-white focus:outline-none dark:border-slate-700 dark:bg-[#071426] dark:text-white"
             />
           </div>
-          <div className="space-y-1.5">
+          <div className="min-w-0 space-y-1.5">
             <label className="text-xs font-semibold text-slate-600 dark:text-slate-400">
               Input Unit
             </label>
             <select
               value={unit}
               onChange={(e) => setUnit(e.target.value as TimestampUnit)}
-              className="w-full rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 text-sm text-[#172554] focus:border-[#2563EB] focus:outline-none dark:border-slate-700 dark:bg-[#071426] dark:text-white"
+              className="w-full max-w-full min-w-0 rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 text-sm text-[#172554] focus:border-[#2563EB] focus:outline-none dark:border-slate-700 dark:bg-[#071426] dark:text-white"
             >
               <option value="auto">Auto-Detect (10d = s, 13d = ms)</option>
               <option value="seconds">Seconds (10-digit Unix)</option>
               <option value="milliseconds">Milliseconds (13-digit JS)</option>
             </select>
           </div>
-          <div className="space-y-1.5">
+          <div className="min-w-0 space-y-1.5">
             <label className="text-xs font-semibold text-slate-600 dark:text-slate-400">
               Target Timezone
             </label>
             <select
               value={timezone}
               onChange={(e) => setTimezone(e.target.value)}
-              className="w-full rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 text-sm text-[#172554] focus:border-[#2563EB] focus:outline-none dark:border-slate-700 dark:bg-[#071426] dark:text-white"
+              className="w-full max-w-full min-w-0 rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 text-sm text-[#172554] focus:border-[#2563EB] focus:outline-none dark:border-slate-700 dark:bg-[#071426] dark:text-white"
             >
               {COMMON_TIMEZONES.map((tz) => (
                 <option key={tz.value} value={tz.value}>
@@ -1586,9 +1586,9 @@ function TimestampConverterWorkspace() {
             ].map((row) => (
               <div
                 key={row.key}
-                className="flex items-start justify-between gap-2 rounded-xl border border-slate-200 bg-white p-3.5 dark:border-slate-800 dark:bg-[#071426]"
+                className="flex min-w-0 items-start justify-between gap-2 rounded-xl border border-slate-200 bg-white p-3.5 dark:border-slate-800 dark:bg-[#071426]"
               >
-                <div className="min-w-0">
+                <div className="min-w-0 flex-1">
                   <div className="text-xs text-slate-500 dark:text-slate-400">{row.label}</div>
                   <div className="mt-1 break-all font-mono text-sm font-semibold tabular-nums text-[#172554] dark:text-cyan-100">
                     {row.value}
@@ -1614,7 +1614,7 @@ function TimestampConverterWorkspace() {
       </div>
 
       {/* Date -> Unix */}
-      <div className="space-y-3 border-t border-slate-200 pt-5 dark:border-slate-800">
+      <div className="min-w-0 space-y-3 border-t border-slate-200 pt-5 dark:border-slate-800">
         <h3 className="text-base font-bold text-[#172554] dark:text-white">
           Date & Time to Unix Timestamp
         </h3>
@@ -1624,7 +1624,7 @@ function TimestampConverterWorkspace() {
             step="1"
             value={dateInput}
             onChange={(e) => setDateInput(e.target.value)}
-            className="rounded-xl border border-slate-200 bg-[#F8FBFF] px-3.5 py-2.5 font-mono text-sm text-[#172554] focus:border-[#2563EB] focus:outline-none dark:border-slate-700 dark:bg-[#071426] dark:text-white"
+            className="w-full max-w-full min-w-0 rounded-xl border border-slate-200 bg-[#F8FBFF] px-3.5 py-2.5 font-mono text-sm text-[#172554] focus:border-[#2563EB] focus:outline-none sm:w-auto dark:border-slate-700 dark:bg-[#071426] dark:text-white"
           />
           <label className="flex cursor-pointer items-center gap-2 text-sm text-slate-700 dark:text-slate-300">
             <input
@@ -1699,18 +1699,18 @@ function HashGeneratorWorkspace({ tool }: { tool: ToolDefinition }) {
   }, [hashes, normalizedVerify]);
 
   return (
-    <div className="space-y-4">
+    <div className="w-full min-w-0 space-y-4">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <label className="flex cursor-pointer items-center gap-2 text-sm text-slate-700 dark:text-slate-300">
           <input
             type="checkbox"
             checked={uppercase}
             onChange={(e) => setUppercase(e.target.checked)}
-            className="h-4 w-4 accent-[#2563EB]"
+            className="h-4 w-4 shrink-0 accent-[#2563EB]"
           />
           <span>Uppercase Hex Output</span>
         </label>
-        <div className="flex items-center gap-2">
+        <div className="flex flex-wrap items-center gap-2">
           <button
             type="button"
             onClick={() => setInput(tool.exampleInput)}
@@ -1733,9 +1733,9 @@ function HashGeneratorWorkspace({ tool }: { tool: ToolDefinition }) {
       </div>
 
       <div className="space-y-2">
-        <div className="flex items-center justify-between text-xs font-semibold text-slate-600 dark:text-slate-400">
+        <div className="flex items-center justify-between gap-2 text-xs font-semibold text-slate-600 dark:text-slate-400">
           <span>Input Text (Hashed locally via Web Crypto SubtleCrypto)</span>
-          <span className="font-mono tabular-nums">{getByteLength(input)} B</span>
+          <span className="shrink-0 font-mono tabular-nums">{getByteLength(input)} B</span>
         </div>
         <textarea
           value={input}
@@ -1743,7 +1743,7 @@ function HashGeneratorWorkspace({ tool }: { tool: ToolDefinition }) {
           rows={4}
           spellCheck={false}
           placeholder="Type or paste text to hash with SHA-256, SHA-512, SHA-384, and SHA-1..."
-          className="code-editor w-full rounded-xl border border-slate-200 bg-[#F8FBFF] p-3.5 text-sm text-[#172554] focus:border-[#2563EB] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#2563EB]/20 dark:border-slate-700 dark:bg-[#071426] dark:text-slate-100"
+          className="code-editor w-full max-w-full min-w-0 rounded-xl border border-slate-200 bg-[#F8FBFF] p-3.5 text-sm text-[#172554] focus:border-[#2563EB] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#2563EB]/20 dark:border-slate-700 dark:bg-[#071426] dark:text-slate-100"
         />
       </div>
 
@@ -1754,10 +1754,10 @@ function HashGeneratorWorkspace({ tool }: { tool: ToolDefinition }) {
           {(['SHA-256', 'SHA-512', 'SHA-384', 'SHA-1'] as HashAlgorithm[]).map((algo) => (
             <div
               key={algo}
-              className="flex flex-col gap-2 rounded-xl border border-slate-200 bg-white p-3.5 sm:flex-row sm:items-center sm:justify-between dark:border-slate-800 dark:bg-[#071426]"
+              className="flex min-w-0 flex-col gap-2 rounded-xl border border-slate-200 bg-white p-3.5 sm:flex-row sm:items-center sm:justify-between dark:border-slate-800 dark:bg-[#071426]"
             >
               <div className="min-w-0 flex-1">
-                <div className="flex items-center gap-2 text-xs font-bold text-[#2563EB] dark:text-[#06B6D4]">
+                <div className="flex flex-wrap items-center gap-2 text-xs font-bold text-[#2563EB] dark:text-[#06B6D4]">
                   <span>{algo}</span>
                   {algo === 'SHA-1' && (
                     <span className="font-normal text-slate-500 dark:text-slate-400">
@@ -1824,26 +1824,26 @@ function ColorConverterWorkspace({ tool }: { tool: ToolDefinition }) {
   const result = useMemo(() => parseAndConvertColor(input), [input]);
 
   return (
-    <div className="space-y-5">
+    <div className="w-full min-w-0 space-y-5">
       <div className="grid gap-4 md:grid-cols-[1fr_auto]">
-        <div className="space-y-1.5">
+        <div className="min-w-0 space-y-1.5">
           <label className="text-xs font-semibold text-slate-600 dark:text-slate-400">
             Enter HEX, RGB, or HSL Color
           </label>
-          <div className="flex items-center gap-2">
+          <div className="flex min-w-0 items-center gap-2">
             <input
               type="text"
               value={input}
               onChange={(e) => setInput(e.target.value)}
               placeholder="#2563EB, rgb(37, 99, 235), or hsl(221, 83%, 53%)"
-              className="w-full rounded-xl border border-slate-200 bg-[#F8FBFF] px-3.5 py-2.5 font-mono text-sm text-[#172554] focus:border-[#2563EB] focus:bg-white focus:outline-none dark:border-slate-700 dark:bg-[#071426] dark:text-white"
+              className="w-full min-w-0 flex-1 rounded-xl border border-slate-200 bg-[#F8FBFF] px-3.5 py-2.5 font-mono text-sm text-[#172554] focus:border-[#2563EB] focus:bg-white focus:outline-none dark:border-slate-700 dark:bg-[#071426] dark:text-white"
             />
             <input
               type="color"
               aria-label="Visual color picker"
               value={result.valid && result.hex ? result.hex : '#2563EB'}
               onChange={(e) => setInput(e.target.value.toUpperCase())}
-              className="h-11 w-14 cursor-pointer rounded-xl border border-slate-200 bg-white p-1 dark:border-slate-700 dark:bg-[#071426]"
+              className="h-11 w-14 shrink-0 cursor-pointer rounded-xl border border-slate-200 bg-white p-1 dark:border-slate-700 dark:bg-[#071426]"
             />
           </div>
         </div>
@@ -1879,7 +1879,7 @@ function ColorConverterWorkspace({ tool }: { tool: ToolDefinition }) {
         <div className="grid gap-4 lg:grid-cols-[220px_1fr]">
           {/* Preview Swatch */}
           <div
-            className="flex min-h-[180px] flex-col justify-between rounded-2xl border border-slate-200 p-4 dark:border-slate-700"
+            className="flex min-h-[180px] min-w-0 flex-col justify-between rounded-2xl border border-slate-200 p-4 dark:border-slate-700"
             style={{ backgroundColor: result.hex }}
           >
             <span className="inline-block w-fit rounded-lg bg-white/90 px-2.5 py-1 font-mono text-xs font-bold text-[#172554]">
@@ -1892,7 +1892,7 @@ function ColorConverterWorkspace({ tool }: { tool: ToolDefinition }) {
           </div>
 
           {/* Converted Formats */}
-          <div className="space-y-3">
+          <div className="min-w-0 space-y-3">
             {[
               { label: 'HEX', value: result.hex, key: 'hex' },
               { label: 'RGB', value: result.rgb, key: 'rgb' },
@@ -1900,20 +1900,20 @@ function ColorConverterWorkspace({ tool }: { tool: ToolDefinition }) {
             ].map((item) => (
               <div
                 key={item.key}
-                className="flex items-center justify-between gap-3 rounded-xl border border-slate-200 bg-white px-4 py-3 dark:border-slate-800 dark:bg-[#071426]"
+                className="flex min-w-0 items-center justify-between gap-3 rounded-xl border border-slate-200 bg-white px-4 py-3 dark:border-slate-800 dark:bg-[#071426]"
               >
-                <div>
+                <div className="min-w-0 flex-1">
                   <div className="text-xs font-semibold text-slate-500 dark:text-slate-400">
                     {item.label}
                   </div>
-                  <code className="font-mono text-sm font-bold text-[#172554] dark:text-cyan-100">
+                  <code className="block break-all font-mono text-sm font-bold text-[#172554] dark:text-cyan-100">
                     {item.value}
                   </code>
                 </div>
                 <button
                   type="button"
                   onClick={() => copyText(item.value ?? '', item.key)}
-                  className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 px-3 py-1.5 text-xs font-semibold text-slate-600 hover:border-[#2563EB] hover:text-[#2563EB] dark:border-slate-700 dark:text-slate-300"
+                  className="inline-flex shrink-0 items-center gap-1.5 rounded-lg border border-slate-200 px-3 py-1.5 text-xs font-semibold text-slate-600 hover:border-[#2563EB] hover:text-[#2563EB] dark:border-slate-700 dark:text-slate-300"
                 >
                   {copiedKey === item.key ? <Check className="h-3.5 w-3.5 text-emerald-600" /> : <Copy className="h-3.5 w-3.5" />}
                   {copiedKey === item.key ? 'Copied' : 'Copy'}

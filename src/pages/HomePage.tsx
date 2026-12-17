@@ -47,7 +47,7 @@ function SectionHeader({
 }) {
   return (
     <div className="mb-7 flex flex-col justify-between gap-3 sm:flex-row sm:items-end">
-      <div>
+      <div className="min-w-0">
         <h2 className="text-2xl font-extrabold tracking-tight text-[#172554] sm:text-3xl dark:text-white">
           {title}
         </h2>
@@ -136,16 +136,16 @@ export function HomePage() {
       />
 
       {/* 5. HERO SECTION (Exact RajToolBox Hero Architecture + Tech Visual) */}
-      <section className="tech-hero-backdrop border-b border-slate-200/80 bg-white dark:border-slate-800/80 dark:bg-[#071426]">
-        <div className="mx-auto max-w-7xl px-4 pb-14 pt-12 sm:px-6 lg:px-8 lg:pb-18 lg:pt-16">
+      <section className="tech-hero-backdrop w-full max-w-full overflow-hidden border-b border-slate-200/80 bg-white dark:border-slate-800/80 dark:bg-[#071426]">
+        <div className="mx-auto w-full max-w-7xl px-4 pb-14 pt-12 sm:px-6 lg:px-8 lg:pb-18 lg:pt-16">
           <div className="grid items-center gap-10 lg:grid-cols-12">
             {/* Left / Center Core Hero Copy & Controls */}
-            <div className="mx-auto max-w-2xl text-center lg:col-span-7 lg:mx-0 lg:text-left">
+            <div className="mx-auto w-full min-w-0 max-w-2xl text-center lg:col-span-7 lg:mx-0 lg:text-left">
               <p className="text-xs font-bold tracking-[0.14em] text-[#2563EB] uppercase dark:text-[#06B6D4]">
                 Client-Side Developer Utilities · {SITE_CONFIG.tagline}
               </p>
 
-              <h1 className="mt-4 text-4xl font-extrabold leading-[1.1] tracking-tight text-[#172554] sm:text-5xl lg:text-[3.25rem] dark:text-white">
+              <h1 className="mt-4 break-words text-3xl font-extrabold leading-[1.1] tracking-tight text-[#172554] sm:text-5xl lg:text-[3.25rem] dark:text-white">
                 {SITE_CONFIG.heroHeadlineMain}{' '}
                 <span className="tech-gradient-text block sm:inline">
                   {SITE_CONFIG.heroHeadlineAccent}
@@ -157,7 +157,7 @@ export function HomePage() {
               </p>
 
               {/* RajToolBox Pill Search Bar */}
-              <div className="mt-7 max-w-xl mx-auto lg:mx-0">
+              <div className="mt-7 mx-auto w-full max-w-xl lg:mx-0">
                 <SearchBar variant="hero" />
               </div>
 
@@ -165,14 +165,14 @@ export function HomePage() {
               <div className="mt-6 flex flex-col items-center gap-3 sm:flex-row sm:justify-center lg:justify-start">
                 <Link
                   to="/tools"
-                  className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-[#2563EB] px-7 py-3.5 text-sm font-bold text-white shadow-md shadow-blue-600/25 transition hover:bg-blue-700 sm:w-auto whitespace-nowrap"
+                  className="inline-flex w-full max-w-full items-center justify-center gap-2 rounded-full bg-[#2563EB] px-6 py-3.5 text-sm font-bold text-white shadow-md shadow-blue-600/25 transition hover:bg-blue-700 sm:w-auto sm:px-7 whitespace-nowrap"
                 >
                   <span>Explore All Tools ({allTools.length})</span>
-                  <ArrowRight className="h-4 w-4" />
+                  <ArrowRight className="h-4 w-4 shrink-0" />
                 </Link>
                 <a
                   href="#categories"
-                  className="inline-flex w-full items-center justify-center gap-2 rounded-full border border-slate-200 bg-white px-7 py-3.5 text-sm font-bold text-[#172554] shadow-xs transition hover:border-[#2563EB] hover:text-[#2563EB] sm:w-auto whitespace-nowrap dark:border-slate-700 dark:bg-[#0D1E38] dark:text-white dark:hover:border-[#06B6D4] dark:hover:text-[#06B6D4]"
+                  className="inline-flex w-full max-w-full items-center justify-center gap-2 rounded-full border border-slate-200 bg-white px-6 py-3.5 text-sm font-bold text-[#172554] shadow-xs transition hover:border-[#2563EB] hover:text-[#2563EB] sm:w-auto sm:px-7 whitespace-nowrap dark:border-slate-700 dark:bg-[#0D1E38] dark:text-white dark:hover:border-[#06B6D4] dark:hover:text-[#06B6D4]"
                 >
                   Browse Categories
                 </a>
@@ -180,7 +180,7 @@ export function HomePage() {
             </div>
 
             {/* Right Premium Tech Workstation Visual */}
-            <div className="lg:col-span-5">
+            <div className="w-full min-w-0 lg:col-span-5">
               <div className="overflow-hidden rounded-2xl border border-slate-200/90 bg-[#071426] shadow-xl shadow-blue-950/10 dark:border-slate-800">
                 {!heroImgFailed ? (
                   <img
@@ -197,7 +197,7 @@ export function HomePage() {
                     <p className="mt-1 text-xs text-slate-300">{SITE_CONFIG.tagline}</p>
                   </div>
                 )}
-                <div className="flex items-center justify-between border-t border-slate-800 bg-[#0A192F] px-4 py-3 text-xs text-slate-300">
+                <div className="flex flex-wrap items-center justify-between gap-2 border-t border-slate-800 bg-[#0A192F] px-4 py-3 text-xs text-slate-300">
                   <span className="font-mono font-semibold text-[#06B6D4]">rajtechbox.online</span>
                   <span className="tabular-nums text-slate-400">
                     {allTools.length} Browser Tools · {categories.length} Categories
@@ -232,7 +232,7 @@ export function HomePage() {
       </section>
 
       {/* 6. FEATURED TOOLS */}
-      <section className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
+      <section className="mx-auto w-full max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
         <SectionHeader
           title="Featured Tech Tools"
           subtitle="Core developer and engineering utilities designed for fast, accurate browser-side execution."
@@ -246,7 +246,7 @@ export function HomePage() {
         </div>
 
         {/* Responsive Horizontal Ad Slot: 728x90 wide desktop (>=1024px), 468x60 tablet (768-1023px), 320x50 mobile (<768px) */}
-        <div className="mt-10 flex justify-center">
+        <div className="mt-10 flex w-full max-w-full justify-center">
           <AdsterraBanner728x90 />
           <AdsterraBanner468x60 tabletOnly />
           <AdsterraBanner320x50 />
@@ -254,8 +254,8 @@ export function HomePage() {
       </section>
 
       {/* 7. POPULAR TOOLS */}
-      <section className="border-y border-slate-200/80 bg-white/70 py-14 dark:border-slate-800/80 dark:bg-[#09182E]">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <section className="w-full border-y border-slate-200/80 bg-white/70 py-14 dark:border-slate-800/80 dark:bg-[#09182E]">
+        <div className="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
           <SectionHeader
             title="Popular Tools"
             subtitle="Frequently used utilities for formatting API responses, encoding strings, testing patterns, and converting values."
@@ -271,9 +271,9 @@ export function HomePage() {
       </section>
 
       {/* 8. TECHNOLOGY TOOL CATEGORIES (All 15 Categories) */}
-      <section id="categories" className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
+      <section id="categories" className="mx-auto w-full max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
         <div className="mb-7 flex flex-col justify-between gap-4 md:flex-row md:items-end">
-          <div>
+          <div className="min-w-0">
             <h2 className="text-2xl font-extrabold tracking-tight text-[#172554] sm:text-3xl dark:text-white">
               Technology Tool Categories
             </h2>
@@ -281,7 +281,7 @@ export function HomePage() {
               Browse all {categories.length} organized technology categories covering development, code formatting, security, and data conversion.
             </p>
           </div>
-          <div className="w-full md:w-72">
+          <div className="w-full md:w-72 md:shrink-0">
             <input
               type="search"
               value={categoryFilter}
@@ -307,8 +307,8 @@ export function HomePage() {
       </section>
 
       {/* 9. RECENTLY ADDED TOOLS */}
-      <section className="border-y border-slate-200/80 bg-white/70 py-14 dark:border-slate-800/80 dark:bg-[#09182E]">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <section className="w-full border-y border-slate-200/80 bg-white/70 py-14 dark:border-slate-800/80 dark:bg-[#09182E]">
+        <div className="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
           <SectionHeader
             title="Recently Added Tools"
             subtitle="Newest code minifiers, Web Crypto hash generators, timezone converters, and debugging utilities."
@@ -322,14 +322,14 @@ export function HomePage() {
           </div>
 
           {/* 300x250 Content Banner between sections */}
-          <div className="mt-10 flex justify-center">
+          <div className="mt-10 flex w-full max-w-full justify-center">
             <AdsterraBanner300x250 />
           </div>
         </div>
       </section>
 
       {/* 10, 11, 12. FOCUSED CATEGORY SHOWCASES (Developer, Programming, Web Dev) */}
-      <section className="mx-auto max-w-7xl space-y-14 px-4 py-14 sm:px-6 lg:px-8">
+      <section className="mx-auto w-full max-w-7xl space-y-14 px-4 py-14 sm:px-6 lg:px-8">
         <div>
           <SectionHeader
             title="Developer Tools"
@@ -374,14 +374,14 @@ export function HomePage() {
       </section>
 
       {/* RAJTOOLBOX TRUST FEATURE CARDS (Screenshot 3 Reference) */}
-      <section className="border-y border-slate-200/80 bg-white/80 py-14 dark:border-slate-800/80 dark:bg-[#09182E]">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <section className="w-full border-y border-slate-200/80 bg-white/80 py-14 dark:border-slate-800/80 dark:bg-[#09182E]">
+        <div className="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
           <SectionHeader
             title="Why Developers Choose RajTechBox"
             subtitle="Built on the RajToolBox philosophy: private local processing, instant native speed, and zero friction."
           />
           <div className="grid gap-5 md:grid-cols-3">
-            <div className="rounded-2xl border border-slate-200/85 bg-white p-6 shadow-sm dark:border-slate-800 dark:bg-[#0D1E38]">
+            <div className="min-w-0 rounded-2xl border border-slate-200/85 bg-white p-6 shadow-sm dark:border-slate-800 dark:bg-[#0D1E38]">
               <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-emerald-50 text-emerald-600 dark:bg-emerald-950/60 dark:text-emerald-400">
                 <ShieldCheck className="h-6 w-6" />
               </div>
@@ -394,7 +394,7 @@ export function HomePage() {
               </p>
             </div>
 
-            <div className="rounded-2xl border border-slate-200/85 bg-white p-6 shadow-sm dark:border-slate-800 dark:bg-[#0D1E38]">
+            <div className="min-w-0 rounded-2xl border border-slate-200/85 bg-white p-6 shadow-sm dark:border-slate-800 dark:bg-[#0D1E38]">
               <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-amber-50 text-amber-600 dark:bg-amber-950/50 dark:text-amber-400">
                 <Zap className="h-6 w-6" />
               </div>
@@ -407,7 +407,7 @@ export function HomePage() {
               </p>
             </div>
 
-            <div className="rounded-2xl border border-slate-200/85 bg-white p-6 shadow-sm dark:border-slate-800 dark:bg-[#0D1E38]">
+            <div className="min-w-0 rounded-2xl border border-slate-200/85 bg-white p-6 shadow-sm dark:border-slate-800 dark:bg-[#0D1E38]">
               <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-blue-50 text-[#2563EB] dark:bg-[#13294B] dark:text-[#06B6D4]">
                 <CheckCircle2 className="h-6 w-6" />
               </div>
@@ -424,7 +424,7 @@ export function HomePage() {
       </section>
 
       {/* 13. TECHNOLOGY GUIDES AND ARTICLES (4 Initial Draft-Ready Entries) */}
-      <section className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
+      <section className="mx-auto w-full max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
         <SectionHeader
           title="Technology Guides and Articles"
           subtitle="Structured educational guides prepared for the RajTechBox editorial library. Full articles publish once approved by the founder."
@@ -438,9 +438,9 @@ export function HomePage() {
               <Link
                 key={article.slug}
                 to={`/articles/${article.slug}`}
-                className="group flex h-full flex-col rounded-2xl border border-slate-200/85 bg-white p-5 shadow-sm transition hover:-translate-y-0.5 hover:border-[#2563EB]/45 hover:shadow-md dark:border-slate-800 dark:bg-[#0D1E38] dark:hover:border-[#06B6D4]/50"
+                className="group flex h-full w-full min-w-0 flex-col rounded-2xl border border-slate-200/85 bg-white p-5 shadow-sm transition hover:-translate-y-0.5 hover:border-[#2563EB]/45 hover:shadow-md dark:border-slate-800 dark:bg-[#0D1E38] dark:hover:border-[#06B6D4]/50"
               >
-                <div className="flex items-center justify-between gap-2 text-xs">
+                <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
                   <span className="font-semibold text-[#2563EB] dark:text-[#06B6D4]">
                     {article.category}
                   </span>
@@ -475,8 +475,8 @@ export function HomePage() {
       </section>
 
       {/* 14. FREQUENTLY ASKED QUESTIONS */}
-      <section className="border-y border-slate-200/80 bg-white/80 py-14 dark:border-slate-800/80 dark:bg-[#09182E]">
-        <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
+      <section className="w-full border-y border-slate-200/80 bg-white/80 py-14 dark:border-slate-800/80 dark:bg-[#09182E]">
+        <div className="mx-auto w-full max-w-4xl px-4 sm:px-6 lg:px-8">
           <div className="mb-7 text-center">
             <h2 className="text-2xl font-extrabold tracking-tight text-[#172554] sm:text-3xl dark:text-white">
               Frequently Asked Questions
@@ -490,7 +490,7 @@ export function HomePage() {
       </section>
 
       {/* 15. RELATED RAJTOOLBOX NETWORK WEBSITES (Verified Links Only) */}
-      <section className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
+      <section className="mx-auto w-full max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
         <SectionHeader
           title="RajToolBox Network Websites"
           subtitle="Verified platforms operated under the RajToolBox Network founded by Raj Singh Sengar."
@@ -499,10 +499,10 @@ export function HomePage() {
           {NETWORK_WEBSITES.map((site) => (
             <div
               key={site.url}
-              className="flex flex-col justify-between rounded-2xl border border-slate-200/85 bg-white p-6 shadow-sm dark:border-slate-800 dark:bg-[#0D1E38]"
+              className="flex w-full min-w-0 flex-col justify-between rounded-2xl border border-slate-200/85 bg-white p-6 shadow-sm dark:border-slate-800 dark:bg-[#0D1E38]"
             >
-              <div>
-                <div className="flex items-center justify-between gap-3">
+              <div className="min-w-0">
+                <div className="flex flex-wrap items-center justify-between gap-2">
                   <h3 className="text-lg font-extrabold text-[#172554] dark:text-white">
                     {site.name}
                   </h3>
@@ -514,8 +514,8 @@ export function HomePage() {
                   {site.description}
                 </p>
               </div>
-              <div className="mt-5 flex items-center justify-between border-t border-slate-100 pt-4 dark:border-slate-800">
-                <span className="font-mono text-xs text-slate-500 dark:text-slate-400">
+              <div className="mt-5 flex flex-wrap items-center justify-between gap-2 border-t border-slate-100 pt-4 dark:border-slate-800">
+                <span className="break-all font-mono text-xs text-slate-500 dark:text-slate-400">
                   {site.url}
                 </span>
                 {site.isCurrent ? (

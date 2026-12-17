@@ -40,11 +40,11 @@ export function CategoriesPage() {
         structuredData={breadcrumbSchema}
       />
 
-      <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
+      <div className="mx-auto w-full max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
         <Breadcrumbs items={[{ label: 'Home', to: '/' }, { label: 'Categories' }]} />
 
         <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
-          <div>
+          <div className="min-w-0">
             <h1 className="text-3xl font-extrabold tracking-tight text-[#172554] sm:text-4xl dark:text-white">
               All Technology Tool Categories
             </h1>
@@ -53,7 +53,7 @@ export function CategoriesPage() {
               and web creators.
             </p>
           </div>
-          <div className="w-full sm:w-72">
+          <div className="w-full sm:w-72 sm:shrink-0">
             <input
               type="search"
               value={filter}
@@ -71,7 +71,7 @@ export function CategoriesPage() {
           ))}
         </div>
 
-        <div className="mt-10 flex justify-center">
+        <div className="mt-10 flex w-full max-w-full justify-center">
           <AdsterraBanner728x90 />
           <AdsterraBanner468x60 tabletOnly />
           <AdsterraBanner320x50 />

@@ -77,7 +77,7 @@ export function ArticleDetailPage() {
         structuredData={structuredData}
       />
 
-      <article className="mx-auto max-w-4xl px-4 py-10 sm:px-6 lg:px-8">
+      <article className="mx-auto w-full max-w-4xl px-4 py-10 sm:px-6 lg:px-8">
         <Breadcrumbs
           items={[
             { label: 'Home', to: '/' },
@@ -86,7 +86,7 @@ export function ArticleDetailPage() {
           ]}
         />
 
-        <div className="rounded-2xl border border-slate-200/85 bg-white p-6 shadow-sm sm:p-10 dark:border-slate-800 dark:bg-[#0D1E38]">
+        <div className="w-full max-w-full min-w-0 rounded-2xl border border-slate-200/85 bg-white p-5 shadow-sm sm:p-10 dark:border-slate-800 dark:bg-[#0D1E38]">
           <div className="flex flex-wrap items-center gap-2 text-xs font-semibold text-slate-500 dark:text-slate-400">
             <span className="text-[#2563EB] dark:text-[#06B6D4]">{article.category}</span>
             <span aria-hidden="true">·</span>
@@ -97,7 +97,7 @@ export function ArticleDetailPage() {
             </span>
           </div>
 
-          <h1 className="mt-3 text-2xl font-extrabold tracking-tight text-[#172554] sm:text-4xl dark:text-white">
+          <h1 className="mt-3 break-words text-2xl font-extrabold tracking-tight text-[#172554] sm:text-4xl dark:text-white">
             {article.title}
           </h1>
 
@@ -105,7 +105,7 @@ export function ArticleDetailPage() {
             <div className="mt-6 rounded-xl border border-amber-200 bg-amber-50/80 p-5 dark:border-amber-900/60 dark:bg-amber-950/30">
               <div className="flex items-start gap-3">
                 <FileClock className="mt-0.5 h-5 w-5 shrink-0 text-amber-600 dark:text-amber-400" />
-                <div className="space-y-2 text-sm text-amber-900 dark:text-amber-200">
+                <div className="min-w-0 flex-1 space-y-2 text-sm text-amber-900 dark:text-amber-200">
                   <p className="font-bold">Draft Article Entry — Awaiting Author Publication</p>
                   <p className="leading-relaxed">
                     This article entry is reserved in the RajTechBox.online publishing system for
@@ -134,7 +134,7 @@ export function ArticleDetailPage() {
               ))}
               {article.tables &&
                 article.tables.map((table) => (
-                  <div key={table.caption} className="overflow-x-auto rounded-xl border border-slate-200 dark:border-slate-800">
+                  <div key={table.caption} className="w-full max-w-full overflow-x-auto rounded-xl border border-slate-200 dark:border-slate-800">
                     <table className="w-full text-left text-sm">
                       <caption className="sr-only">{table.caption}</caption>
                       <thead className="bg-[#F4F8FF] text-xs font-bold uppercase dark:bg-[#071426]">
@@ -183,7 +183,7 @@ export function ArticleDetailPage() {
         </div>
 
         {/* 300x250 Banner between article content and related sections */}
-        <div className="mt-8 flex justify-center">
+        <div className="mt-8 flex w-full max-w-full justify-center">
           <AdsterraBanner300x250 />
         </div>
 
@@ -212,7 +212,7 @@ export function ArticleDetailPage() {
                 <Link
                   key={rel.slug}
                   to={`/articles/${rel.slug}`}
-                  className="rounded-xl border border-slate-200 bg-white p-4 text-sm font-semibold text-[#172554] transition hover:border-[#2563EB] hover:text-[#2563EB] dark:border-slate-800 dark:bg-[#0D1E38] dark:text-slate-200 dark:hover:border-[#06B6D4]"
+                  className="w-full min-w-0 break-words rounded-xl border border-slate-200 bg-white p-4 text-sm font-semibold text-[#172554] transition hover:border-[#2563EB] hover:text-[#2563EB] dark:border-slate-800 dark:bg-[#0D1E38] dark:text-slate-200 dark:hover:border-[#06B6D4]"
                 >
                   {rel.title}
                 </Link>

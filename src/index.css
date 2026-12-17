@@ -15,15 +15,35 @@
 }
 
 @layer base {
+  *, *::before, *::after {
+    box-sizing: border-box;
+  }
+
   html {
     scroll-behavior: smooth;
     font-family: var(--font-sans);
+    width: 100%;
+    max-width: 100%;
+    overflow-x: hidden;
+    overflow-x: clip;
   }
 
   body {
     background-color: #F4F8FF;
     color: #172554;
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
     overflow-x: hidden;
+    overflow-x: clip;
+  }
+
+  #root {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    overflow-x: hidden;
+    overflow-x: clip;
   }
 
   .dark body {
@@ -34,6 +54,14 @@
 
   h1, h2, h3 {
     text-wrap: balance;
+  }
+
+  img, video, canvas, iframe {
+    max-width: 100%;
+  }
+
+  :not(pre) > code {
+    overflow-wrap: anywhere;
   }
 
   code, pre, textarea.code-editor {

@@ -50,8 +50,8 @@ export function Header() {
 
   return (
     <>
-      <header className="sticky top-0 z-40 border-b border-slate-200/80 bg-white/95 backdrop-blur-md dark:border-slate-800/90 dark:bg-[#071426]/95">
-        <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
+      <header className="sticky top-0 z-40 w-full max-w-full border-b border-slate-200/80 bg-white/95 backdrop-blur-md dark:border-slate-800/90 dark:bg-[#071426]/95">
+        <div className="mx-auto flex h-16 w-full max-w-7xl items-center justify-between gap-2 px-3 sm:gap-4 sm:px-6 lg:px-8">
           <BrandLogo />
 
           {/* Desktop Navigation */}
@@ -104,13 +104,13 @@ export function Header() {
           </nav>
 
           {/* Right Action Controls (RajToolBox Rounded Square Icon Buttons) */}
-          <div className="flex items-center gap-2 shrink-0">
+          <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
             <button
               type="button"
               onClick={() => setSearchModalOpen(true)}
               aria-label="Open global tool search"
               title="Search tools (Ctrl+K)"
-              className="flex h-10 w-10 items-center justify-center rounded-xl border border-slate-200/90 bg-white text-[#2563EB] shadow-xs transition hover:border-[#2563EB]/50 hover:bg-[#F4F8FF] dark:border-slate-700 dark:bg-[#0D1E38] dark:text-[#06B6D4] dark:hover:border-[#06B6D4]"
+              className="flex h-9 w-9 items-center justify-center rounded-xl border border-slate-200/90 bg-white text-[#2563EB] shadow-xs transition hover:border-[#2563EB]/50 hover:bg-[#F4F8FF] sm:h-10 sm:w-10 dark:border-slate-700 dark:bg-[#0D1E38] dark:text-[#06B6D4] dark:hover:border-[#06B6D4]"
             >
               <Search className="h-[18px] w-[18px]" />
             </button>
@@ -120,7 +120,7 @@ export function Header() {
               onClick={toggleTheme}
               aria-label={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}
               title={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}
-              className="flex h-10 w-10 items-center justify-center rounded-xl border border-slate-200/90 bg-white text-[#2563EB] shadow-xs transition hover:border-[#2563EB]/50 hover:bg-[#F4F8FF] dark:border-slate-700 dark:bg-[#0D1E38] dark:text-[#06B6D4] dark:hover:border-[#06B6D4]"
+              className="flex h-9 w-9 items-center justify-center rounded-xl border border-slate-200/90 bg-white text-[#2563EB] shadow-xs transition hover:border-[#2563EB]/50 hover:bg-[#F4F8FF] sm:h-10 sm:w-10 dark:border-slate-700 dark:bg-[#0D1E38] dark:text-[#06B6D4] dark:hover:border-[#06B6D4]"
             >
               {theme === 'dark' ? <Sun className="h-[18px] w-[18px]" /> : <Moon className="h-[18px] w-[18px]" />}
             </button>
@@ -130,7 +130,7 @@ export function Header() {
               onClick={() => setMobileMenuOpen((prev) => !prev)}
               aria-label={mobileMenuOpen ? 'Close navigation menu' : 'Open navigation menu'}
               aria-expanded={mobileMenuOpen}
-              className="flex h-10 w-10 items-center justify-center rounded-xl border border-slate-200/90 bg-white text-[#172554] shadow-xs transition hover:border-[#2563EB]/50 hover:bg-[#F4F8FF] lg:hidden dark:border-slate-700 dark:bg-[#0D1E38] dark:text-white"
+              className="flex h-9 w-9 items-center justify-center rounded-xl border border-slate-200/90 bg-white text-[#172554] shadow-xs transition hover:border-[#2563EB]/50 hover:bg-[#F4F8FF] sm:h-10 sm:w-10 lg:hidden dark:border-slate-700 dark:bg-[#0D1E38] dark:text-white"
             >
               {mobileMenuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
             </button>
@@ -141,23 +141,23 @@ export function Header() {
         {mobileMenuOpen && (
           <nav
             aria-label="Mobile navigation"
-            className="border-t border-slate-200 bg-white px-4 pb-5 pt-3 lg:hidden dark:border-slate-800 dark:bg-[#071426]"
+            className="w-full max-w-full border-t border-slate-200 bg-white px-3 pb-5 pt-3 sm:px-4 lg:hidden dark:border-slate-800 dark:bg-[#071426]"
           >
-            <div className="mb-3">
+            <div className="mb-3 w-full min-w-0">
               <SearchBar
                 variant="compact"
                 placeholder="Search tools..."
                 onNavigate={() => setMobileMenuOpen(false)}
               />
             </div>
-            <div className="grid grid-cols-2 gap-1.5 sm:grid-cols-3">
+            <div className="grid grid-cols-1 gap-1.5 min-[360px]:grid-cols-2 sm:grid-cols-3">
               {MAIN_NAVIGATION.map((item) => (
                 <NavLink
                   key={item.to}
                   to={item.to}
                   end={item.to === '/'}
                   className={({ isActive }) =>
-                    `rounded-xl px-3 py-2.5 text-sm font-semibold transition ${
+                    `min-w-0 truncate rounded-xl px-3 py-2.5 text-sm font-semibold transition ${
                       isActive
                         ? 'bg-blue-50 text-[#2563EB] dark:bg-blue-950/60 dark:text-[#06B6D4]'
                         : 'text-[#172554] hover:bg-[#F4F8FF] dark:text-slate-200 dark:hover:bg-[#0D1E38]'

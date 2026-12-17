@@ -18,7 +18,7 @@ export function CategoryCard({ category }: CategoryCardProps) {
   return (
     <Link
       to={`/category/${category.slug}`}
-      className="group flex h-full flex-col rounded-2xl border border-slate-200/85 bg-white p-5 shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:border-[#2563EB]/45 hover:shadow-md dark:border-slate-800 dark:bg-[#0D1E38] dark:hover:border-[#06B6D4]/50"
+      className="group flex h-full w-full min-w-0 flex-col rounded-2xl border border-slate-200/85 bg-white p-5 shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:border-[#2563EB]/45 hover:shadow-md dark:border-slate-800 dark:bg-[#0D1E38] dark:hover:border-[#06B6D4]/50"
     >
       <div className="flex items-center justify-between gap-3">
         <div
@@ -26,12 +26,12 @@ export function CategoryCard({ category }: CategoryCardProps) {
         >
           <IconResolver name={category.iconName} className="h-5 w-5" />
         </div>
-        <span className="text-xs font-semibold tabular-nums text-slate-500 dark:text-slate-400">
+        <span className="shrink-0 text-xs font-semibold tabular-nums text-slate-500 dark:text-slate-400">
           {category.toolCount} {category.toolCount === 1 ? 'Tool' : 'Tools'}
         </span>
       </div>
 
-      <h3 className="mt-4 text-base font-bold tracking-tight text-[#172554] transition-colors group-hover:text-[#2563EB] dark:text-white dark:group-hover:text-[#06B6D4]">
+      <h3 className="mt-4 break-words text-base font-bold tracking-tight text-[#172554] transition-colors group-hover:text-[#2563EB] dark:text-white dark:group-hover:text-[#06B6D4]">
         {category.name}
       </h3>
       <p className="mt-1.5 line-clamp-2 text-sm leading-relaxed text-slate-600 dark:text-slate-300">

@@ -103,17 +103,17 @@ export function SearchBar({
   const showDropdown = open && query.trim().length > 0;
 
   return (
-    <div ref={containerRef} className="relative w-full">
+    <div ref={containerRef} className="relative w-full max-w-full min-w-0">
       <form
         onSubmit={handleSubmit}
         role="search"
-        className={`flex items-center bg-white transition dark:bg-[#0D1E38] ${
+        className={`flex w-full max-w-full min-w-0 items-center bg-white transition dark:bg-[#0D1E38] ${
           variant === 'hero'
-            ? 'rounded-full border border-slate-200/90 p-1.5 pl-4 shadow-lg shadow-blue-950/5 focus-within:border-[#2563EB] focus-within:ring-4 focus-within:ring-[#2563EB]/15 dark:border-slate-700 dark:shadow-none'
-            : 'rounded-xl border border-slate-200 p-1 pl-3.5 focus-within:border-[#2563EB] focus-within:ring-2 focus-within:ring-[#2563EB]/20 dark:border-slate-700'
+            ? 'rounded-full border border-slate-200/90 p-1.5 pl-3 shadow-lg shadow-blue-950/5 focus-within:border-[#2563EB] focus-within:ring-4 focus-within:ring-[#2563EB]/15 sm:pl-4 dark:border-slate-700 dark:shadow-none'
+            : 'rounded-xl border border-slate-200 p-1 pl-3 focus-within:border-[#2563EB] focus-within:ring-2 focus-within:ring-[#2563EB]/20 sm:pl-3.5 dark:border-slate-700'
         }`}
       >
-        <Search className="h-5 w-5 shrink-0 text-[#2563EB] dark:text-[#06B6D4]" aria-hidden="true" />
+        <Search className="h-4 w-4 shrink-0 text-[#2563EB] sm:h-5 sm:w-5 dark:text-[#06B6D4]" aria-hidden="true" />
         <input
           ref={inputRef}
           type="search"
@@ -127,7 +127,7 @@ export function SearchBar({
           onKeyDown={handleKeyDown}
           placeholder={placeholder}
           aria-label="Search technology tools"
-          className="w-full min-w-0 bg-transparent px-3 py-2 text-sm text-[#172554] placeholder:text-slate-400 focus:outline-none dark:text-white dark:placeholder:text-slate-400 sm:text-base"
+          className="w-full min-w-0 flex-1 bg-transparent px-2.5 py-2 text-sm text-[#172554] placeholder:text-slate-400 focus:outline-none sm:px-3 sm:text-base dark:text-white dark:placeholder:text-slate-400"
         />
         {query && (
           <button
@@ -138,17 +138,17 @@ export function SearchBar({
               if (onSearchSubmit) onSearchSubmit('');
             }}
             aria-label="Clear search query"
-            className="mr-1 rounded-full p-1.5 text-slate-400 hover:bg-slate-100 hover:text-slate-600 dark:hover:bg-slate-800 dark:hover:text-slate-200"
+            className="mr-1 shrink-0 rounded-full p-1.5 text-slate-400 hover:bg-slate-100 hover:text-slate-600 dark:hover:bg-slate-800 dark:hover:text-slate-200"
           >
             <X className="h-4 w-4" />
           </button>
         )}
         <button
           type="submit"
-          className={`shrink-0 font-semibold text-white transition hover:bg-blue-700 whitespace-nowrap ${
+          className={`shrink-0 whitespace-nowrap font-semibold text-white transition hover:bg-blue-700 ${
             variant === 'hero'
-              ? 'rounded-full bg-[#2563EB] px-6 py-2.5 text-sm shadow-sm'
-              : 'rounded-lg bg-[#2563EB] px-4 py-2 text-xs'
+              ? 'rounded-full bg-[#2563EB] px-4 py-2 text-xs shadow-sm sm:px-6 sm:py-2.5 sm:text-sm'
+              : 'rounded-lg bg-[#2563EB] px-3 py-2 text-xs sm:px-4'
           }`}
         >
           Search
