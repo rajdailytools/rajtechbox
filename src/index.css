@@ -5,13 +5,15 @@
   --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, -apple-system, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 
-  --color-brand-blue: #2563EB;
-  --color-brand-cyan: #06B6D4;
-  --color-brand-violet: #7C3AED;
-  --color-surface-light: #F4F8FF;
-  --color-surface-dark: #071426;
-  --color-card-dark: #0D1E38;
-  --color-ink-main: #172554;
+  --color-bronze: #A65A2E;
+  --color-bronze-dark: #713A24;
+  --color-rose-gold: #C88962;
+  --color-champagne: #F5D6A6;
+  --color-lavender: #B99AF7;
+  --color-lavender-deep: #7652C8;
+  --color-lavender-light: #F1E9FF;
+  --color-canvas: #FAF7FF;
+  --color-ink: #24183B;
 }
 
 @layer base {
@@ -29,8 +31,8 @@
   }
 
   body {
-    background-color: #F4F8FF;
-    color: #172554;
+    background-color: #FAF7FF;
+    color: #24183B;
     width: 100%;
     max-width: 100%;
     min-width: 0;
@@ -47,8 +49,8 @@
   }
 
   .dark body {
-    background-color: #071426;
-    color: #E2E8F0;
+    background-color: #160E26;
+    color: #F4EEFF;
     letter-spacing: 0.005em;
   }
 
@@ -69,6 +71,194 @@
   }
 }
 
+/* Scrollbar helper for horizontal pill strips */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Premium Bronze + Lavender surfaces */
+.rtb-header-surface {
+  background: linear-gradient(180deg, #FFFFFF 0%, #FAF5FF 70%, #F1E9FF 100%);
+  border-bottom: 1px solid rgba(118, 82, 200, 0.16);
+  box-shadow: 0 4px 20px rgba(36, 24, 59, 0.06);
+}
+.dark .rtb-header-surface {
+  background: linear-gradient(180deg, #1E1334 0%, #160E26 100%);
+  border-bottom: 1px solid rgba(185, 154, 247, 0.16);
+}
+
+.rtb-hero-backdrop {
+  background:
+    radial-gradient(circle at 12% 18%, rgba(245, 214, 166, 0.42) 0%, transparent 46%),
+    radial-gradient(circle at 72% 24%, rgba(185, 154, 247, 0.36) 0%, transparent 48%),
+    radial-gradient(circle at 90% 80%, rgba(200, 137, 98, 0.22) 0%, transparent 44%),
+    linear-gradient(180deg, #F6F0FF 0%, #FAF7FF 58%, #FFFDF9 100%);
+}
+.dark .rtb-hero-backdrop {
+  background:
+    radial-gradient(circle at 12% 18%, rgba(166, 90, 46, 0.28) 0%, transparent 46%),
+    radial-gradient(circle at 72% 24%, rgba(118, 82, 200, 0.34) 0%, transparent 48%),
+    radial-gradient(circle at 90% 80%, rgba(200, 137, 98, 0.18) 0%, transparent 44%),
+    linear-gradient(180deg, #1C1230 0%, #160E26 100%);
+}
+
+.rtb-bronze-btn {
+  background: linear-gradient(180deg, #C88962 0%, #A65A2E 48%, #713A24 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 239, 214, 0.55),
+    0 8px 20px rgba(113, 58, 36, 0.28),
+    0 2px 6px rgba(36, 24, 59, 0.16);
+}
+.rtb-bronze-btn:hover {
+  background: linear-gradient(180deg, #D3966F 0%, #B36436 48%, #7D422A 100%);
+  transform: translateY(-1px);
+}
+.rtb-bronze-btn:active {
+  transform: translateY(0px) scale(0.985);
+}
+
+.rtb-lavender-btn {
+  background: linear-gradient(180deg, #9C79E6 0%, #7652C8 55%, #5637A0 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(241, 233, 255, 0.45),
+    0 6px 16px rgba(86, 55, 160, 0.28);
+}
+.rtb-lavender-btn:hover {
+  background: linear-gradient(180deg, #A988F0 0%, #805CD4 55%, #5E3EAD 100%);
+}
+
+.rtb-bronze-text {
+  background: linear-gradient(135deg, #713A24 0%, #A65A2E 52%, #C88962 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+.dark .rtb-bronze-text {
+  background: linear-gradient(135deg, #F5D6A6 0%, #E0A67D 52%, #C88962 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.rtb-card {
+  background: #FFFFFF;
+  border: 1px solid rgba(118, 82, 200, 0.13);
+  box-shadow: 0 6px 22px rgba(36, 24, 59, 0.055), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+}
+.dark .rtb-card {
+  background: #22163A;
+  border: 1px solid rgba(185, 154, 247, 0.16);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.28);
+}
+
+.rtb-pill-shortcut {
+  background: linear-gradient(180deg, #FFFFFF 0%, #F6F0FF 100%);
+  border: 1px solid rgba(118, 82, 200, 0.18);
+  box-shadow: 0 3px 10px rgba(36, 24, 59, 0.07), inset 0 1px 0 #FFFFFF;
+}
+.dark .rtb-pill-shortcut {
+  background: linear-gradient(180deg, #2B1D47 0%, #201438 100%);
+  border: 1px solid rgba(185, 154, 247, 0.24);
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.3);
+}
+
+.rtb-bottom-nav {
+  background: linear-gradient(180deg, #6A448F 0%, #4C2C6E 50%, #3A2054 100%);
+  border: 1.5px solid #F5D6A6;
+  box-shadow:
+    0 12px 32px rgba(36, 24, 59, 0.36),
+    inset 0 1px 0 rgba(245, 214, 166, 0.48);
+}
+
+.rtb-bottom-nav-active {
+  background: linear-gradient(180deg, #D29368 0%, #A65A2E 52%, #713A24 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 240, 214, 0.65),
+    0 4px 14px rgba(0, 0, 0, 0.32),
+    0 0 0 1.5px rgba(245, 214, 166, 0.72);
+}
+
+/* 3D circular medallion styles */
+.rtb-medallion {
+  position: relative;
+  border-radius: 9999px;
+  box-shadow:
+    0 10px 22px rgba(36, 24, 59, 0.18),
+    inset 0 2px 3px rgba(255, 255, 255, 0.48),
+    inset 0 -6px 14px rgba(0, 0, 0, 0.26);
+  transition: transform 220ms cubic-bezier(0.16, 1, 0.3, 1), box-shadow 220ms ease;
+}
+.rtb-medallion::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 9999px;
+  background: radial-gradient(ellipse at 50% 14%, rgba(255, 255, 255, 0.42) 0%, rgba(255, 255, 255, 0.08) 42%, transparent 62%);
+  pointer-events: none;
+}
+
+.rtb-medallion-lavender {
+  background: radial-gradient(circle at 32% 24%, #C2A4FF 0%, #7652C8 56%, #452882 100%);
+  border: 3px solid #F5ECFF;
+  outline: 1.5px solid rgba(118, 82, 200, 0.38);
+}
+.rtb-medallion-bronze {
+  background: radial-gradient(circle at 32% 24%, #E3AA7E 0%, #A65A2E 58%, #5D2C16 100%);
+  border: 3px solid #FFF2DF;
+  outline: 1.5px solid rgba(166, 90, 46, 0.45);
+}
+.rtb-medallion-rose {
+  background: radial-gradient(circle at 32% 24%, #DFAB9B 0%, #9E4F59 58%, #58222C 100%);
+  border: 3px solid #FCECE6;
+  outline: 1.5px solid rgba(158, 79, 89, 0.42);
+}
+.rtb-medallion-plum {
+  background: radial-gradient(circle at 32% 24%, #B484DE 0%, #633491 58%, #351954 100%);
+  border: 3px solid #F2E7FF;
+  outline: 1.5px solid rgba(99, 52, 145, 0.42);
+}
+.rtb-medallion-gold {
+  background: radial-gradient(circle at 32% 24%, #F5D6A6 0%, #C88962 56%, #7A4424 100%);
+  border: 3px solid #FFF9EE;
+  outline: 1.5px solid rgba(200, 137, 98, 0.48);
+}
+
+/* Lightweight GPU-only hero float animations */
+@keyframes rtb-float-slow {
+  0%, 100% { transform: translate3d(0, 0, 0); }
+  50% { transform: translate3d(0, -8px, 0); }
+}
+@keyframes rtb-float-alt {
+  0%, 100% { transform: translate3d(0, -4px, 0); }
+  50% { transform: translate3d(0, 6px, 0); }
+}
+.animate-rtb-float {
+  animation: rtb-float-slow 5.5s ease-in-out infinite;
+  will-change: transform;
+}
+.animate-rtb-float-alt {
+  animation: rtb-float-alt 6.4s ease-in-out infinite;
+  will-change: transform;
+}
+
+/* Soft page entrance */
+@keyframes rtb-fade-up {
+  from { opacity: 0; transform: translate3d(0, 10px, 0); }
+  to { opacity: 1; transform: translate3d(0, 0, 0); }
+}
+.animate-rtb-enter {
+  animation: rtb-fade-up 280ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Safe area padding helper for notched mobile devices */
+.pb-safe {
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
@@ -78,29 +268,4 @@
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
   }
-}
-
-.tech-gradient-text {
-  background: linear-gradient(95deg, #2563EB 0%, #06B6D4 55%, #7C3AED 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
-}
-
-.tech-gradient-bg {
-  background: linear-gradient(135deg, #2563EB 0%, #06B6D4 100%);
-}
-
-.tech-hero-backdrop {
-  background-image:
-    radial-gradient(circle at 18% 12%, rgba(37, 99, 235, 0.09) 0%, transparent 45%),
-    radial-gradient(circle at 82% 18%, rgba(6, 182, 212, 0.09) 0%, transparent 42%),
-    radial-gradient(circle at 50% 90%, rgba(124, 58, 237, 0.06) 0%, transparent 45%);
-}
-
-.dark .tech-hero-backdrop {
-  background-image:
-    radial-gradient(circle at 18% 12%, rgba(37, 99, 235, 0.22) 0%, transparent 45%),
-    radial-gradient(circle at 82% 18%, rgba(6, 182, 212, 0.16) 0%, transparent 42%),
-    radial-gradient(circle at 50% 90%, rgba(124, 58, 237, 0.14) 0%, transparent 45%);
 }

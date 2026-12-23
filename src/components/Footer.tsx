@@ -1,142 +1,135 @@
 import { Link } from 'react-router-dom';
-import { ArrowRight, Mail, ShieldCheck } from 'lucide-react';
+import { Mail, ShieldCheck } from 'lucide-react';
 import { getCategoriesWithCounts, getPublishedTools, SITE_CONFIG } from '../data';
 import { BrandLogo } from './BrandLogo';
 
 export function Footer() {
-  const topCategories = getCategoriesWithCounts().slice(0, 6);
+  const categories = getCategoriesWithCounts().slice(0, 6);
   const popularTools = getPublishedTools()
     .filter((t) => t.popular)
     .slice(0, 6);
 
   return (
-    <footer className="w-full max-w-full border-t border-slate-200/90 bg-white text-slate-600 dark:border-slate-800 dark:bg-[#071426] dark:text-slate-300">
-      <div className="mx-auto w-full max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
-        <div className="grid gap-10 md:grid-cols-2 lg:grid-cols-12">
-          {/* Brand Column (matches RajToolBox Screenshot 5) */}
-          <div className="min-w-0 space-y-4 lg:col-span-4">
-            <BrandLogo size="lg" />
-            <p className="text-sm font-semibold text-[#172554] dark:text-white">
-              &ldquo;{SITE_CONFIG.tagline}&rdquo;
+    <footer className="mt-16 w-full max-w-full border-t border-[#7652C8]/15 bg-gradient-to-b from-white to-[#F1E9FF]/55 dark:border-[#B99AF7]/15 dark:from-[#160E26] dark:to-[#110B1F]">
+      <div className="mx-auto w-full max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
+        <div className="grid gap-10 md:grid-cols-2 lg:grid-cols-4">
+          {/* Brand */}
+          <div className="space-y-4">
+            <BrandLogo showSubtitle className="justify-start" />
+            <p className="text-xs font-bold uppercase tracking-wider text-[#A65A2E] dark:text-[#F5D6A6]">
+              {SITE_CONFIG.tagline}
             </p>
-            <p className="max-w-sm text-sm leading-relaxed text-slate-600 dark:text-slate-400">
-              Free, fast, and privacy-focused online developer tools built to simplify coding,
-              formatting, encoding, and everyday technical tasks. All utilities run locally in your
-              browser.
+            <p className="text-sm leading-relaxed text-[#24183B]/75 dark:text-[#F1E9FF]/75">
+              Fast, accurate, privacy-friendly browser tools for phones, laptops, networks, storage,
+              battery, converters, and everyday digital needs.
             </p>
-
-            <div className="space-y-2.5 pt-2 text-sm">
+            <div className="flex items-center gap-2 text-xs font-semibold text-[#7652C8] dark:text-[#B99AF7]">
+              <Mail className="h-4 w-4 shrink-0" />
               <a
                 href={`mailto:${SITE_CONFIG.contactEmail}`}
-                className="flex min-w-0 items-center gap-2.5 break-all text-[#172554] underline decoration-slate-300 underline-offset-4 transition hover:text-[#2563EB] dark:text-slate-200 dark:hover:text-[#06B6D4]"
+                className="break-all hover:underline"
               >
-                <Mail className="h-4 w-4 shrink-0 text-[#2563EB] dark:text-[#06B6D4]" />
-                <span>{SITE_CONFIG.contactEmail}</span>
+                {SITE_CONFIG.contactEmail}
               </a>
-              <div className="flex items-center gap-2.5 text-slate-600 dark:text-slate-300">
-                <ShieldCheck className="h-4 w-4 shrink-0 text-[#06B6D4]" />
-                <span>
-                  Owner / Founder: <strong className="font-semibold text-[#172554] dark:text-white">{SITE_CONFIG.founder}</strong>
-                </span>
-              </div>
-              <p className="text-xs font-medium text-slate-500 dark:text-slate-400">
-                Parent Brand: {SITE_CONFIG.parentBrand}
-              </p>
+            </div>
+            <div className="inline-flex items-center gap-1.5 rounded-full border border-[#7652C8]/20 bg-white px-3 py-1 text-[11px] font-bold text-[#24183B] dark:border-[#B99AF7]/20 dark:bg-[#1E1433] dark:text-[#F1E9FF]">
+              <ShieldCheck className="h-3.5 w-3.5 text-[#A65A2E] dark:text-[#F5D6A6]" />
+              <span>100% Browser-Side Tools</span>
             </div>
           </div>
 
-          {/* Categories Column */}
-          <div className="min-w-0 lg:col-span-3">
-            <h2 className="text-xs font-bold uppercase tracking-wider text-[#2563EB] dark:text-[#06B6D4]">
+          {/* Categories */}
+          <div>
+            <h3 className="text-sm font-extrabold uppercase tracking-wider text-[#713A24] dark:text-[#F5D6A6]">
               Categories
-            </h2>
+            </h3>
             <ul className="mt-4 space-y-2.5 text-sm">
-              {topCategories.map((cat) => (
+              {categories.map((cat) => (
                 <li key={cat.slug}>
                   <Link
                     to={`/category/${cat.slug}`}
-                    className="transition hover:text-[#2563EB] dark:hover:text-[#06B6D4]"
+                    className="font-medium text-[#24183B]/80 transition hover:text-[#7652C8] dark:text-[#F1E9FF]/80 dark:hover:text-[#F5D6A6]"
                   >
                     {cat.name}
                   </Link>
                 </li>
               ))}
-              <li className="pt-1">
+              <li>
                 <Link
                   to="/categories"
-                  className="inline-flex items-center gap-1.5 font-semibold text-[#2563EB] transition hover:text-blue-700 dark:text-[#06B6D4]"
+                  className="font-bold text-[#7652C8] hover:underline dark:text-[#B99AF7]"
                 >
-                  <span>View All Categories</span>
-                  <ArrowRight className="h-3.5 w-3.5" />
+                  View All Categories →
                 </Link>
               </li>
             </ul>
           </div>
 
-          {/* Popular Tools Column */}
-          <div className="min-w-0 lg:col-span-3">
-            <h2 className="text-xs font-bold uppercase tracking-wider text-[#2563EB] dark:text-[#06B6D4]">
+          {/* Popular Tools */}
+          <div>
+            <h3 className="text-sm font-extrabold uppercase tracking-wider text-[#713A24] dark:text-[#F5D6A6]">
               Popular Tools
-            </h2>
+            </h3>
             <ul className="mt-4 space-y-2.5 text-sm">
               {popularTools.map((tool) => (
                 <li key={tool.slug}>
                   <Link
                     to={`/tools/${tool.slug}`}
-                    className="transition hover:text-[#2563EB] dark:hover:text-[#06B6D4]"
+                    className="font-medium text-[#24183B]/80 transition hover:text-[#7652C8] dark:text-[#F1E9FF]/80 dark:hover:text-[#F5D6A6]"
                   >
                     {tool.name}
                   </Link>
                 </li>
               ))}
-              <li className="pt-1">
+              <li>
                 <Link
                   to="/tools"
-                  className="inline-flex items-center gap-1.5 font-semibold text-[#2563EB] transition hover:text-blue-700 dark:text-[#06B6D4]"
+                  className="font-bold text-[#A65A2E] hover:underline dark:text-[#F5D6A6]"
                 >
-                  <span>Explore All Tools</span>
-                  <ArrowRight className="h-3.5 w-3.5" />
+                  Explore All Tools →
                 </Link>
               </li>
             </ul>
           </div>
 
-          {/* Company & Trust Column */}
-          <div className="min-w-0 lg:col-span-2">
-            <h2 className="text-xs font-bold uppercase tracking-wider text-[#2563EB] dark:text-[#06B6D4]">
-              Information
-            </h2>
+          {/* Platform & Trust */}
+          <div>
+            <h3 className="text-sm font-extrabold uppercase tracking-wider text-[#713A24] dark:text-[#F5D6A6]">
+              Platform
+            </h3>
             <ul className="mt-4 space-y-2.5 text-sm">
               <li>
-                <Link to="/articles" className="transition hover:text-[#2563EB] dark:hover:text-[#06B6D4]">
-                  Guides & Articles
+                <Link to="/countries" className="font-medium text-[#24183B]/80 transition hover:text-[#7652C8] dark:text-[#F1E9FF]/80 dark:hover:text-[#F5D6A6]">
+                  Browse by Country
                 </Link>
               </li>
               <li>
-                <Link to="/about" className="transition hover:text-[#2563EB] dark:hover:text-[#06B6D4]">
+                <Link to="/saved" className="font-medium text-[#24183B]/80 transition hover:text-[#7652C8] dark:text-[#F1E9FF]/80 dark:hover:text-[#F5D6A6]">
+                  Saved Tools
+                </Link>
+              </li>
+              <li>
+                <Link to="/about" className="font-medium text-[#24183B]/80 transition hover:text-[#7652C8] dark:text-[#F1E9FF]/80 dark:hover:text-[#F5D6A6]">
                   About Us
                 </Link>
               </li>
               <li>
-                <Link to="/contact" className="transition hover:text-[#2563EB] dark:hover:text-[#06B6D4]">
+                <Link to="/contact" className="font-medium text-[#24183B]/80 transition hover:text-[#7652C8] dark:text-[#F1E9FF]/80 dark:hover:text-[#F5D6A6]">
                   Contact Us
                 </Link>
               </li>
               <li>
-                <Link to="/privacy-policy" className="transition hover:text-[#2563EB] dark:hover:text-[#06B6D4]">
+                <Link to="/privacy-policy" className="font-medium text-[#24183B]/80 transition hover:text-[#7652C8] dark:text-[#F1E9FF]/80 dark:hover:text-[#F5D6A6]">
                   Privacy Policy
                 </Link>
               </li>
               <li>
-                <Link
-                  to="/terms-and-conditions"
-                  className="transition hover:text-[#2563EB] dark:hover:text-[#06B6D4]"
-                >
-                  Terms & Conditions
+                <Link to="/terms-and-conditions" className="font-medium text-[#24183B]/80 transition hover:text-[#7652C8] dark:text-[#F1E9FF]/80 dark:hover:text-[#F5D6A6]">
+                  Terms &amp; Conditions
                 </Link>
               </li>
               <li>
-                <Link to="/disclaimer" className="transition hover:text-[#2563EB] dark:hover:text-[#06B6D4]">
+                <Link to="/disclaimer" className="font-medium text-[#24183B]/80 transition hover:text-[#7652C8] dark:text-[#F1E9FF]/80 dark:hover:text-[#F5D6A6]">
                   Disclaimer
                 </Link>
               </li>
@@ -144,22 +137,24 @@ export function Footer() {
           </div>
         </div>
 
-        <div className="mt-12 flex flex-col items-start justify-between gap-3 border-t border-slate-200/80 pt-6 text-xs text-slate-500 sm:flex-row sm:items-center dark:border-slate-800 dark:text-slate-400">
-          <p>
-            © {new Date().getFullYear()} {SITE_CONFIG.name} · Part of {SITE_CONFIG.parentBrand}. Founded by{' '}
-            {SITE_CONFIG.founder}.
+        <div className="mt-10 flex flex-col items-center justify-between gap-3 border-t border-[#7652C8]/15 pt-6 text-xs text-[#24183B]/65 sm:flex-row dark:border-[#B99AF7]/15 dark:text-[#F1E9FF]/65">
+          <p className="text-center sm:text-left">
+            © {new Date().getFullYear()} <strong className="text-[#24183B] dark:text-white">{SITE_CONFIG.shortName}</strong> · Founded by{' '}
+            <strong>{SITE_CONFIG.founder}</strong> · Part of{' '}
+            <a
+              href="https://rajtoolbox.com/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="font-bold text-[#7652C8] hover:underline dark:text-[#B99AF7]"
+            >
+              {SITE_CONFIG.parentBrand}
+            </a>
           </p>
           <div className="flex items-center gap-4">
-            <a
-              href="/sitemap.xml"
-              className="transition hover:text-[#2563EB] dark:hover:text-[#06B6D4]"
-            >
-              XML Sitemap
+            <a href="/sitemap.xml" className="font-semibold hover:text-[#A65A2E] dark:hover:text-[#F5D6A6]">
+              Sitemap
             </a>
-            <a
-              href="/robots.txt"
-              className="transition hover:text-[#2563EB] dark:hover:text-[#06B6D4]"
-            >
+            <a href="/robots.txt" className="font-semibold hover:text-[#A65A2E] dark:hover:text-[#F5D6A6]">
               Robots.txt
             </a>
           </div>

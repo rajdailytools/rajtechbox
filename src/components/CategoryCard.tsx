@@ -1,50 +1,40 @@
 import { Link } from 'react-router-dom';
 import { ArrowRight } from 'lucide-react';
 import type { ToolCategory } from '../data/categories';
-import { IconResolver } from './IconResolver';
+import { CircularMedallion } from './CircularMedallion';
 
 interface CategoryCardProps {
   category: ToolCategory & { toolCount: number };
 }
 
+/**
+ * Circular 3D medallion category presentation (never rectangular blog-style rows).
+ */
 export function CategoryCard({ category }: CategoryCardProps) {
-  const iconTone =
-    category.accentColor === 'cyan'
-      ? 'bg-cyan-50 text-[#06B6D4] group-hover:bg-[#06B6D4] group-hover:text-white dark:bg-cyan-950/50 dark:text-cyan-400'
-      : category.accentColor === 'violet'
-        ? 'bg-violet-50 text-[#7C3AED] group-hover:bg-[#7C3AED] group-hover:text-white dark:bg-violet-950/50 dark:text-violet-400'
-        : 'bg-blue-50 text-[#2563EB] group-hover:bg-[#2563EB] group-hover:text-white dark:bg-[#13294B] dark:text-[#06B6D4]';
-
   return (
     <Link
       to={`/category/${category.slug}`}
-      className="group flex h-full w-full min-w-0 flex-col rounded-2xl border border-slate-200/85 bg-white p-5 shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:border-[#2563EB]/45 hover:shadow-md dark:border-slate-800 dark:bg-[#0D1E38] dark:hover:border-[#06B6D4]/50"
+      className="rtb-card group flex h-full w-full min-w-0 flex-col items-center rounded-3xl p-6 text-center transition-all duration-200 hover:-translate-y-1 hover:border-[#7652C8]/40 hover:shadow-xl focus:outline-none focus-visible:ring-2 focus-visible:ring-[#7652C8]"
     >
-      <div className="flex items-center justify-between gap-3">
-        <div
-          className={`flex h-12 w-12 shrink-0 items-center justify-center rounded-xl transition-colors ${iconTone}`}
-        >
-          <IconResolver name={category.iconName} className="h-5 w-5" />
-        </div>
-        <span className="shrink-0 text-xs font-semibold tabular-nums text-slate-500 dark:text-slate-400">
-          {category.toolCount} {category.toolCount === 1 ? 'Tool' : 'Tools'}
-        </span>
+      <div className="transition-transform duration-200 group-hover:scale-105">
+        <CircularMedallion iconName={category.iconName} tone={category.tone} size="xl" />
       </div>
 
-      <h3 className="mt-4 break-words text-base font-bold tracking-tight text-[#172554] transition-colors group-hover:text-[#2563EB] dark:text-white dark:group-hover:text-[#06B6D4]">
+      <h3 className="mt-4 break-words text-base font-extrabold text-[#24183B] transition-colors group-hover:text-[#7652C8] sm:text-lg dark:text-white dark:group-hover:text-[#F5D6A6]">
         {category.name}
       </h3>
-      <p className="mt-1.5 line-clamp-2 text-sm leading-relaxed text-slate-600 dark:text-slate-300">
+      <span className="mt-1 text-xs font-bold tabular-nums text-[#A65A2E] dark:text-[#F5D6A6]">
+        {category.toolCount} {category.toolCount === 1 ? 'Tool' : 'Tools'}
+      </span>
+      <p className="mt-2 line-clamp-2 text-xs leading-relaxed text-[#24183B]/70 sm:text-sm dark:text-[#F1E9FF]/70">
         {category.description}
       </p>
 
       <div className="mt-auto pt-4">
-        <div className="flex items-center justify-between border-t border-slate-100 pt-3.5 text-sm font-semibold text-[#2563EB] dark:border-slate-800 dark:text-[#06B6D4]">
-          <span>
-            Browse {category.toolCount} {category.toolCount === 1 ? 'Tool' : 'Tools'}
-          </span>
-          <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
-        </div>
+        <span className="inline-flex items-center gap-1.5 text-xs font-extrabold text-[#7652C8] transition group-hover:translate-x-0.5 dark:text-[#B99AF7]">
+          <span>Explore Category</span>
+          <ArrowRight className="h-3.5 w-3.5" />
+        </span>
       </div>
     </Link>
   );

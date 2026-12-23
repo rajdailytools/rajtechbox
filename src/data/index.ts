@@ -1,21 +1,22 @@
-import { ARTICLES, isArticlePublished, type Article } from './articles';
+import { UNIFIED_TOOLS, type UnifiedTool } from './catalog';
 import { CATEGORIES, type ToolCategory } from './categories';
-import { TOOLS, type ToolDefinition, type ToolSlug } from './tools';
+import { COUNTRIES } from './countries';
 
 export * from './siteConfig';
 export * from './categories';
-export * from './tools';
-export * from './articles';
+export * from './countries';
+export * from './catalog';
+export type { ToolDefinition, ToolSlug } from './tools';
 
-export function getPublishedTools(): ToolDefinition[] {
-  return TOOLS.filter((tool) => tool.published);
+export function getPublishedTools(): UnifiedTool[] {
+  return UNIFIED_TOOLS.filter((tool) => tool.published);
 }
 
-export function getToolBySlug(slug: string): ToolDefinition | undefined {
-  return TOOLS.find((tool) => tool.slug === slug && tool.published);
+export function getToolBySlug(slug: string): UnifiedTool | undefined {
+  return UNIFIED_TOOLS.find((tool) => tool.slug === slug && tool.published);
 }
 
-export function getToolsByCategory(categorySlug: string): ToolDefinition[] {
+export function getToolsByCategory(categorySlug: string): UnifiedTool[] {
   return getPublishedTools().filter((tool) => tool.categories.includes(categorySlug));
 }
 
@@ -30,39 +31,37 @@ export function getCategoriesWithCounts(): Array<ToolCategory & { toolCount: num
   }));
 }
 
-export function getRelatedTools(tool: ToolDefinition): ToolDefinition[] {
-  return tool.relatedToolSlugs
-    .map((slug: ToolSlug) => getToolBySlug(slug))
-    .filter((item): item is ToolDefinition => Boolean(item));
+export function getRelatedTools(tool: UnifiedTool): UnifiedTool[] {
+  const found = tool.relatedToolSlugs
+    .map((slug) => getToolBySlug(slug))
+    .filter((item): item is UnifiedTool => Boolean(item && item.slug !== tool.slug));
+
+  if (found.length >= 4) return found.slice(0, 6);
+
+  // Fill with same-category tools if needed (only real published tools)
+  const fallback = getToolsByCategory(tool.primaryCategory).filter(
+    (item) => item.slug !== tool.slug && !found.some((f) => f.slug === item.slug),
+  );
+  return [...found, ...fallback].slice(0, 6);
 }
 
-export function getRelatedArticlesForTool(tool: ToolDefinition): Article[] {
-  return tool.relatedArticleSlugs
-    .map((slug) => ARTICLES.find((art) => art.slug === slug))
-    .filter((item): item is Article => Boolean(item));
-}
-
-export function getPublishedArticles(): Article[] {
-  return ARTICLES.filter(isArticlePublished);
-}
-
-export function getAllArticles(): Article[] {
-  return ARTICLES;
-}
-
-export function getArticleBySlug(slug: string): Article | undefined {
-  return ARTICLES.find((art) => art.slug === slug);
+export function getToolsBySlugs(slugs: string[]): UnifiedTool[] {
+  return slugs
+    .map((s) => getToolBySlug(s))
+    .filter((item): item is UnifiedTool => Boolean(item));
 }
 
 export function searchCatalog(query: string): {
-  tools: ToolDefinition[];
+  tools: UnifiedTool[];
   categories: Array<ToolCategory & { toolCount: number }>;
+  countries: typeof COUNTRIES;
 } {
   const q = query.trim().toLowerCase();
   if (!q) {
     return {
       tools: getPublishedTools(),
       categories: getCategoriesWithCounts(),
+      countries: COUNTRIES,
     };
   }
   const tokens = q.split(/\s+/).filter(Boolean);
@@ -72,6 +71,8 @@ export function searchCatalog(query: string): {
       tool.slug.replace(/-/g, ' '),
       tool.shortDescription,
       tool.description,
+      tool.toolType,
+      ...tool.deviceTypes,
       ...tool.keywords,
       ...tool.categories.map((c) => c.replace(/-/g, ' ')),
     ]
@@ -85,5 +86,10 @@ export function searchCatalog(query: string): {
     return tokens.every((t) => haystack.includes(t));
   });
 
-  return { tools, categories };
+  const countries = COUNTRIES.filter((c) => {
+    const haystack = `${c.name} ${c.code} ${c.currencyCode} ${c.description}`.toLowerCase();
+    return tokens.every((t) => haystack.includes(t));
+  });
+
+  return { tools, categories, countries };
 }

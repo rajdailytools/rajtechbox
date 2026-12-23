@@ -1,12 +1,13 @@
 import { BrowserRouter, Route, Routes } from 'react-router-dom';
 import { Layout } from './components/Layout';
 import { AllToolsPage } from './pages/AllToolsPage';
-import { ArticleDetailPage } from './pages/ArticleDetailPage';
-import { ArticlesPage } from './pages/ArticlesPage';
 import { CategoriesPage } from './pages/CategoriesPage';
 import { CategoryPage } from './pages/CategoryPage';
+import { CountriesPage } from './pages/CountriesPage';
+import { CountryDetailPage } from './pages/CountryDetailPage';
 import { HomePage } from './pages/HomePage';
 import { NotFoundPage } from './pages/NotFoundPage';
+import { SavedPage } from './pages/SavedPage';
 import { ToolDetailPage } from './pages/ToolDetailPage';
 import {
   AboutPage,
@@ -26,8 +27,9 @@ export default function App() {
           <Route path="/tools/:slug" element={<ToolDetailPage />} />
           <Route path="/categories" element={<CategoriesPage />} />
           <Route path="/category/:slug" element={<CategoryPage />} />
-          <Route path="/articles" element={<ArticlesPage />} />
-          <Route path="/articles/:slug" element={<ArticleDetailPage />} />
+          <Route path="/countries" element={<CountriesPage />} />
+          <Route path="/country/:slug" element={<CountryDetailPage />} />
+          <Route path="/saved" element={<SavedPage />} />
           <Route path="/about" element={<AboutPage />} />
           <Route path="/contact" element={<ContactPage />} />
           <Route path="/privacy-policy" element={<PrivacyPolicyPage />} />

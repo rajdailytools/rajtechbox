@@ -1,254 +1,380 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useMemo, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
-import { Bookmark, RotateCcw } from 'lucide-react';
+import { SlidersHorizontal, X } from 'lucide-react';
 import { Breadcrumbs } from '../components/Breadcrumbs';
 import { SearchBar } from '../components/SearchBar';
 import { SeoHead } from '../components/SeoHead';
 import { ToolCard } from '../components/ToolCard';
-import {
-  AdsterraBanner160x300,
-  AdsterraBanner320x50,
-} from '../components/ads/AdsterraUnits';
-import { getCategoriesWithCounts, searchCatalog, SITE_CONFIG } from '../data';
+import { getCategoriesWithCounts, getPublishedTools, SITE_CONFIG } from '../data';
+import type { DeviceTypeTag, ToolTypeTag } from '../data/techToolSchemas';
 import { useBookmarks } from '../hooks/useBookmarks';
 
-const PAGE_SIZE = 9;
+const DEVICE_FILTERS: Array<'All' | DeviceTypeTag> = [
+  'All',
+  'Phone',
+  'Laptop',
+  'Desktop',
+  'Network',
+  'General',
+];
+
+const TYPE_FILTERS: Array<'All' | ToolTypeTag> = [
+  'All',
+  'Calculator',
+  'Converter',
+  'Checker',
+  'Generator',
+  'Estimator',
+  'Formatter',
+];
+
+type SortOption = 'popular' | 'recent' | 'az' | 'saved';
+
+const PAGE_SIZE = 16;
 
 export function AllToolsPage() {
   const [searchParams, setSearchParams] = useSearchParams();
-  const initialQuery = searchParams.get('q') ?? '';
-  const initialCat = searchParams.get('category') ?? 'all';
-  const initialSort = searchParams.get('sort') ?? 'popular';
-
-  const [query, setQuery] = useState(initialQuery);
-  const [selectedCategory, setSelectedCategory] = useState(initialCat);
-  const [sortBy, setSortBy] = useState<'popular' | 'az' | 'recent' | 'bookmarked'>(
-    initialSort === 'az' || initialSort === 'recent' || initialSort === 'bookmarked'
-      ? initialSort
-      : 'popular',
-  );
-  const [visibleCount, setVisibleCount] = useState(PAGE_SIZE);
   const { bookmarks } = useBookmarks();
 
-  useEffect(() => {
-    setQuery(searchParams.get('q') ?? '');
-    setSelectedCategory(searchParams.get('category') ?? 'all');
-    const s = searchParams.get('sort');
-    if (s === 'popular' || s === 'az' || s === 'recent' || s === 'bookmarked') {
-      setSortBy(s);
-    }
-  }, [searchParams]);
+  const initialQuery = searchParams.get('q') ?? '';
+  const initialCategory = searchParams.get('category') ?? 'all';
+  const initialSort = (searchParams.get('sort') as SortOption) || 'popular';
+  const [showFilters, setShowFilters] = useState(
+    searchParams.get('filters') === 'open' || initialCategory !== 'all',
+  );
+  const [selectedCategory, setSelectedCategory] = useState(initialCategory);
+  const [selectedDevice, setSelectedDevice] = useState<'All' | DeviceTypeTag>('All');
+  const [selectedType, setSelectedType] = useState<'All' | ToolTypeTag>('All');
+  const [sortBy, setSortBy] = useState<SortOption>(initialSort);
+  const [visibleCount, setVisibleCount] = useState(PAGE_SIZE);
 
+  const allTools = useMemo(() => getPublishedTools(), []);
   const categories = useMemo(() => getCategoriesWithCounts(), []);
 
   const filteredTools = useMemo(() => {
-    const base = searchCatalog(query).tools;
-    const byCat =
-      selectedCategory === 'all'
-        ? base
-        : base.filter((t) => t.categories.includes(selectedCategory));
+    const q = initialQuery.trim().toLowerCase();
+    const tokens = q ? q.split(/\s+/).filter(Boolean) : [];
 
-    const byBookmark =
-      sortBy === 'bookmarked' ? byCat.filter((t) => bookmarks.includes(t.slug)) : [...byCat];
+    let list = allTools.filter((tool) => {
+      if (selectedCategory !== 'all' && !tool.categories.includes(selectedCategory)) {
+        return false;
+      }
+      if (selectedDevice !== 'All' && !tool.deviceTypes.includes(selectedDevice)) {
+        return false;
+      }
+      if (selectedType !== 'All' && tool.toolType !== selectedType) {
+        return false;
+      }
+      if (sortBy === 'saved' && !bookmarks.includes(tool.slug)) {
+        return false;
+      }
+      if (tokens.length > 0) {
+        const haystack = [
+          tool.name,
+          tool.slug.replace(/-/g, ' '),
+          tool.shortDescription,
+          tool.description,
+          tool.toolType,
+          ...tool.deviceTypes,
+          ...tool.keywords,
+          ...tool.categories.map((c) => c.replace(/-/g, ' ')),
+        ]
+          .join(' ')
+          .toLowerCase();
+        if (!tokens.every((tok) => haystack.includes(tok))) return false;
+      }
+      return true;
+    });
 
     if (sortBy === 'az') {
-      byBookmark.sort((a, b) => a.name.localeCompare(b.name));
+      list = [...list].sort((a, b) => a.name.localeCompare(b.name));
     } else if (sortBy === 'recent') {
-      byBookmark.sort((a, b) => Number(b.recentlyAdded) - Number(a.recentlyAdded));
+      list = [...list].reverse();
     } else if (sortBy === 'popular') {
-      byBookmark.sort((a, b) => Number(b.popular) - Number(a.popular));
+      list = [...list].sort((a, b) => Number(b.popular) - Number(a.popular));
     }
-    return byBookmark;
-  }, [query, selectedCategory, sortBy, bookmarks]);
+
+    return list;
+  }, [allTools, bookmarks, initialQuery, selectedCategory, selectedDevice, selectedType, sortBy]);
+
+  const activeFiltersCount =
+    (initialQuery.trim() ? 1 : 0) +
+    (selectedCategory !== 'all' ? 1 : 0) +
+    (selectedDevice !== 'All' ? 1 : 0) +
+    (selectedType !== 'All' ? 1 : 0) +
+    (sortBy === 'saved' ? 1 : 0);
+
+  const clearAll = () => {
+    setSelectedCategory('all');
+    setSelectedDevice('All');
+    setSelectedType('All');
+    setSortBy('popular');
+    setVisibleCount(PAGE_SIZE);
+    setSearchParams({});
+  };
 
   const visibleTools = filteredTools.slice(0, visibleCount);
-  const hasMore = visibleCount < filteredTools.length;
-
-  const updateQueryParam = (nextQuery: string, nextCat = selectedCategory, nextSort = sortBy) => {
-    setQuery(nextQuery);
-    setSelectedCategory(nextCat);
-    setSortBy(nextSort);
-    setVisibleCount(PAGE_SIZE);
-    const params = new URLSearchParams();
-    if (nextQuery) params.set('q', nextQuery);
-    if (nextCat !== 'all') params.set('category', nextCat);
-    if (nextSort !== 'popular') params.set('sort', nextSort);
-    setSearchParams(params, { replace: true });
-  };
-
-  const hasSearchQuery = Boolean(searchParams.get('q'));
-
-  const breadcrumbSchema = {
-    '@context': 'https://schema.org',
-    '@type': 'BreadcrumbList',
-    itemListElement: [
-      { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE_CONFIG.url}/` },
-      { '@type': 'ListItem', position: 2, name: 'All Tools', item: `${SITE_CONFIG.url}/tools` },
-    ],
-  };
 
   return (
     <>
       <SeoHead
-        title="All Online Developer & Tech Tools | RajTechBox.online"
-        description="Browse and search all 18 free browser-based developer tools, formatters, minifiers, encoders, regex testers, and converters on RajTechBox.online."
+        title={`All ${allTools.length} Tech Tools — ${SITE_CONFIG.shortName}`}
+        description={`Browse and filter all ${allTools.length} free browser-based tech calculators, converters, phone, laptop, storage, battery, network, and code utilities.`}
         path="/tools"
-        noindex={hasSearchQuery}
-        structuredData={breadcrumbSchema}
+        noindex={Boolean(initialQuery.trim())}
       />
 
-      <div className="mx-auto w-full max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
-        <Breadcrumbs items={[{ label: 'Home', to: '/' }, { label: 'All Tools' }]} />
+      <div className="mx-auto w-full max-w-7xl px-3 py-7 sm:px-6 sm:py-10 lg:px-8">
+        <Breadcrumbs items={[{ label: 'Home', to: '/' }, { label: 'All Tech Tools' }]} />
 
-        <div className="w-full max-w-full min-w-0 rounded-2xl border border-slate-200/85 bg-white p-5 shadow-sm sm:p-8 dark:border-slate-800 dark:bg-[#0D1E38]">
-          <h1 className="text-3xl font-extrabold tracking-tight text-[#172554] sm:text-4xl dark:text-white">
-            All Technology Tools
-          </h1>
-          <p className="mt-2 max-w-2xl text-sm text-slate-600 sm:text-base dark:text-slate-300">
-            Search by tool name, category, or keyword. Every tool runs locally in your browser with
-            real validation and zero uploads.
-          </p>
-
-          <div className="mt-6 w-full max-w-2xl">
-            <SearchBar
-              variant="hero"
-              initialQuery={query}
-              onSearchSubmit={(val) => updateQueryParam(val)}
-            />
+        <div className="mb-6 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+          <div>
+            <h1 className="text-3xl font-extrabold tracking-tight text-[#24183B] sm:text-4xl dark:text-white">
+              All <span className="rtb-bronze-text">Tech Tools</span>
+            </h1>
+            <p className="mt-1.5 text-sm text-[#24183B]/75 sm:text-base dark:text-[#F1E9FF]/75">
+              Showing <strong className="tabular-nums text-[#7652C8] dark:text-[#F5D6A6]">{filteredTools.length}</strong> of{' '}
+              <span className="tabular-nums">{allTools.length}</span> browser-based working tools.
+            </p>
           </div>
 
-          {/* Sort & Filter Controls */}
-          <div className="mt-6 flex flex-wrap items-center justify-between gap-4 border-t border-slate-100 pt-5 dark:border-slate-800">
-            <div className="flex flex-wrap items-center gap-1.5">
-              {[
-                { id: 'popular', label: 'Popular' },
-                { id: 'recent', label: 'Recently Added' },
-                { id: 'az', label: 'A–Z' },
-                { id: 'bookmarked', label: `Bookmarked (${bookmarks.length})` },
-              ].map((tab) => (
+          <button
+            type="button"
+            onClick={() => setShowFilters((v) => !v)}
+            className="rtb-lavender-btn inline-flex items-center justify-center gap-2 self-start rounded-full px-5 py-2.5 text-xs font-extrabold text-white sm:self-auto"
+          >
+            <SlidersHorizontal className="h-4 w-4" />
+            <span>
+              {showFilters ? 'Hide Filters' : 'Filters'}
+              {activeFiltersCount > 0 ? ` (${activeFiltersCount})` : ''}
+            </span>
+          </button>
+        </div>
+
+        {/* Search Input */}
+        <SearchBar
+          initialQuery={initialQuery}
+          placeholder="Search tools by name, category, device, or task..."
+          onOpenFilters={() => setShowFilters((v) => !v)}
+          className="mb-5"
+        />
+
+        {/* Advanced Filter Panel */}
+        {showFilters && (
+          <div className="rtb-card mb-6 grid gap-4 rounded-3xl p-4 sm:grid-cols-2 sm:p-5 lg:grid-cols-4">
+            <div>
+              <label
+                htmlFor="filter-category"
+                className="mb-1.5 block text-xs font-extrabold uppercase tracking-wider text-[#713A24] dark:text-[#F5D6A6]"
+              >
+                Category
+              </label>
+              <select
+                id="filter-category"
+                value={selectedCategory}
+                onChange={(e) => {
+                  setSelectedCategory(e.target.value);
+                  setVisibleCount(PAGE_SIZE);
+                }}
+                className="w-full rounded-2xl border border-[#7652C8]/25 bg-[#FAF7FF] px-3.5 py-2.5 text-sm font-semibold text-[#24183B] focus:border-[#7652C8] focus:outline-none dark:border-[#B99AF7]/25 dark:bg-[#160E26] dark:text-white"
+              >
+                <option value="all">All Categories ({categories.length})</option>
+                {categories.map((cat) => (
+                  <option key={cat.slug} value={cat.slug}>
+                    {cat.name} ({cat.toolCount})
+                  </option>
+                ))}
+              </select>
+            </div>
+
+            <div>
+              <label
+                htmlFor="filter-device"
+                className="mb-1.5 block text-xs font-extrabold uppercase tracking-wider text-[#713A24] dark:text-[#F5D6A6]"
+              >
+                Device Type
+              </label>
+              <select
+                id="filter-device"
+                value={selectedDevice}
+                onChange={(e) => {
+                  setSelectedDevice(e.target.value as 'All' | DeviceTypeTag);
+                  setVisibleCount(PAGE_SIZE);
+                }}
+                className="w-full rounded-2xl border border-[#7652C8]/25 bg-[#FAF7FF] px-3.5 py-2.5 text-sm font-semibold text-[#24183B] focus:border-[#7652C8] focus:outline-none dark:border-[#B99AF7]/25 dark:bg-[#160E26] dark:text-white"
+              >
+                {DEVICE_FILTERS.map((dev) => (
+                  <option key={dev} value={dev}>
+                    {dev}
+                  </option>
+                ))}
+              </select>
+            </div>
+
+            <div>
+              <label
+                htmlFor="filter-type"
+                className="mb-1.5 block text-xs font-extrabold uppercase tracking-wider text-[#713A24] dark:text-[#F5D6A6]"
+              >
+                Tool Type
+              </label>
+              <select
+                id="filter-type"
+                value={selectedType}
+                onChange={(e) => {
+                  setSelectedType(e.target.value as 'All' | ToolTypeTag);
+                  setVisibleCount(PAGE_SIZE);
+                }}
+                className="w-full rounded-2xl border border-[#7652C8]/25 bg-[#FAF7FF] px-3.5 py-2.5 text-sm font-semibold text-[#24183B] focus:border-[#7652C8] focus:outline-none dark:border-[#B99AF7]/25 dark:bg-[#160E26] dark:text-white"
+              >
+                {TYPE_FILTERS.map((type) => (
+                  <option key={type} value={type}>
+                    {type}
+                  </option>
+                ))}
+              </select>
+            </div>
+
+            <div>
+              <label
+                htmlFor="filter-sort"
+                className="mb-1.5 block text-xs font-extrabold uppercase tracking-wider text-[#713A24] dark:text-[#F5D6A6]"
+              >
+                Sort By
+              </label>
+              <select
+                id="filter-sort"
+                value={sortBy}
+                onChange={(e) => {
+                  setSortBy(e.target.value as SortOption);
+                  setVisibleCount(PAGE_SIZE);
+                }}
+                className="w-full rounded-2xl border border-[#7652C8]/25 bg-[#FAF7FF] px-3.5 py-2.5 text-sm font-semibold text-[#24183B] focus:border-[#7652C8] focus:outline-none dark:border-[#B99AF7]/25 dark:bg-[#160E26] dark:text-white"
+              >
+                <option value="popular">Popular</option>
+                <option value="recent">Recently Added</option>
+                <option value="az">A–Z</option>
+                <option value="saved">Saved Tools ({bookmarks.length})</option>
+              </select>
+            </div>
+          </div>
+        )}
+
+        {/* Active Filter Chips */}
+        {activeFiltersCount > 0 && (
+          <div className="mb-6 flex flex-wrap items-center gap-2">
+            {initialQuery.trim() && (
+              <span className="inline-flex items-center gap-1.5 rounded-full bg-[#F1E9FF] px-3 py-1 text-xs font-bold text-[#7652C8] dark:bg-[#2E204A] dark:text-[#B99AF7]">
+                Search: &ldquo;{initialQuery}&rdquo;
                 <button
-                  key={tab.id}
                   type="button"
-                  onClick={() =>
-                    updateQueryParam(
-                      query,
-                      selectedCategory,
-                      tab.id as 'popular' | 'az' | 'recent' | 'bookmarked',
-                    )
-                  }
-                  className={`inline-flex items-center gap-1.5 rounded-xl px-3.5 py-2 text-xs font-semibold transition whitespace-nowrap ${
-                    sortBy === tab.id
-                      ? 'bg-[#2563EB] text-white shadow-xs'
-                      : 'border border-slate-200 bg-white text-slate-700 hover:border-[#2563EB] hover:text-[#2563EB] dark:border-slate-700 dark:bg-[#071426] dark:text-slate-200'
-                  }`}
+                  onClick={() => {
+                    const next = new URLSearchParams(searchParams);
+                    next.delete('q');
+                    setSearchParams(next);
+                  }}
+                  aria-label="Remove search filter"
                 >
-                  {tab.id === 'bookmarked' && <Bookmark className="h-3.5 w-3.5" />}
-                  {tab.label}
+                  <X className="h-3.5 w-3.5" />
                 </button>
+              </span>
+            )}
+            {selectedCategory !== 'all' && (
+              <span className="inline-flex items-center gap-1.5 rounded-full bg-[#FFF3DF] px-3 py-1 text-xs font-bold text-[#A65A2E] dark:bg-[#3A2218] dark:text-[#F5D6A6]">
+                {categories.find((c) => c.slug === selectedCategory)?.name ?? selectedCategory}
+                <button
+                  type="button"
+                  onClick={() => setSelectedCategory('all')}
+                  aria-label="Remove category filter"
+                >
+                  <X className="h-3.5 w-3.5" />
+                </button>
+              </span>
+            )}
+            {selectedDevice !== 'All' && (
+              <span className="inline-flex items-center gap-1.5 rounded-full bg-[#F1E9FF] px-3 py-1 text-xs font-bold text-[#7652C8] dark:bg-[#2E204A] dark:text-[#B99AF7]">
+                Device: {selectedDevice}
+                <button
+                  type="button"
+                  onClick={() => setSelectedDevice('All')}
+                  aria-label="Remove device filter"
+                >
+                  <X className="h-3.5 w-3.5" />
+                </button>
+              </span>
+            )}
+            {selectedType !== 'All' && (
+              <span className="inline-flex items-center gap-1.5 rounded-full bg-[#FFF3DF] px-3 py-1 text-xs font-bold text-[#A65A2E] dark:bg-[#3A2218] dark:text-[#F5D6A6]">
+                Type: {selectedType}
+                <button
+                  type="button"
+                  onClick={() => setSelectedType('All')}
+                  aria-label="Remove tool type filter"
+                >
+                  <X className="h-3.5 w-3.5" />
+                </button>
+              </span>
+            )}
+            {sortBy === 'saved' && (
+              <span className="inline-flex items-center gap-1.5 rounded-full bg-[#FFF3DF] px-3 py-1 text-xs font-bold text-[#A65A2E] dark:bg-[#3A2218] dark:text-[#F5D6A6]">
+                Saved Only
+                <button
+                  type="button"
+                  onClick={() => setSortBy('popular')}
+                  aria-label="Show all tools"
+                >
+                  <X className="h-3.5 w-3.5" />
+                </button>
+              </span>
+            )}
+            <button
+              type="button"
+              onClick={clearAll}
+              className="text-xs font-extrabold text-[#7652C8] underline underline-offset-2 hover:text-[#A65A2E] dark:text-[#B99AF7]"
+            >
+              Clear All
+            </button>
+          </div>
+        )}
+
+        {/* Tool Grid */}
+        {visibleTools.length === 0 ? (
+          <div className="rtb-card rounded-3xl px-6 py-14 text-center">
+            <h2 className="text-lg font-extrabold text-[#24183B] dark:text-white">
+              No matching tools found
+            </h2>
+            <p className="mt-2 text-sm text-[#24183B]/70 dark:text-[#F1E9FF]/70">
+              Try loosening your search terms or clearing the selected filters.
+            </p>
+            <button
+              type="button"
+              onClick={clearAll}
+              className="rtb-bronze-btn mt-5 inline-flex items-center rounded-full px-6 py-2.5 text-sm font-bold text-white"
+            >
+              Clear All Filters
+            </button>
+          </div>
+        ) : (
+          <>
+            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+              {visibleTools.map((tool) => (
+                <ToolCard key={tool.slug} tool={tool} />
               ))}
             </div>
 
-            <div className="flex flex-wrap items-center gap-3 text-xs font-semibold text-slate-500 dark:text-slate-400">
-              <span className="tabular-nums">
-                Showing {visibleTools.length} of {filteredTools.length} tools
-              </span>
-              {(query || selectedCategory !== 'all' || sortBy !== 'popular') && (
+            {visibleCount < filteredTools.length && (
+              <div className="mt-8 flex justify-center">
                 <button
                   type="button"
-                  onClick={() => updateQueryParam('', 'all', 'popular')}
-                  className="inline-flex items-center gap-1 text-[#2563EB] hover:underline dark:text-[#06B6D4]"
+                  onClick={() => setVisibleCount((c) => c + PAGE_SIZE)}
+                  className="rtb-bronze-btn rounded-full px-8 py-3 text-sm font-extrabold text-white"
                 >
-                  <RotateCcw className="h-3.5 w-3.5" />
-                  Reset
-                </button>
-              )}
-            </div>
-          </div>
-
-          {/* Category Filter Strip */}
-          <div className="mt-4 flex flex-wrap gap-2">
-            <button
-              type="button"
-              onClick={() => updateQueryParam(query, 'all', sortBy)}
-              className={`rounded-lg px-3 py-1.5 text-xs font-semibold transition whitespace-nowrap ${
-                selectedCategory === 'all'
-                  ? 'bg-[#172554] text-white dark:bg-[#06B6D4] dark:text-[#071426]'
-                  : 'bg-[#F4F8FF] text-slate-700 hover:bg-blue-100/70 dark:bg-[#071426] dark:text-slate-300 dark:hover:bg-slate-800'
-              }`}
-            >
-              All Categories
-            </button>
-            {categories.map((cat) => (
-              <button
-                key={cat.slug}
-                type="button"
-                onClick={() => updateQueryParam(query, cat.slug, sortBy)}
-                className={`rounded-lg px-3 py-1.5 text-xs font-semibold transition whitespace-nowrap ${
-                  selectedCategory === cat.slug
-                    ? 'bg-[#172554] text-white dark:bg-[#06B6D4] dark:text-[#071426]'
-                    : 'bg-[#F4F8FF] text-slate-700 hover:bg-blue-100/70 dark:bg-[#071426] dark:text-slate-300 dark:hover:bg-slate-800'
-                }`}
-              >
-                {cat.shortName} ({cat.toolCount})
-              </button>
-            ))}
-          </div>
-        </div>
-
-        {/* Mobile-only 320x50 Banner */}
-        <div className="mt-6 flex w-full max-w-full justify-center md:hidden">
-          <AdsterraBanner320x50 />
-        </div>
-
-        {/* Results Grid + Desktop 160x300 Sidebar */}
-        <div className="mt-8 flex w-full min-w-0 flex-col gap-6 xl:flex-row xl:items-start">
-          <div className="w-full min-w-0 flex-1">
-            {visibleTools.length > 0 ? (
-              <>
-                <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-                  {visibleTools.map((tool) => (
-                    <ToolCard key={tool.slug} tool={tool} />
-                  ))}
-                </div>
-
-                {hasMore && (
-                  <div className="mt-10 text-center">
-                    <button
-                      type="button"
-                      onClick={() => setVisibleCount((prev) => prev + PAGE_SIZE)}
-                      className="rounded-full border border-slate-200 bg-white px-7 py-3 text-sm font-bold text-[#172554] shadow-xs transition hover:border-[#2563EB] hover:text-[#2563EB] dark:border-slate-700 dark:bg-[#0D1E38] dark:text-white dark:hover:border-[#06B6D4]"
-                    >
-                      Load More Tools ({filteredTools.length - visibleTools.length} remaining)
-                    </button>
-                  </div>
-                )}
-              </>
-            ) : (
-              <div className="rounded-2xl border border-slate-200 bg-white p-10 text-center dark:border-slate-800 dark:bg-[#0D1E38]">
-                <h2 className="text-lg font-bold text-[#172554] dark:text-white">No matching tools found</h2>
-                <p className="mt-1.5 text-sm text-slate-600 dark:text-slate-400">
-                  {sortBy === 'bookmarked'
-                    ? 'You have not bookmarked any tools matching this filter yet. Click the bookmark icon on any tool card to save it.'
-                    : 'Try adjusting your search keywords or resetting the active category filter.'}
-                </p>
-                <button
-                  type="button"
-                  onClick={() => updateQueryParam('', 'all', 'popular')}
-                  className="mt-5 rounded-xl bg-[#2563EB] px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-blue-700"
-                >
-                  Show All Tools
+                  Load More Tools ({filteredTools.length - visibleCount} remaining)
                 </button>
               </div>
             )}
-          </div>
-
-          {/* Desktop Sidebar 160x300 Banner (mounts only >= 1280px) */}
-          <div className="hidden xl:block xl:w-[176px] xl:shrink-0">
-            <div className="sticky top-24">
-              <AdsterraBanner160x300 />
-            </div>
-          </div>
-        </div>
+          </>
+        )}
       </div>
     </>
   );

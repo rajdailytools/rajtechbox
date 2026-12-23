@@ -1,5 +1,21 @@
+export type MedallionTone = 'lavender' | 'bronze' | 'rose' | 'plum' | 'gold';
+
 export type CategoryIconName =
+  | 'Smartphone'
+  | 'Laptop'
+  | 'Calculator'
+  | 'ArrowLeftRight'
+  | 'HardDrive'
+  | 'Wifi'
+  | 'BatteryCharging'
+  | 'Sliders'
+  | 'FileArchive'
+  | 'Image'
+  | 'ShieldCheck'
+  | 'Settings2'
   | 'Code2'
+  | 'Scale'
+  | 'Cpu'
   | 'Terminal'
   | 'FileCode'
   | 'Paintbrush'
@@ -8,12 +24,25 @@ export type CategoryIconName =
   | 'Type'
   | 'Binary'
   | 'Link2'
-  | 'ShieldCheck'
   | 'Regex'
   | 'Palette'
   | 'Globe'
   | 'Clock'
-  | 'ArrowLeftRight';
+  | 'Wrench'
+  | 'Zap'
+  | 'Gauge'
+  | 'Monitor'
+  | 'QrCode'
+  | 'KeyRound'
+  | 'FileText'
+  | 'Music'
+  | 'Video'
+  | 'Download'
+  | 'Upload'
+  | 'Network'
+  | 'Thermometer'
+  | 'Percent'
+  | 'Plug';
 
 export interface ToolCategory {
   slug: string;
@@ -21,7 +50,8 @@ export interface ToolCategory {
   shortName: string;
   description: string;
   iconName: CategoryIconName;
-  accentColor: 'blue' | 'cyan' | 'violet';
+  tone: MedallionTone;
+  accentColor: 'lavender' | 'bronze' | 'rose';
   published: boolean;
   lastMod: string;
   seoTitle: string;
@@ -30,183 +60,198 @@ export interface ToolCategory {
 
 export const CATEGORIES: ToolCategory[] = [
   {
-    slug: 'developer-tools',
-    name: 'Developer Tools',
-    shortName: 'Developer',
-    description: 'Essential browser utilities for inspecting, formatting, testing, and debugging modern software workflows.',
-    iconName: 'Code2',
-    accentColor: 'blue',
+    slug: 'phone-tools',
+    name: 'Phone Tools',
+    shortName: 'Phone',
+    description: 'Check resolution, screen size, PPI, mobile data usage, phone storage, charging time, and battery backup.',
+    iconName: 'Smartphone',
+    tone: 'lavender',
+    accentColor: 'lavender',
     published: true,
-    lastMod: '2026-12-12',
-    seoTitle: 'Online Developer Tools — Free Browser Utilities | RajTechBox.online',
-    metaDescription: 'Use free online developer tools including JSON formatters, validators, UUID generators, regex testers, and code utilities locally in your browser.',
+    lastMod: '2026-12-22',
+    seoTitle: 'Phone Tools — Screen, PPI, Battery & Data Calculators | RajTechBox',
+    metaDescription: 'Free browser-based phone tools: resolution checker, screen size, PPI calculator, mobile data usage, phone storage, and charging time estimators.',
   },
   {
-    slug: 'programming-tools',
-    name: 'Programming Tools',
-    shortName: 'Programming',
-    description: 'Format, clean, compress, and inspect source code across JavaScript, HTML, CSS, and structured data formats.',
-    iconName: 'Terminal',
-    accentColor: 'violet',
+    slug: 'laptop-tools',
+    name: 'Laptop Tools',
+    shortName: 'Laptop',
+    description: 'Estimate laptop battery runtime, screen size, power usage, RAM usage, storage capacity, and download times.',
+    iconName: 'Laptop',
+    tone: 'bronze',
+    accentColor: 'bronze',
     published: true,
-    lastMod: '2026-12-12',
-    seoTitle: 'Online Programming Tools & Code Utilities | RajTechBox.online',
-    metaDescription: 'Free online programming utilities to format, minify, and debug HTML, CSS, JavaScript, JSON, and regular expressions directly in your browser.',
+    lastMod: '2026-12-22',
+    seoTitle: 'Laptop Tools — Battery, Power, Screen & RAM Calculators | RajTechBox',
+    metaDescription: 'Practical laptop utilities including battery backup estimator, screen size, power consumption, RAM usage, storage, and display resolution checker.',
   },
   {
-    slug: 'html-tools',
-    name: 'HTML Tools',
-    shortName: 'HTML',
-    description: 'Beautify indented markup and minify production HTML templates while preserving tag structure and content.',
-    iconName: 'FileCode',
-    accentColor: 'blue',
+    slug: 'calculator-tools',
+    name: 'Calculator Tools',
+    shortName: 'Calculator',
+    description: 'Fast online calculators for percentage, storage capacity, download/upload times, electricity, and battery math.',
+    iconName: 'Calculator',
+    tone: 'rose',
+    accentColor: 'rose',
     published: true,
-    lastMod: '2026-12-12',
-    seoTitle: 'Free Online HTML Tools — Formatter & Minifier | RajTechBox.online',
-    metaDescription: 'Format, indent, and minify HTML code online with fast browser-side HTML utilities on RajTechBox.online.',
+    lastMod: '2026-12-22',
+    seoTitle: 'Online Tech Calculator Tools — Fast & Accurate | RajTechBox',
+    metaDescription: 'Calculate percentages, download and upload times, electricity consumption, battery capacity, charging time, and screen PPI in your browser.',
   },
   {
-    slug: 'css-tools',
-    name: 'CSS Tools',
-    shortName: 'CSS',
-    description: 'Clean up stylesheets with consistent indentation or compress CSS bundles to reduce transfer size.',
-    iconName: 'Paintbrush',
-    accentColor: 'cyan',
-    published: true,
-    lastMod: '2026-12-12',
-    seoTitle: 'Free Online CSS Tools — Formatter & Minifier | RajTechBox.online',
-    metaDescription: 'Beautify and minify CSS stylesheets instantly in your browser. Clean, valid CSS utilities for frontend developers.',
-  },
-  {
-    slug: 'javascript-tools',
-    name: 'JavaScript Tools',
-    shortName: 'JavaScript',
-    description: 'Format unreadable scripts into clean code and strip redundant whitespace and comments for faster delivery.',
-    iconName: 'Braces',
-    accentColor: 'violet',
-    published: true,
-    lastMod: '2026-12-12',
-    seoTitle: 'Free Online JavaScript Tools — Formatter & Minifier | RajTechBox.online',
-    metaDescription: 'Format and minify JavaScript code safely in your browser with zero uploads on RajTechBox.online.',
-  },
-  {
-    slug: 'json-and-data-tools',
-    name: 'JSON and Data Tools',
-    shortName: 'JSON & Data',
-    description: 'Pretty-print API responses, validate strict JSON syntax with error details, and minify payloads cleanly.',
-    iconName: 'Database',
-    accentColor: 'blue',
-    published: true,
-    lastMod: '2026-12-12',
-    seoTitle: 'JSON and Data Tools Online — Formatter & Validator | RajTechBox.online',
-    metaDescription: 'Format, validate, and compress JSON payloads online with instant syntax diagnostics and private browser-side execution.',
-  },
-  {
-    slug: 'text-utilities',
-    name: 'Text Utilities',
-    shortName: 'Text',
-    description: 'Transform, encode, match patterns, and process plain text and UTF-8 strings reliably in your browser.',
-    iconName: 'Type',
-    accentColor: 'cyan',
-    published: true,
-    lastMod: '2026-12-12',
-    seoTitle: 'Online Text Utilities for Developers & Creators | RajTechBox.online',
-    metaDescription: 'Process, encode, decode, and match text patterns with fast client-side text utilities on RajTechBox.online.',
-  },
-  {
-    slug: 'encoding-and-decoding',
-    name: 'Encoding and Decoding',
-    shortName: 'Encoding',
-    description: 'Convert UTF-8 text and URLs accurately between Base64, percent-encoded strings, and readable plain text.',
-    iconName: 'Binary',
-    accentColor: 'blue',
-    published: true,
-    lastMod: '2026-12-12',
-    seoTitle: 'Encoding and Decoding Tools — Base64 & URL | RajTechBox.online',
-    metaDescription: 'Encode and decode Base64 UTF-8 strings and URL components accurately in your browser with zero server uploads.',
-  },
-  {
-    slug: 'url-utilities',
-    name: 'URL Utilities',
-    shortName: 'URL',
-    description: 'Percent-encode query parameters, decode complex web addresses, and inspect parsed URL components.',
-    iconName: 'Link2',
-    accentColor: 'cyan',
-    published: true,
-    lastMod: '2026-12-12',
-    seoTitle: 'Online URL Utilities — URL Encoder & Decoder | RajTechBox.online',
-    metaDescription: 'Encode and decode URLs and query string parameters safely using standard browser URL encoding tools.',
-  },
-  {
-    slug: 'security-and-hash-tools',
-    name: 'Security and Hash Tools',
-    shortName: 'Security',
-    description: 'Generate cryptographic SHA digests via Web Crypto API and create secure random v4 UUID identifiers.',
-    iconName: 'ShieldCheck',
-    accentColor: 'violet',
-    published: true,
-    lastMod: '2026-12-12',
-    seoTitle: 'Security and Hash Tools — SHA Generator & UUID | RajTechBox.online',
-    metaDescription: 'Generate SHA-256, SHA-512, SHA-384, SHA-1 hashes and secure random UUID v4 values locally using Web Crypto APIs.',
-  },
-  {
-    slug: 'regex-tools',
-    name: 'Regex Tools',
-    shortName: 'Regex',
-    description: 'Write, debug, and test JavaScript regular expressions with real-time highlighting and group extraction.',
-    iconName: 'Regex',
-    accentColor: 'violet',
-    published: true,
-    lastMod: '2026-12-12',
-    seoTitle: 'Online Regex Tools — Regular Expression Tester | RajTechBox.online',
-    metaDescription: 'Test and debug regular expressions with live match highlights, flag toggles, capture groups, and clear syntax error explanations.',
-  },
-  {
-    slug: 'color-and-design-tools',
-    name: 'Color and Design Tools',
-    shortName: 'Color & Design',
-    description: 'Convert and validate HEX, RGB, and HSL color values with live previews and contrast calculations.',
-    iconName: 'Palette',
-    accentColor: 'cyan',
-    published: true,
-    lastMod: '2026-12-12',
-    seoTitle: 'Color and Design Tools — HEX, RGB, HSL Converter | RajTechBox.online',
-    metaDescription: 'Convert color codes between HEX, RGB, and HSL with live color previews and WCAG contrast ratio checks.',
-  },
-  {
-    slug: 'web-development-utilities',
-    name: 'Web Development Utilities',
-    shortName: 'Web Dev',
-    description: 'Frontend and web engineering utilities for markup, stylesheets, scripts, colors, and URL encoding.',
-    iconName: 'Globe',
-    accentColor: 'blue',
-    published: true,
-    lastMod: '2026-12-12',
-    seoTitle: 'Web Development Utilities Online | RajTechBox.online',
-    metaDescription: 'Speed up frontend development with free browser-based HTML, CSS, JavaScript, URL, and color utilities.',
-  },
-  {
-    slug: 'date-and-time-utilities',
-    name: 'Date and Time Utilities',
-    shortName: 'Date & Time',
-    description: 'Translate Unix epoch timestamps in seconds or milliseconds into human-readable dates across timezones.',
-    iconName: 'Clock',
-    accentColor: 'cyan',
-    published: true,
-    lastMod: '2026-12-12',
-    seoTitle: 'Date and Time Utilities — Unix Timestamp Converter | RajTechBox.online',
-    metaDescription: 'Convert Unix timestamps between seconds, milliseconds, ISO 8601, UTC, and global timezones instantly in your browser.',
-  },
-  {
-    slug: 'number-and-conversion-tools',
-    name: 'Number and Conversion Tools',
-    shortName: 'Conversions',
-    description: 'Convert numerical representations including Unix epoch time values, color channel models, and encoded data.',
+    slug: 'converter-tools',
+    name: 'Converter Tools',
+    shortName: 'Converter',
+    description: 'Instant converters for MB/GB/TB, Mbps/MB/s, Watts/kW, mAh/Wh, Celsius/Fahrenheit, and binary/decimal values.',
     iconName: 'ArrowLeftRight',
-    accentColor: 'blue',
+    tone: 'plum',
+    accentColor: 'lavender',
     published: true,
-    lastMod: '2026-12-12',
-    seoTitle: 'Number and Conversion Tools Online | RajTechBox.online',
-    metaDescription: 'Accurate browser-based conversion utilities for Unix timestamps, HEX/RGB/HSL color values, and Base64 data encoding.',
+    lastMod: '2026-12-22',
+    seoTitle: 'Tech Converter Tools — Data, Speed, Power & Unit Converters | RajTechBox',
+    metaDescription: 'Convert MB to GB, Mbps to MB/s, Watts to kW, mAh to Wh, Celsius to Fahrenheit, and binary to decimal accurately with instant formulas.',
+  },
+  {
+    slug: 'storage-tools',
+    name: 'Storage Tools',
+    shortName: 'Storage',
+    description: 'Convert storage units, compare decimal vs binary disk sizes, and estimate photo, video, audio, and ZIP sizes.',
+    iconName: 'HardDrive',
+    tone: 'gold',
+    accentColor: 'bronze',
+    published: true,
+    lastMod: '2026-12-22',
+    seoTitle: 'Storage Tools — File Size & Capacity Calculators | RajTechBox',
+    metaDescription: 'Free storage unit converter, real disk capacity calculator, and estimators for image, video, audio, and ZIP file compression.',
+  },
+  {
+    slug: 'network-internet-tools',
+    name: 'Network & Internet Tools',
+    shortName: 'Network',
+    description: 'Calculate internet speed, bandwidth, transfer times, CIDR subnets, ping units, Wi-Fi dBm signals, and IP info.',
+    iconName: 'Wifi',
+    tone: 'lavender',
+    accentColor: 'lavender',
+    published: true,
+    lastMod: '2026-12-22',
+    seoTitle: 'Network & Internet Tools — Subnet, Speed & Bandwidth | RajTechBox',
+    metaDescription: 'Browser-side networking utilities including subnet calculator, bandwidth estimator, internet speed, ping converter, Wi-Fi signal, and IP inspector.',
+  },
+  {
+    slug: 'battery-tools',
+    name: 'Battery Tools',
+    shortName: 'Battery',
+    description: 'Estimate phone, laptop, and UPS battery backup times, convert mAh to Wh, and calculate power & electricity bills.',
+    iconName: 'BatteryCharging',
+    tone: 'bronze',
+    accentColor: 'bronze',
+    published: true,
+    lastMod: '2026-12-22',
+    seoTitle: 'Battery & Power Tools — Backup, Capacity & Bill Calculators | RajTechBox',
+    metaDescription: 'Calculate battery backup duration, mAh to Wh capacity, UPS runtime, charging times, appliance power usage, and electricity bills.',
+  },
+  {
+    slug: 'mobile-utilities',
+    name: 'Mobile Utilities',
+    shortName: 'Mobile',
+    description: 'Everyday smartphone helpers including QR code generation, mobile screen checks, data planners, and aspect ratio.',
+    iconName: 'Sliders',
+    tone: 'rose',
+    accentColor: 'rose',
+    published: true,
+    lastMod: '2026-12-22',
+    seoTitle: 'Mobile Utilities — QR Code, Screen & Data Tools | RajTechBox',
+    metaDescription: 'Touch-friendly mobile utility tools including QR code generator, viewport resolution checker, data usage estimator, and charging calculator.',
+  },
+  {
+    slug: 'file-document-tools',
+    name: 'File & Document Tools',
+    shortName: 'Files',
+    description: 'Size converters, ZIP compression ratio checks, word and character counters, and text formatting utilities.',
+    iconName: 'FileArchive',
+    tone: 'plum',
+    accentColor: 'lavender',
+    published: true,
+    lastMod: '2026-12-22',
+    seoTitle: 'File & Document Tools — Size, Compression & Text Helpers | RajTechBox',
+    metaDescription: 'Convert file sizes, compute ZIP compression ratios, count words and characters, and convert text cases directly in your browser.',
+  },
+  {
+    slug: 'image-media-tools',
+    name: 'Image & Media Tools',
+    shortName: 'Media',
+    description: 'Estimate image, video, and audio file sizes, check display aspect ratios, PPI density, and convert color codes.',
+    iconName: 'Image',
+    tone: 'gold',
+    accentColor: 'bronze',
+    published: true,
+    lastMod: '2026-12-22',
+    seoTitle: 'Image & Media Tools — File Size, Ratio & Color Tools | RajTechBox',
+    metaDescription: 'Calculate image, video, and audio file sizes, screen aspect ratio, pixel density (PPI), and HEX/RGB/HSL color values.',
+  },
+  {
+    slug: 'security-privacy-tools',
+    name: 'Security & Privacy Tools',
+    shortName: 'Security',
+    description: 'Generate strong random passwords, UUID v4 identifiers, Web Crypto SHA hashes, and Base64/URL encodings locally.',
+    iconName: 'ShieldCheck',
+    tone: 'plum',
+    accentColor: 'lavender',
+    published: true,
+    lastMod: '2026-12-22',
+    seoTitle: 'Security & Privacy Tools — Password, Hash & UUID | RajTechBox',
+    metaDescription: 'Privacy-first security utilities running locally: strong password generator, SHA-256/512 hash generator, UUID v4, and Base64 encoder.',
+  },
+  {
+    slug: 'system-tools',
+    name: 'System Tools',
+    shortName: 'System',
+    description: 'Inspect timestamps, IP formats, CIDR subnets, RAM budgets, PSU wattage, and generate QR codes and UUIDs.',
+    iconName: 'Settings2',
+    tone: 'bronze',
+    accentColor: 'bronze',
+    published: true,
+    lastMod: '2026-12-22',
+    seoTitle: 'System Tools — Timestamp, PSU, RAM & QR Utilities | RajTechBox',
+    metaDescription: 'Essential system and IT utilities including Unix timestamp converter, QR code generator, RAM usage estimator, and PSU wattage calculator.',
+  },
+  {
+    slug: 'text-code-tools',
+    name: 'Text & Code Tools',
+    shortName: 'Text & Code',
+    description: 'Convert text cases, count words, format and minify JSON, HTML, CSS, JavaScript, and test regular expressions.',
+    iconName: 'Code2',
+    tone: 'lavender',
+    accentColor: 'lavender',
+    published: true,
+    lastMod: '2026-12-22',
+    seoTitle: 'Text & Code Tools — Formatters, Case & Word Counter | RajTechBox',
+    metaDescription: 'Format and minify JSON/HTML/CSS/JS, test regex, convert text cases, and count words and characters locally in your browser.',
+  },
+  {
+    slug: 'data-unit-converter-tools',
+    name: 'Data & Unit Converter Tools',
+    shortName: 'Units',
+    description: 'Convert digital data units, network bitrates, temperatures, electrical power, binary numbers, and timestamps.',
+    iconName: 'Scale',
+    tone: 'rose',
+    accentColor: 'rose',
+    published: true,
+    lastMod: '2026-12-22',
+    seoTitle: 'Data & Unit Converter Tools Online | RajTechBox',
+    metaDescription: 'Convert bytes, KB, MB, GB, TB, Mbps, MB/s, Watts, kW, mAh, Wh, Celsius, Fahrenheit, and binary/decimal numbers accurately.',
+  },
+  {
+    slug: 'hardware-device-tools',
+    name: 'Hardware & Device Tools',
+    shortName: 'Hardware',
+    description: 'Tools for displays, PC power supplies, UPS backup systems, laptop RAM, charging adapters, and power consumption.',
+    iconName: 'Cpu',
+    tone: 'gold',
+    accentColor: 'bronze',
+    published: true,
+    lastMod: '2026-12-22',
+    seoTitle: 'Hardware & Device Tools — PSU, Display & UPS Calculators | RajTechBox',
+    metaDescription: 'Estimate PC PSU wattage, UPS backup runtime, screen PPI and size, laptop RAM budget, and hardware electricity usage.',
   },
 ];

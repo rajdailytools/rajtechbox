@@ -1,10 +1,10 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { ARTICLES, isArticlePublished } from '../src/data/articles';
+import { UNIFIED_TOOLS } from '../src/data/catalog';
 import { CATEGORIES } from '../src/data/categories';
+import { COUNTRIES } from '../src/data/countries';
 import { SITE_CONFIG, STATIC_PUBLIC_ROUTES } from '../src/data/siteConfig';
-import { TOOLS } from '../src/data/tools';
 
 interface SitemapEntry {
   loc: string;
@@ -50,11 +50,10 @@ function collectSitemapEntries(): SitemapEntry[] {
   const entries: SitemapEntry[] = [];
 
   const pushUnique = (entry: SitemapEntry) => {
-    // Never include search URLs, private routes, test routes, or duplicates
     if (
       entry.loc.includes('?') ||
       entry.loc.includes('#') ||
-      /\/(admin|private|draft|test|404)(\/|$)/i.test(entry.loc)
+      /\/(admin|private|draft|test|404|saved|articles)(\/|$)/i.test(entry.loc)
     ) {
       return;
     }
@@ -63,7 +62,7 @@ function collectSitemapEntries(): SitemapEntry[] {
     entries.push(entry);
   };
 
-  // 1. Homepage & verified public informational pages
+  // 1. Homepage & verified public static routes
   for (const route of STATIC_PUBLIC_ROUTES) {
     pushUnique({
       loc: buildCanonicalUrl(route.path),
@@ -74,7 +73,7 @@ function collectSitemapEntries(): SitemapEntry[] {
   }
 
   // 2. Published tool pages
-  const publishedTools = TOOLS.filter((tool) => tool.published && tool.slug.trim().length > 0);
+  const publishedTools = UNIFIED_TOOLS.filter((tool) => tool.published && tool.slug.trim().length > 0);
   for (const tool of publishedTools) {
     pushUnique({
       loc: buildCanonicalUrl(`/tools/${tool.slug}`),
@@ -90,7 +89,7 @@ function collectSitemapEntries(): SitemapEntry[] {
     const categoryToolCount = publishedTools.filter((t) =>
       t.categories.includes(category.slug),
     ).length;
-    if (categoryToolCount === 0) continue; // Exclude empty categories
+    if (categoryToolCount === 0) continue;
 
     pushUnique({
       loc: buildCanonicalUrl(`/category/${category.slug}`),
@@ -100,17 +99,14 @@ function collectSitemapEntries(): SitemapEntry[] {
     });
   }
 
-  // 4. Published non-empty articles only (strictly excludes drafts)
-  for (const article of ARTICLES) {
-    if (!isArticlePublished(article)) continue;
+  // 4. Country pages (10 countries with trailing slash canonical matching prompt)
+  const base = SITE_CONFIG.url.replace(/\/+$/, '');
+  for (const country of COUNTRIES) {
     pushUnique({
-      loc: buildCanonicalUrl(`/articles/${article.slug}`),
-      lastmod: normalizeIsoDate(
-        article.updatedDate || article.publishedDate,
-        SITE_CONFIG.lastUpdated,
-      ),
-      changefreq: 'monthly',
-      priority: '0.7',
+      loc: `${base}/country/${country.slug}/`,
+      lastmod: normalizeIsoDate(SITE_CONFIG.lastUpdated, SITE_CONFIG.lastUpdated),
+      changefreq: 'weekly',
+      priority: '0.8',
     });
   }
 
@@ -145,6 +141,7 @@ Allow: /
 Disallow: /api/
 Disallow: /private/
 Disallow: /admin/
+Disallow: /saved
 Disallow: /*?q=*
 
 Sitemap: ${SITE_CONFIG.url.replace(/\/+$/, '')}/sitemap.xml
@@ -153,20 +150,11 @@ Sitemap: ${SITE_CONFIG.url.replace(/\/+$/, '')}/sitemap.xml
 
 function main() {
   fs.mkdirSync(PUBLIC_DIR, { recursive: true });
-
   const entries = collectSitemapEntries();
-  const sitemapXml = renderSitemapXml(entries);
-  const robotsTxt = renderRobotsTxt();
-
-  const sitemapPath = path.join(PUBLIC_DIR, 'sitemap.xml');
-  const robotsPath = path.join(PUBLIC_DIR, 'robots.txt');
-
-  fs.writeFileSync(sitemapPath, sitemapXml, 'utf8');
-  fs.writeFileSync(robotsPath, robotsTxt, 'utf8');
-
-  const draftArticlesExcluded = ARTICLES.filter((a) => !isArticlePublished(a)).length;
+  fs.writeFileSync(path.join(PUBLIC_DIR, 'sitemap.xml'), renderSitemapXml(entries), 'utf8');
+  fs.writeFileSync(path.join(PUBLIC_DIR, 'robots.txt'), renderRobotsTxt(), 'utf8');
   console.log(
-    `[SEO Generator] Wrote ${entries.length} public URLs to public/sitemap.xml (excluded ${draftArticlesExcluded} draft articles) and updated public/robots.txt.`,
+    `[SEO Generator] Wrote ${entries.length} public URLs (${UNIFIED_TOOLS.length} tools, ${CATEGORIES.length} categories, ${COUNTRIES.length} countries) to public/sitemap.xml and updated public/robots.txt.`,
   );
 }
 

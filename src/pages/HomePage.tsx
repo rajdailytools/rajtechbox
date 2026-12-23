@@ -1,17 +1,21 @@
-import { useMemo, useState } from 'react';
-import { Link } from 'react-router-dom';
+import { useMemo } from 'react';
+import { Link, useNavigate } from 'react-router-dom';
 import {
   ArrowRight,
-  BookOpen,
-  CheckCircle2,
-  ExternalLink,
+  Check,
+  Cloud,
+  Globe2,
+  Laptop,
   Layers,
   ShieldCheck,
-  Smartphone,
+  Users,
   Zap,
 } from 'lucide-react';
-import { CategoryCard } from '../components/CategoryCard';
+import { CategoryCarousel } from '../components/CategoryCarousel';
+import { CircularMedallion } from '../components/CircularMedallion';
+import { CountryFlag } from '../components/CountryFlag';
 import { FaqAccordion } from '../components/FaqAccordion';
+import { HeroIllustration } from '../components/HeroIllustration';
 import { SearchBar } from '../components/SearchBar';
 import { SeoHead } from '../components/SeoHead';
 import { ToolCard } from '../components/ToolCard';
@@ -24,529 +28,514 @@ import {
   AdsterraSmartlinkCard,
 } from '../components/ads/AdsterraUnits';
 import {
-  getAllArticles,
+  COUNTRIES,
   getCategoriesWithCounts,
   getPublishedTools,
-  getToolsByCategory,
   HOMEPAGE_FAQS,
-  isArticlePublished,
-  NETWORK_WEBSITES,
   SITE_CONFIG,
 } from '../data';
+import { useCountryPreference } from '../hooks/useCountryPreference';
 
-function SectionHeader({
-  title,
-  subtitle,
-  actionLabel,
-  actionTo,
-}: {
-  title: string;
-  subtitle: string;
-  actionLabel?: string;
-  actionTo?: string;
-}) {
-  return (
-    <div className="mb-7 flex flex-col justify-between gap-3 sm:flex-row sm:items-end">
-      <div className="min-w-0">
-        <h2 className="text-2xl font-extrabold tracking-tight text-[#172554] sm:text-3xl dark:text-white">
-          {title}
-        </h2>
-        <p className="mt-1.5 max-w-2xl text-sm text-slate-600 sm:text-base dark:text-slate-300">
-          {subtitle}
-        </p>
-      </div>
-      {actionLabel && actionTo && (
-        <Link
-          to={actionTo}
-          className="inline-flex shrink-0 items-center gap-1.5 text-sm font-semibold text-[#2563EB] transition hover:text-blue-700 whitespace-nowrap dark:text-[#06B6D4] dark:hover:text-cyan-300"
-        >
-          <span>{actionLabel}</span>
-          <ArrowRight className="h-4 w-4" />
-        </Link>
-      )}
-    </div>
-  );
-}
+const SECONDARY_SHORTCUTS = [
+  { label: 'Phone Tools', to: '/category/phone-tools', iconName: 'Smartphone', tone: 'lavender' as const },
+  { label: 'Laptop Tools', to: '/category/laptop-tools', iconName: 'Laptop', tone: 'plum' as const },
+  { label: 'Network Tools', to: '/category/network-internet-tools', iconName: 'Wifi', tone: 'lavender' as const },
+  { label: 'Storage Tools', to: '/category/storage-tools', iconName: 'HardDrive', tone: 'bronze' as const },
+  { label: 'Battery Tools', to: '/category/battery-tools', iconName: 'BatteryCharging', tone: 'gold' as const },
+  { label: 'System Tools', to: '/category/system-tools', iconName: 'Settings2', tone: 'rose' as const },
+];
+
+const HERO_CHECKLIST = [
+  'Mobile & Laptop Tools',
+  'Storage & File Tools',
+  'Network & Internet Tools',
+  'Converter & Utility Tools',
+  'Battery & Power Tools',
+];
 
 export function HomePage() {
-  const [heroImgFailed, setHeroImgFailed] = useState(false);
-  const [categoryFilter, setCategoryFilter] = useState('');
+  const navigate = useNavigate();
+  const { savedCountry } = useCountryPreference();
 
   const allTools = useMemo(() => getPublishedTools(), []);
   const categories = useMemo(() => getCategoriesWithCounts(), []);
-  const articles = useMemo(() => getAllArticles(), []);
 
-  const featuredTools = useMemo(() => allTools.filter((t) => t.featured), [allTools]);
-  const popularTools = useMemo(() => allTools.filter((t) => t.popular).slice(0, 6), [allTools]);
-  const recentTools = useMemo(() => allTools.filter((t) => t.recentlyAdded).slice(0, 6), [allTools]);
-  const developerTools = useMemo(() => getToolsByCategory('developer-tools').slice(0, 4), []);
-  const programmingTools = useMemo(() => getToolsByCategory('programming-tools').slice(0, 4), []);
-  const webDevTools = useMemo(() => getToolsByCategory('web-development-utilities').slice(0, 4), []);
-
-  const filteredCategories = useMemo(() => {
-    const q = categoryFilter.trim().toLowerCase();
-    if (!q) return categories;
-    return categories.filter(
-      (c) =>
-        c.name.toLowerCase().includes(q) ||
-        c.description.toLowerCase().includes(q),
-    );
-  }, [categories, categoryFilter]);
-
-  const homeSchemas = useMemo(
-    () => [
-      {
-        '@context': 'https://schema.org',
-        '@type': 'WebSite',
-        name: SITE_CONFIG.name,
-        url: `${SITE_CONFIG.url}/`,
-        description: SITE_CONFIG.heroDescription,
-        publisher: {
-          '@type': 'Organization',
-          name: SITE_CONFIG.parentBrand,
-          founder: {
-            '@type': 'Person',
-            name: SITE_CONFIG.founder,
-          },
-        },
-      },
-      {
-        '@context': 'https://schema.org',
-        '@type': 'FAQPage',
-        mainEntity: HOMEPAGE_FAQS.map((faq) => ({
-          '@type': 'Question',
-          name: faq.question,
-          acceptedAnswer: {
-            '@type': 'Answer',
-            text: faq.answer,
-          },
-        })),
-      },
-    ],
-    [],
+  const featuredTools = useMemo(() => allTools.filter((t) => t.featured).slice(0, 8), [allTools]);
+  const popularTools = useMemo(() => allTools.filter((t) => t.popular).slice(0, 8), [allTools]);
+  const recentTools = useMemo(
+    () => allTools.filter((t) => t.engineKind === 'tech-new').slice(-8).reverse(),
+    [allTools],
   );
+
+  const structuredData = [
+    {
+      '@context': 'https://schema.org',
+      '@type': 'WebSite',
+      name: SITE_CONFIG.shortName,
+      alternateName: SITE_CONFIG.name,
+      url: `${SITE_CONFIG.url}/`,
+      description: SITE_CONFIG.heroDescription,
+      potentialAction: {
+        '@type': 'SearchAction',
+        target: `${SITE_CONFIG.url}/tools?q={search_term_string}`,
+        'query-input': 'required name=search_term_string',
+      },
+    },
+    {
+      '@context': 'https://schema.org',
+      '@type': 'Organization',
+      name: SITE_CONFIG.parentBrand,
+      url: `${SITE_CONFIG.url}/`,
+      founder: SITE_CONFIG.founder,
+      email: SITE_CONFIG.contactEmail,
+    },
+    {
+      '@context': 'https://schema.org',
+      '@type': 'FAQPage',
+      mainEntity: HOMEPAGE_FAQS.map((faq) => ({
+        '@type': 'Question',
+        name: faq.question,
+        acceptedAnswer: { '@type': 'Answer', text: faq.answer },
+      })),
+    },
+  ];
 
   return (
     <>
       <SeoHead
-        title="RajTechBox.online — Powerful Online Tech & Developer Tools"
-        description="Build Smarter. Test Faster. Explore Technology. Free browser-based developer tools, code formatters, minifiers, encoders, and programming utilities."
+        title={`${SITE_CONFIG.shortName} — Smart Tech Tools for Everyday Digital Needs`}
+        description={`${allTools.length} free browser-based tech tools across ${categories.length} categories: phone, laptop, calculator, converter, storage, network, battery, and code utilities.`}
         path="/"
-        structuredData={homeSchemas}
+        structuredData={structuredData}
       />
 
-      {/* 5. HERO SECTION (Exact RajToolBox Hero Architecture + Tech Visual) */}
-      <section className="tech-hero-backdrop w-full max-w-full overflow-hidden border-b border-slate-200/80 bg-white dark:border-slate-800/80 dark:bg-[#071426]">
-        <div className="mx-auto w-full max-w-7xl px-4 pb-14 pt-12 sm:px-6 lg:px-8 lg:pb-18 lg:pt-16">
-          <div className="grid items-center gap-10 lg:grid-cols-12">
-            {/* Left / Center Core Hero Copy & Controls */}
-            <div className="mx-auto w-full min-w-0 max-w-2xl text-center lg:col-span-7 lg:mx-0 lg:text-left">
-              <p className="text-xs font-bold tracking-[0.14em] text-[#2563EB] uppercase dark:text-[#06B6D4]">
-                Client-Side Developer Utilities · {SITE_CONFIG.tagline}
-              </p>
+      {/* 1. HERO SECTION */}
+      <section className="rtb-hero-backdrop w-full overflow-hidden border-b border-[#7652C8]/12">
+        <div className="mx-auto w-full max-w-7xl px-3 py-7 sm:px-6 sm:py-10 lg:px-8 lg:py-12">
+          <div className="grid items-center gap-7 lg:grid-cols-12 lg:gap-6">
+            {/* Left Copy */}
+            <div className="min-w-0 text-center lg:col-span-5 lg:text-left">
+              <span className="inline-flex items-center rounded-full bg-gradient-to-r from-[#A65A2E] via-[#8E4A25] to-[#713A24] px-4 py-1 text-[11px] font-extrabold uppercase tracking-widest text-[#FFF5E6] shadow-[0_4px_12px_rgba(113,58,36,0.28)]">
+                {SITE_CONFIG.heroBadge}
+              </span>
 
-              <h1 className="mt-4 break-words text-3xl font-extrabold leading-[1.1] tracking-tight text-[#172554] sm:text-5xl lg:text-[3.25rem] dark:text-white">
+              <h1 className="mt-3 text-3xl font-extrabold leading-[1.08] tracking-tight text-[#24183B] sm:text-5xl dark:text-white">
                 {SITE_CONFIG.heroHeadlineMain}{' '}
-                <span className="tech-gradient-text block sm:inline">
-                  {SITE_CONFIG.heroHeadlineAccent}
-                </span>
+                <span className="rtb-bronze-text block">{SITE_CONFIG.heroHeadlineAccent}</span>
               </h1>
 
-              <p className="mt-5 text-base leading-relaxed text-slate-600 sm:text-lg dark:text-slate-300">
-                {SITE_CONFIG.heroDescription} All utilities run privately inside your browser with zero uploads.
+              <p className="mx-auto mt-3 max-w-lg text-sm font-medium leading-relaxed text-[#24183B]/80 sm:text-base lg:mx-0 dark:text-[#F1E9FF]/80">
+                {SITE_CONFIG.heroDescription}
               </p>
 
-              {/* RajToolBox Pill Search Bar */}
-              <div className="mt-7 mx-auto w-full max-w-xl lg:mx-0">
-                <SearchBar variant="hero" />
-              </div>
-
-              {/* Primary & Secondary CTAs */}
-              <div className="mt-6 flex flex-col items-center gap-3 sm:flex-row sm:justify-center lg:justify-start">
+              <div className="mt-5 flex flex-wrap items-center justify-center gap-3 lg:justify-start">
                 <Link
                   to="/tools"
-                  className="inline-flex w-full max-w-full items-center justify-center gap-2 rounded-full bg-[#2563EB] px-6 py-3.5 text-sm font-bold text-white shadow-md shadow-blue-600/25 transition hover:bg-blue-700 sm:w-auto sm:px-7 whitespace-nowrap"
+                  className="rtb-bronze-btn inline-flex items-center gap-2 rounded-full px-7 py-3 text-sm font-extrabold text-white transition hover:scale-[1.02] sm:text-base"
                 >
-                  <span>Explore All Tools ({allTools.length})</span>
-                  <ArrowRight className="h-4 w-4 shrink-0" />
+                  <span>Explore Tech Tools</span>
+                  <ArrowRight className="h-4 w-4 sm:h-5 sm:w-5" />
                 </Link>
-                <a
-                  href="#categories"
-                  className="inline-flex w-full max-w-full items-center justify-center gap-2 rounded-full border border-slate-200 bg-white px-6 py-3.5 text-sm font-bold text-[#172554] shadow-xs transition hover:border-[#2563EB] hover:text-[#2563EB] sm:w-auto sm:px-7 whitespace-nowrap dark:border-slate-700 dark:bg-[#0D1E38] dark:text-white dark:hover:border-[#06B6D4] dark:hover:text-[#06B6D4]"
-                >
-                  Browse Categories
-                </a>
               </div>
-            </div>
 
-            {/* Right Premium Tech Workstation Visual */}
-            <div className="w-full min-w-0 lg:col-span-5">
-              <div className="overflow-hidden rounded-2xl border border-slate-200/90 bg-[#071426] shadow-xl shadow-blue-950/10 dark:border-slate-800">
-                {!heroImgFailed ? (
-                  <img
-                    src={SITE_CONFIG.heroImage}
-                    alt={SITE_CONFIG.heroImageAlt}
-                    referrerPolicy="no-referrer"
-                    onError={() => setHeroImgFailed(true)}
-                    className="aspect-[16/10] w-full object-cover"
-                  />
-                ) : (
-                  <div className="flex aspect-[16/10] w-full flex-col items-center justify-center bg-gradient-to-br from-[#071426] via-[#172554] to-[#0D1E38] p-6 text-center text-white">
-                    <Layers className="h-10 w-10 text-[#06B6D4]" />
-                    <p className="mt-3 text-base font-bold">RajTechBox Developer Workspace</p>
-                    <p className="mt-1 text-xs text-slate-300">{SITE_CONFIG.tagline}</p>
-                  </div>
-                )}
-                <div className="flex flex-wrap items-center justify-between gap-2 border-t border-slate-800 bg-[#0A192F] px-4 py-3 text-xs text-slate-300">
-                  <span className="font-mono font-semibold text-[#06B6D4]">rajtechbox.online</span>
-                  <span className="tabular-nums text-slate-400">
-                    {allTools.length} Browser Tools · {categories.length} Categories
-                  </span>
+              {savedCountry && (
+                <div className="mt-3 flex items-center justify-center lg:justify-start">
+                  <Link
+                    to={`/country/${savedCountry.slug}/`}
+                    className="inline-flex items-center gap-2 rounded-full border border-[#7652C8]/20 bg-white/85 px-3 py-1 text-xs font-bold text-[#24183B] shadow-xs transition hover:border-[#A65A2E] dark:border-[#B99AF7]/25 dark:bg-[#1E1433]/90 dark:text-white"
+                  >
+                    <CountryFlag code={savedCountry.code} className="h-3.5 w-5 rounded-[2px]" />
+                    <span>
+                      Saved region: {savedCountry.name} ({savedCountry.currencyCode}, °
+                      {savedCountry.temperatureUnit})
+                    </span>
+                  </Link>
                 </div>
-              </div>
+              )}
             </div>
-          </div>
 
-          {/* RajToolBox 4 Trust Indicators Strip */}
-          <div className="mt-10 border-t border-slate-200/80 pt-7 dark:border-slate-800">
-            <div className="grid grid-cols-2 gap-4 sm:grid-cols-4">
-              <div className="flex items-center justify-center gap-2.5 text-sm font-semibold text-slate-700 lg:justify-start dark:text-slate-200">
-                <ShieldCheck className="h-5 w-5 shrink-0 text-emerald-600 dark:text-emerald-400" />
-                <span>100% In-Browser</span>
-              </div>
-              <div className="flex items-center justify-center gap-2.5 text-sm font-semibold text-slate-700 lg:justify-start dark:text-slate-200">
-                <Zap className="h-5 w-5 shrink-0 text-amber-500" />
-                <span>Zero Waiting Time</span>
-              </div>
-              <div className="flex items-center justify-center gap-2.5 text-sm font-semibold text-slate-700 lg:justify-start dark:text-slate-200">
-                <Smartphone className="h-5 w-5 shrink-0 text-[#7C3AED] dark:text-violet-400" />
-                <span>Mobile Optimized</span>
-              </div>
-              <div className="flex items-center justify-center gap-2.5 text-sm font-semibold text-slate-700 lg:justify-start dark:text-slate-200">
-                <Layers className="h-5 w-5 shrink-0 text-[#2563EB] dark:text-[#06B6D4]" />
-                <span className="tabular-nums">{categories.length} Categories</span>
+            {/* Center 3D Devices Showcase */}
+            <div className="min-w-0 lg:col-span-4">
+              <HeroIllustration />
+            </div>
+
+            {/* Right Desktop "Tech Calculators" Glass Checklist Card */}
+            <div className="hidden lg:col-span-3 lg:block">
+              <div className="relative rounded-3xl border border-[#C88962]/35 bg-white/85 p-5 shadow-[0_18px_40px_rgba(118,82,200,0.16)] backdrop-blur-md dark:border-[#B99AF7]/25 dark:bg-[#1E1433]/90">
+                <div className="mx-auto -mt-9 mb-4 w-fit rounded-2xl border border-[#F5D6A6]/60 bg-gradient-to-b from-[#C88962] via-[#A65A2E] to-[#713A24] px-4 py-1.5 text-center text-sm font-extrabold text-white shadow-md">
+                  Tech Calculators
+                </div>
+                <ul className="space-y-2.5">
+                  {HERO_CHECKLIST.map((item) => (
+                    <li
+                      key={item}
+                      className="flex items-center gap-2.5 text-sm font-bold text-[#24183B] dark:text-[#F1E9FF]"
+                    >
+                      <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-md bg-gradient-to-b from-[#C88962] to-[#713A24] text-white shadow-xs">
+                        <Check className="h-3.5 w-3.5 stroke-[3]" />
+                      </span>
+                      <span>{item}</span>
+                    </li>
+                  ))}
+                </ul>
               </div>
             </div>
           </div>
         </div>
       </section>
 
-      {/* 6. FEATURED TOOLS */}
-      <section className="mx-auto w-full max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
-        <SectionHeader
-          title="Featured Tech Tools"
-          subtitle="Core developer and engineering utilities designed for fast, accurate browser-side execution."
-          actionLabel="View All Tools"
-          actionTo="/tools"
-        />
-        <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-          {featuredTools.map((tool) => (
-            <ToolCard key={tool.slug} tool={tool} />
-          ))}
-        </div>
+      <div className="mx-auto w-full max-w-7xl space-y-10 px-3 pt-6 sm:space-y-12 sm:px-6 lg:px-8">
+        {/* 2. QUICK SHORTCUT PILLS + SEARCH BAR WITH FILTER TRIGGER */}
+        <section aria-label="Quick category shortcuts and tool search" className="space-y-4">
+          <div className="no-scrollbar flex items-center gap-2 overflow-x-auto pb-1 sm:justify-center">
+            {SECONDARY_SHORTCUTS.map((item) => (
+              <Link
+                key={item.to}
+                to={item.to}
+                className="rtb-pill-shortcut inline-flex shrink-0 items-center gap-2 rounded-full px-3.5 py-1.5 text-xs font-bold text-[#24183B] whitespace-nowrap transition hover:-translate-y-0.5 hover:border-[#7652C8]/45 dark:text-[#F1E9FF]"
+              >
+                <CircularMedallion iconName={item.iconName} tone={item.tone} size="xs" />
+                <span>{item.label}</span>
+              </Link>
+            ))}
+          </div>
 
-        {/* Responsive Horizontal Ad Slot: 728x90 wide desktop (>=1024px), 468x60 tablet (768-1023px), 320x50 mobile (<768px) */}
-        <div className="mt-10 flex w-full max-w-full justify-center">
+          <div className="mx-auto w-full max-w-4xl">
+            <SearchBar
+              placeholder="Search tech tools, calculators or categories..."
+              onOpenFilters={() => navigate('/tools?filters=open')}
+            />
+          </div>
+        </section>
+
+        {/* 3. POPULAR TECH TOOL CATEGORIES (ALL 15 in slow smooth circular 3D carousel) */}
+        <section aria-labelledby="categories-heading" className="w-full min-w-0">
+          <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
+            <h2
+              id="categories-heading"
+              className="flex items-center gap-2.5 text-xl font-extrabold text-[#24183B] sm:text-2xl dark:text-white"
+            >
+              <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-[#B99AF7] to-[#7652C8] text-white shadow-sm">
+                <Layers className="h-4 w-4" />
+              </span>
+              <span>Popular Tech Tool Categories</span>
+            </h2>
+            <Link
+              to="/categories"
+              className="rtb-pill-shortcut inline-flex items-center gap-1 rounded-full px-4 py-1.5 text-xs font-extrabold text-[#713A24] transition hover:border-[#A65A2E]/60 sm:text-sm dark:text-[#F5D6A6]"
+            >
+              <span>View All</span>
+              <ArrowRight className="h-3.5 w-3.5" />
+            </Link>
+          </div>
+          <CategoryCarousel categories={categories} />
+        </section>
+
+        {/* 4. EXPLORE TECH TOOLS BY COUNTRY (10 countries visible) */}
+        <section aria-labelledby="countries-heading" className="w-full min-w-0">
+          <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
+            <h2
+              id="countries-heading"
+              className="flex items-center gap-2.5 text-xl font-extrabold text-[#24183B] sm:text-2xl dark:text-white"
+            >
+              <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-[#B99AF7] to-[#7652C8] text-white shadow-sm">
+                <Globe2 className="h-4 w-4" />
+              </span>
+              <span>Explore Tech Tools by Country</span>
+            </h2>
+            <Link
+              to="/countries"
+              className="rtb-pill-shortcut inline-flex items-center gap-1 rounded-full px-4 py-1.5 text-xs font-extrabold text-[#713A24] transition hover:border-[#A65A2E]/60 sm:text-sm dark:text-[#F5D6A6]"
+            >
+              <span>View All</span>
+              <ArrowRight className="h-3.5 w-3.5" />
+            </Link>
+          </div>
+
+          <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-5 lg:grid-cols-10">
+            {COUNTRIES.map((country) => (
+              <Link
+                key={country.slug}
+                to={`/country/${country.slug}/`}
+                className={`rtb-card group flex flex-col items-center justify-center rounded-2xl px-2 py-3 text-center transition hover:-translate-y-0.5 hover:border-[#7652C8]/45 ${
+                  savedCountry?.slug === country.slug ? 'ring-2 ring-[#A65A2E]' : ''
+                }`}
+              >
+                <CountryFlag
+                  code={country.code}
+                  className="h-7 w-10 transition-transform duration-200 group-hover:scale-110"
+                />
+                <span className="mt-2 text-xs font-extrabold text-[#24183B] dark:text-white">
+                  {country.name}
+                </span>
+              </Link>
+            ))}
+          </div>
+        </section>
+
+        {/* 5. DUAL PROMOTIONAL BANNERS */}
+        <section className="grid gap-4 md:grid-cols-2">
+          {/* Lavender Banner */}
+          <div className="relative flex min-h-[190px] items-center justify-between gap-4 overflow-hidden rounded-3xl border border-[#7652C8]/30 bg-gradient-to-br from-[#F1E9FF] via-[#B99AF7] to-[#7652C8] p-6 shadow-[0_14px_34px_rgba(118,82,200,0.25)] sm:p-7">
+            <div className="relative z-10 min-w-0 max-w-xs">
+              <h3 className="text-xl font-extrabold leading-tight text-white drop-shadow-xs sm:text-2xl">
+                Phone &amp; Laptop Utilities
+              </h3>
+              <p className="mt-2 text-xs font-medium leading-relaxed text-white/90 sm:text-sm">
+                Screen PPI, RAM estimators, charging time, storage calculators, and more.
+              </p>
+              <Link
+                to="/category/phone-tools"
+                className="mt-4 inline-flex items-center gap-1.5 rounded-full bg-white px-5 py-2 text-xs font-extrabold text-[#713A24] shadow-md transition hover:scale-105 sm:text-sm"
+              >
+                <span>Explore Now</span>
+                <ArrowRight className="h-3.5 w-3.5" />
+              </Link>
+            </div>
+            {/* Decorative inline SVG device pair */}
+            <svg
+              viewBox="0 0 130 120"
+              className="hidden h-28 w-28 shrink-0 drop-shadow-lg sm:block lg:h-32 lg:w-32"
+              fill="none"
+              aria-hidden="true"
+            >
+              <rect x="8" y="16" width="52" height="92" rx="11" fill="#24183B" stroke="#F5D6A6" strokeWidth="3" transform="rotate(-8 8 16)" />
+              <rect x="14" y="23" width="40" height="78" rx="7" fill="#B99AF7" transform="rotate(-8 8 16)" />
+              <rect x="44" y="34" width="76" height="54" rx="8" fill="#24183B" stroke="#FFFFFF" strokeWidth="2.5" />
+              <rect x="50" y="40" width="64" height="42" rx="5" fill="#7652C8" />
+              <path d="M36 92 H124 L128 100 H32 Z" fill="#F5D6A6" />
+            </svg>
+          </div>
+
+          {/* Bronze/Champagne Banner */}
+          <div className="relative flex min-h-[190px] items-center justify-between gap-4 overflow-hidden rounded-3xl border border-[#C88962]/40 bg-gradient-to-br from-[#FFF4E0] via-[#F5D6A6] to-[#C88962] p-6 shadow-[0_14px_34px_rgba(166,90,46,0.22)] sm:p-7">
+            <div className="relative z-10 min-w-0 max-w-xs">
+              <h3 className="text-xl font-extrabold leading-tight text-[#24183B] sm:text-2xl">
+                Tech Calculators &amp; Converters
+              </h3>
+              <p className="mt-2 text-xs font-medium leading-relaxed text-[#713A24] sm:text-sm">
+                Calculate, convert, and solve your digital tech math accurately in seconds.
+              </p>
+              <Link
+                to="/category/calculator-tools"
+                className="mt-4 inline-flex items-center gap-1.5 rounded-full bg-white px-5 py-2 text-xs font-extrabold text-[#713A24] shadow-md transition hover:scale-105 sm:text-sm"
+              >
+                <span>Use Tools</span>
+                <ArrowRight className="h-3.5 w-3.5" />
+              </Link>
+            </div>
+            {/* Decorative inline SVG calculator + gear */}
+            <svg
+              viewBox="0 0 130 120"
+              className="hidden h-28 w-28 shrink-0 drop-shadow-lg sm:block lg:h-32 lg:w-32"
+              fill="none"
+              aria-hidden="true"
+            >
+              <rect x="14" y="14" width="66" height="92" rx="13" fill="#7652C8" stroke="#FFFFFF" strokeWidth="3" />
+              <rect x="24" y="26" width="46" height="20" rx="5" fill="#1E1433" />
+              <rect x="24" y="54" width="12" height="12" rx="3" fill="#FFFFFF" />
+              <rect x="41" y="54" width="12" height="12" rx="3" fill="#FFFFFF" />
+              <rect x="58" y="54" width="12" height="12" rx="3" fill="#F5D6A6" />
+              <rect x="24" y="72" width="12" height="12" rx="3" fill="#FFFFFF" />
+              <rect x="41" y="72" width="12" height="12" rx="3" fill="#FFFFFF" />
+              <rect x="58" y="72" width="12" height="24" rx="3" fill="#A65A2E" />
+              <circle cx="94" cy="76" r="22" fill="#A65A2E" stroke="#FFF2DD" strokeWidth="4" />
+              <circle cx="94" cy="76" r="9" fill="#FFF4E0" />
+            </svg>
+          </div>
+        </section>
+
+        {/* 6. WHY CHOOSE RAJTECHBOX TRUST STRIP */}
+        <section aria-label="Platform highlights" className="rtb-card rounded-3xl p-4 sm:p-5">
+          <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-5">
+            <div className="flex items-center gap-3">
+              <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl bg-[#FFF3DF] text-[#A65A2E] dark:bg-[#3A2218] dark:text-[#F5D6A6]">
+                <Zap className="h-5 w-5" />
+              </span>
+              <div className="min-w-0">
+                <div className="text-sm font-extrabold text-[#24183B] tabular-nums dark:text-white">
+                  {allTools.length} Tools
+                </div>
+                <div className="text-[11px] font-semibold text-[#24183B]/65 dark:text-[#F1E9FF]/65">
+                  All Working Free
+                </div>
+              </div>
+            </div>
+
+            <div className="flex items-center gap-3">
+              <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl bg-[#FFF3DF] text-[#A65A2E] dark:bg-[#3A2218] dark:text-[#F5D6A6]">
+                <ShieldCheck className="h-5 w-5" />
+              </span>
+              <div className="min-w-0">
+                <div className="text-sm font-extrabold text-[#24183B] dark:text-white">
+                  Fast &amp; Accurate
+                </div>
+                <div className="text-[11px] font-semibold text-[#24183B]/65 dark:text-[#F1E9FF]/65">
+                  Real Formulas
+                </div>
+              </div>
+            </div>
+
+            <div className="flex items-center gap-3">
+              <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl bg-[#FFF3DF] text-[#A65A2E] dark:bg-[#3A2218] dark:text-[#F5D6A6]">
+                <Laptop className="h-5 w-5" />
+              </span>
+              <div className="min-w-0">
+                <div className="text-sm font-extrabold text-[#24183B] dark:text-white">
+                  Mobile &amp; Laptop
+                </div>
+                <div className="text-[11px] font-semibold text-[#24183B]/65 dark:text-[#F1E9FF]/65">
+                  Responsive UI
+                </div>
+              </div>
+            </div>
+
+            <div className="flex items-center gap-3">
+              <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl bg-[#F1E9FF] text-[#7652C8] dark:bg-[#2E204A] dark:text-[#B99AF7]">
+                <Users className="h-5 w-5" />
+              </span>
+              <div className="min-w-0">
+                <div className="text-sm font-extrabold text-[#24183B] dark:text-white">
+                  Global Access
+                </div>
+                <div className="text-[11px] font-semibold text-[#24183B]/65 dark:text-[#F1E9FF]/65">
+                  10 Country Views
+                </div>
+              </div>
+            </div>
+
+            <div className="col-span-2 flex items-center gap-3 sm:col-span-1">
+              <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl bg-[#F1E9FF] text-[#7652C8] dark:bg-[#2E204A] dark:text-[#B99AF7]">
+                <Cloud className="h-5 w-5" />
+              </span>
+              <div className="min-w-0">
+                <div className="text-sm font-extrabold text-[#24183B] dark:text-white">
+                  Free &amp; Easy
+                </div>
+                <div className="text-[11px] font-semibold text-[#24183B]/65 dark:text-[#F1E9FF]/65">
+                  No Login Needed
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* Responsive Leaderboard Ad Placement */}
+        <div className="flex justify-center">
           <AdsterraBanner728x90 />
           <AdsterraBanner468x60 tabletOnly />
           <AdsterraBanner320x50 />
         </div>
-      </section>
 
-      {/* 7. POPULAR TOOLS */}
-      <section className="w-full border-y border-slate-200/80 bg-white/70 py-14 dark:border-slate-800/80 dark:bg-[#09182E]">
-        <div className="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
-          <SectionHeader
-            title="Popular Tools"
-            subtitle="Frequently used utilities for formatting API responses, encoding strings, testing patterns, and converting values."
-            actionLabel="Explore Popular"
-            actionTo="/tools?sort=popular"
-          />
-          <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-            {popularTools.map((tool) => (
+        {/* 7. FEATURED TOOLS */}
+        <section aria-labelledby="featured-heading">
+          <div className="mb-5 flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h2
+                id="featured-heading"
+                className="text-xl font-extrabold text-[#24183B] sm:text-2xl dark:text-white"
+              >
+                Featured Tech Tools
+              </h2>
+              <p className="mt-1 text-xs font-medium text-[#24183B]/65 sm:text-sm dark:text-[#F1E9FF]/65">
+                Handpicked everyday utilities for phone, laptop, storage, battery, and web tasks.
+              </p>
+            </div>
+            <Link
+              to="/tools"
+              className="rtb-pill-shortcut inline-flex items-center gap-1 rounded-full px-4 py-1.5 text-xs font-extrabold text-[#713A24] sm:text-sm dark:text-[#F5D6A6]"
+            >
+              <span>All {allTools.length} Tools</span>
+              <ArrowRight className="h-3.5 w-3.5" />
+            </Link>
+          </div>
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            {featuredTools.map((tool) => (
               <ToolCard key={tool.slug} tool={tool} />
             ))}
           </div>
-        </div>
-      </section>
+        </section>
 
-      {/* 8. TECHNOLOGY TOOL CATEGORIES (All 15 Categories) */}
-      <section id="categories" className="mx-auto w-full max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
-        <div className="mb-7 flex flex-col justify-between gap-4 md:flex-row md:items-end">
-          <div className="min-w-0">
-            <h2 className="text-2xl font-extrabold tracking-tight text-[#172554] sm:text-3xl dark:text-white">
-              Technology Tool Categories
-            </h2>
-            <p className="mt-1.5 max-w-2xl text-sm text-slate-600 sm:text-base dark:text-slate-300">
-              Browse all {categories.length} organized technology categories covering development, code formatting, security, and data conversion.
-            </p>
+        {/* 8. RECENTLY ADDED TOOLS */}
+        <section aria-labelledby="recent-heading">
+          <div className="mb-5 flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h2
+                id="recent-heading"
+                className="text-xl font-extrabold text-[#24183B] sm:text-2xl dark:text-white"
+              >
+                Recently Added Tools
+              </h2>
+              <p className="mt-1 text-xs font-medium text-[#24183B]/65 sm:text-sm dark:text-[#F1E9FF]/65">
+                Newest battery, hardware, network, and utility tools ready in your browser.
+              </p>
+            </div>
+            <Link
+              to="/tools?sort=recent"
+              className="rtb-pill-shortcut inline-flex items-center gap-1 rounded-full px-4 py-1.5 text-xs font-extrabold text-[#713A24] sm:text-sm dark:text-[#F5D6A6]"
+            >
+              <span>See Newest</span>
+              <ArrowRight className="h-3.5 w-3.5" />
+            </Link>
           </div>
-          <div className="w-full md:w-72 md:shrink-0">
-            <input
-              type="search"
-              value={categoryFilter}
-              onChange={(e) => setCategoryFilter(e.target.value)}
-              placeholder="Filter categories..."
-              aria-label="Filter technology categories"
-              className="w-full rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-sm text-[#172554] placeholder:text-slate-400 focus:border-[#2563EB] focus:outline-none focus:ring-2 focus:ring-[#2563EB]/20 dark:border-slate-700 dark:bg-[#0D1E38] dark:text-white"
-            />
-          </div>
-        </div>
-
-        {filteredCategories.length > 0 ? (
-          <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-            {filteredCategories.map((cat) => (
-              <CategoryCard key={cat.slug} category={cat} />
-            ))}
-          </div>
-        ) : (
-          <div className="rounded-2xl border border-slate-200 bg-white p-8 text-center text-sm text-slate-600 dark:border-slate-800 dark:bg-[#0D1E38] dark:text-slate-300">
-            No categories matched &ldquo;{categoryFilter}&rdquo;.
-          </div>
-        )}
-      </section>
-
-      {/* 9. RECENTLY ADDED TOOLS */}
-      <section className="w-full border-y border-slate-200/80 bg-white/70 py-14 dark:border-slate-800/80 dark:bg-[#09182E]">
-        <div className="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
-          <SectionHeader
-            title="Recently Added Tools"
-            subtitle="Newest code minifiers, Web Crypto hash generators, timezone converters, and debugging utilities."
-            actionLabel="See All Recent"
-            actionTo="/tools?sort=recent"
-          />
-          <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {recentTools.map((tool) => (
-              <ToolCard key={tool.slug} tool={tool} />
+              <ToolCard key={tool.slug} tool={tool} compact />
             ))}
           </div>
+        </section>
 
-          {/* 300x250 Content Banner between sections */}
-          <div className="mt-10 flex w-full max-w-full justify-center">
+        {/* Preserved Mid-Page Content Ads */}
+        <div className="grid gap-5 lg:grid-cols-12 lg:items-start">
+          <div className="min-w-0 space-y-5 lg:col-span-8">
+            <AdsterraNativeBanner />
+            <AdsterraSmartlinkCard />
+          </div>
+          <div className="flex justify-center lg:col-span-4">
             <AdsterraBanner300x250 />
           </div>
         </div>
-      </section>
 
-      {/* 10, 11, 12. FOCUSED CATEGORY SHOWCASES (Developer, Programming, Web Dev) */}
-      <section className="mx-auto w-full max-w-7xl space-y-14 px-4 py-14 sm:px-6 lg:px-8">
-        <div>
-          <SectionHeader
-            title="Developer Tools"
-            subtitle="Inspect payloads, test regular expressions, convert Unix timestamps, and generate secure UUIDs."
-            actionLabel="All Developer Tools"
-            actionTo="/category/developer-tools"
-          />
-          <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-            {developerTools.map((tool) => (
-              <ToolCard key={tool.slug} tool={tool} />
-            ))}
-          </div>
-        </div>
-
-        <div>
-          <SectionHeader
-            title="Programming Utilities"
-            subtitle="Beautify and minify source code safely with consistent formatting and instant byte savings."
-            actionLabel="All Programming Tools"
-            actionTo="/category/programming-tools"
-          />
-          <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-            {programmingTools.map((tool) => (
-              <ToolCard key={tool.slug} tool={tool} />
-            ))}
-          </div>
-        </div>
-
-        <div>
-          <SectionHeader
-            title="Web Development Tools"
-            subtitle="Frontend utilities for HTML, CSS, JavaScript, URL percent-encoding, and WCAG color conversion."
-            actionLabel="All Web Tools"
-            actionTo="/category/web-development-utilities"
-          />
-          <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-            {webDevTools.map((tool) => (
-              <ToolCard key={tool.slug} tool={tool} />
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* RAJTOOLBOX TRUST FEATURE CARDS (Screenshot 3 Reference) */}
-      <section className="w-full border-y border-slate-200/80 bg-white/80 py-14 dark:border-slate-800/80 dark:bg-[#09182E]">
-        <div className="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
-          <SectionHeader
-            title="Why Developers Choose RajTechBox"
-            subtitle="Built on the RajToolBox philosophy: private local processing, instant native speed, and zero friction."
-          />
-          <div className="grid gap-5 md:grid-cols-3">
-            <div className="min-w-0 rounded-2xl border border-slate-200/85 bg-white p-6 shadow-sm dark:border-slate-800 dark:bg-[#0D1E38]">
-              <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-emerald-50 text-emerald-600 dark:bg-emerald-950/60 dark:text-emerald-400">
-                <ShieldCheck className="h-6 w-6" />
-              </div>
-              <h3 className="mt-5 text-lg font-bold text-[#172554] dark:text-white">
-                Privacy First: Client-Side Processing
-              </h3>
-              <p className="mt-2 text-sm leading-relaxed text-slate-600 dark:text-slate-300">
-                Your source code, JSON payloads, API strings, and checksums never touch an external
-                server. Everything executes locally inside your browser memory.
-              </p>
-            </div>
-
-            <div className="min-w-0 rounded-2xl border border-slate-200/85 bg-white p-6 shadow-sm dark:border-slate-800 dark:bg-[#0D1E38]">
-              <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-amber-50 text-amber-600 dark:bg-amber-950/50 dark:text-amber-400">
-                <Zap className="h-6 w-6" />
-              </div>
-              <h3 className="mt-5 text-lg font-bold text-[#172554] dark:text-white">
-                Zero Delays &amp; Instant Results
-              </h3>
-              <p className="mt-2 text-sm leading-relaxed text-slate-600 dark:text-slate-300">
-                No fake progress bars or artificial waiting timers. Formatting, minification, regex
-                matching, and Web Crypto hashing finish with immediate native speed.
-              </p>
-            </div>
-
-            <div className="min-w-0 rounded-2xl border border-slate-200/85 bg-white p-6 shadow-sm dark:border-slate-800 dark:bg-[#0D1E38]">
-              <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-blue-50 text-[#2563EB] dark:bg-[#13294B] dark:text-[#06B6D4]">
-                <CheckCircle2 className="h-6 w-6" />
-              </div>
-              <h3 className="mt-5 text-lg font-bold text-[#172554] dark:text-white">
-                100% Free Forever
-              </h3>
-              <p className="mt-2 text-sm leading-relaxed text-slate-600 dark:text-slate-300">
-                No mandatory subscriptions, no hidden feature lockouts, and no account walls. Just
-                dependable developer tools ready whenever you need them.
-              </p>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* 13. TECHNOLOGY GUIDES AND ARTICLES (4 Initial Draft-Ready Entries) */}
-      <section className="mx-auto w-full max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
-        <SectionHeader
-          title="Technology Guides and Articles"
-          subtitle="Structured educational guides prepared for the RajTechBox editorial library. Full articles publish once approved by the founder."
-          actionLabel="View Articles Hub"
-          actionTo="/articles"
-        />
-        <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-          {articles.map((article) => {
-            const published = isArticlePublished(article);
-            return (
-              <Link
-                key={article.slug}
-                to={`/articles/${article.slug}`}
-                className="group flex h-full w-full min-w-0 flex-col rounded-2xl border border-slate-200/85 bg-white p-5 shadow-sm transition hover:-translate-y-0.5 hover:border-[#2563EB]/45 hover:shadow-md dark:border-slate-800 dark:bg-[#0D1E38] dark:hover:border-[#06B6D4]/50"
+        {/* 9. POPULAR TOOLS */}
+        <section aria-labelledby="popular-heading">
+          <div className="mb-5 flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h2
+                id="popular-heading"
+                className="text-xl font-extrabold text-[#24183B] sm:text-2xl dark:text-white"
               >
-                <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
-                  <span className="font-semibold text-[#2563EB] dark:text-[#06B6D4]">
-                    {article.category}
-                  </span>
-                  <span className="font-semibold text-slate-400 dark:text-slate-500">
-                    {published ? article.publishedDate : 'Draft · Upcoming'}
-                  </span>
-                </div>
-                <div className="mt-3 flex h-10 w-10 items-center justify-center rounded-xl bg-violet-50 text-[#7C3AED] dark:bg-violet-950/50 dark:text-violet-300">
-                  <BookOpen className="h-5 w-5" />
-                </div>
-                <h3 className="mt-3.5 text-base font-bold leading-snug text-[#172554] transition-colors group-hover:text-[#2563EB] dark:text-white dark:group-hover:text-[#06B6D4]">
-                  {article.title}
-                </h3>
-                <p className="mt-2 line-clamp-3 text-xs leading-relaxed text-slate-600 dark:text-slate-400">
-                  {article.introduction}
-                </p>
-                <div className="mt-auto pt-4">
-                  <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#2563EB] dark:text-[#06B6D4]">
-                    <span>{published ? 'Read Article' : 'View Draft Status'}</span>
-                    <ArrowRight className="h-3.5 w-3.5" />
-                  </span>
-                </div>
-              </Link>
-            );
-          })}
-        </div>
-
-        {/* Native Banner below Technology Guides & Articles */}
-        <div className="mt-8">
-          <AdsterraNativeBanner />
-        </div>
-      </section>
-
-      {/* 14. FREQUENTLY ASKED QUESTIONS */}
-      <section className="w-full border-y border-slate-200/80 bg-white/80 py-14 dark:border-slate-800/80 dark:bg-[#09182E]">
-        <div className="mx-auto w-full max-w-4xl px-4 sm:px-6 lg:px-8">
-          <div className="mb-7 text-center">
-            <h2 className="text-2xl font-extrabold tracking-tight text-[#172554] sm:text-3xl dark:text-white">
-              Frequently Asked Questions
-            </h2>
-            <p className="mt-2 text-sm text-slate-600 sm:text-base dark:text-slate-300">
-              Quick answers about client-side security, browser compatibility, and our free tools.
-            </p>
-          </div>
-          <FaqAccordion items={HOMEPAGE_FAQS} />
-        </div>
-      </section>
-
-      {/* 15. RELATED RAJTOOLBOX NETWORK WEBSITES (Verified Links Only) */}
-      <section className="mx-auto w-full max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
-        <SectionHeader
-          title="RajToolBox Network Websites"
-          subtitle="Verified platforms operated under the RajToolBox Network founded by Raj Singh Sengar."
-        />
-        <div className="grid gap-5 md:grid-cols-2">
-          {NETWORK_WEBSITES.map((site) => (
-            <div
-              key={site.url}
-              className="flex w-full min-w-0 flex-col justify-between rounded-2xl border border-slate-200/85 bg-white p-6 shadow-sm dark:border-slate-800 dark:bg-[#0D1E38]"
-            >
-              <div className="min-w-0">
-                <div className="flex flex-wrap items-center justify-between gap-2">
-                  <h3 className="text-lg font-extrabold text-[#172554] dark:text-white">
-                    {site.name}
-                  </h3>
-                  <span className="text-xs font-semibold text-[#2563EB] dark:text-[#06B6D4]">
-                    {site.badge}
-                  </span>
-                </div>
-                <p className="mt-2 text-sm leading-relaxed text-slate-600 dark:text-slate-300">
-                  {site.description}
-                </p>
-              </div>
-              <div className="mt-5 flex flex-wrap items-center justify-between gap-2 border-t border-slate-100 pt-4 dark:border-slate-800">
-                <span className="break-all font-mono text-xs text-slate-500 dark:text-slate-400">
-                  {site.url}
-                </span>
-                {site.isCurrent ? (
-                  <Link
-                    to="/tools"
-                    className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#2563EB] hover:text-blue-700 dark:text-[#06B6D4]"
-                  >
-                    <span>Explore Tools</span>
-                    <ArrowRight className="h-4 w-4" />
-                  </Link>
-                ) : (
-                  <a
-                    href={site.url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#2563EB] hover:text-blue-700 dark:text-[#06B6D4]"
-                  >
-                    <span>Visit Website</span>
-                    <ExternalLink className="h-4 w-4" />
-                  </a>
-                )}
-              </div>
+                Popular Tools
+              </h2>
+              <p className="mt-1 text-xs font-medium text-[#24183B]/65 sm:text-sm dark:text-[#F1E9FF]/65">
+                Most-used calculators, converters, and quick tech helpers across devices.
+              </p>
             </div>
-          ))}
-        </div>
+            <Link
+              to="/tools?sort=popular"
+              className="rtb-pill-shortcut inline-flex items-center gap-1 rounded-full px-4 py-1.5 text-xs font-extrabold text-[#713A24] sm:text-sm dark:text-[#F5D6A6]"
+            >
+              <span>View Popular</span>
+              <ArrowRight className="h-3.5 w-3.5" />
+            </Link>
+          </div>
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            {popularTools.map((tool) => (
+              <ToolCard key={tool.slug} tool={tool} compact />
+            ))}
+          </div>
+        </section>
 
-        {/* Optional Clearly Labeled Sponsored Smartlink */}
-        <div className="mt-8">
-          <AdsterraSmartlinkCard />
-        </div>
-      </section>
+        {/* 10. FAQ */}
+        <section aria-labelledby="faq-heading" className="mx-auto w-full max-w-4xl">
+          <h2
+            id="faq-heading"
+            className="mb-5 text-center text-xl font-extrabold text-[#24183B] sm:text-2xl dark:text-white"
+          >
+            Frequently Asked Questions
+          </h2>
+          <FaqAccordion items={HOMEPAGE_FAQS} />
+        </section>
+      </div>
     </>
   );
 }
