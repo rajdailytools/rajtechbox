@@ -11,8 +11,8 @@ import {
   ShieldCheck,
   Trash2,
 } from 'lucide-react';
-import { Link } from 'react-router-dom';
 import type { UnifiedTool } from '../../data/catalog';
+import { COUNTRIES } from '../../data/countries';
 import { TECH_TOOL_SPEC_MAP, type TechToolSpec } from '../../data/techToolSchemas';
 import { useCountryPreference } from '../../hooks/useCountryPreference';
 import {
@@ -132,7 +132,7 @@ function ActionRow({
  * SCHEMA-DRIVEN CALCULATOR / CONVERTER / ESTIMATOR
  * ========================================================================= */
 function SchemaTechWorkspace({ spec }: { spec: TechToolSpec }) {
-  const { savedCountry } = useCountryPreference();
+  const { savedCountry, setSavedCountry } = useCountryPreference();
   const ctx = useMemo(
     () => ({
       currencySymbol: savedCountry?.currencySymbol ?? '$',
@@ -269,13 +269,25 @@ function SchemaTechWorkspace({ spec }: { spec: TechToolSpec }) {
         </div>
       ) : null}
 
-      {savedCountry && (spec.slug.includes('electricity') || spec.slug.includes('power-consumption')) && (
-        <p className="text-xs text-[#24183B]/65 dark:text-[#F1E9FF]/65">
-          Using remembered country formatting: <strong>{savedCountry.name}</strong> ({savedCountry.currencyCode}).{' '}
-          <Link to="/countries" className="font-semibold text-[#7652C8] underline dark:text-[#B99AF7]">
-            Change country
-          </Link>
-        </p>
+      {(spec.slug.includes('electricity') || spec.slug.includes('power-consumption')) && (
+        <div className="flex flex-wrap items-center gap-2 text-xs text-[#24183B]/70 dark:text-[#F1E9FF]/70">
+          <label htmlFor={`${spec.slug}-currency-pref`} className="font-semibold">
+            Currency / Region:
+          </label>
+          <select
+            id={`${spec.slug}-currency-pref`}
+            value={savedCountry?.slug ?? ''}
+            onChange={(e) => setSavedCountry(e.target.value || null)}
+            className="rounded-lg border border-[#B99AF7]/40 bg-white px-2.5 py-1 text-xs font-semibold text-[#24183B] outline-none focus:border-[#7652C8] dark:border-[#B99AF7]/30 dark:bg-[#1E1432] dark:text-[#F1E9FF]"
+          >
+            <option value="">Default (USD $)</option>
+            {COUNTRIES.map((c) => (
+              <option key={c.slug} value={c.slug}>
+                {c.name} ({c.currencyCode} {c.currencySymbol})
+              </option>
+            ))}
+          </select>
+        </div>
       )}
     </div>
   );

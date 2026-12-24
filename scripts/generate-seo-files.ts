@@ -3,7 +3,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { UNIFIED_TOOLS } from '../src/data/catalog';
 import { CATEGORIES } from '../src/data/categories';
-import { COUNTRIES } from '../src/data/countries';
+import { TECH_GUIDES } from '../src/data/guides';
 import { SITE_CONFIG, STATIC_PUBLIC_ROUTES } from '../src/data/siteConfig';
 
 interface SitemapEntry {
@@ -42,7 +42,10 @@ function buildCanonicalUrl(routePath: string): string {
     return `${base}/`;
   }
   const cleanPath = routePath.startsWith('/') ? routePath : `/${routePath}`;
-  return `${base}${cleanPath.replace(/\/+$/, '')}`;
+  if (cleanPath.endsWith('/')) {
+    return `${base}${cleanPath}`;
+  }
+  return `${base}${cleanPath}`;
 }
 
 function collectSitemapEntries(): SitemapEntry[] {
@@ -53,7 +56,7 @@ function collectSitemapEntries(): SitemapEntry[] {
     if (
       entry.loc.includes('?') ||
       entry.loc.includes('#') ||
-      /\/(admin|private|draft|test|404|saved|articles)(\/|$)/i.test(entry.loc)
+      /\/(admin|private|draft|test|404|saved|articles|countries|country)(\/|$)/i.test(entry.loc)
     ) {
       return;
     }
@@ -62,7 +65,7 @@ function collectSitemapEntries(): SitemapEntry[] {
     entries.push(entry);
   };
 
-  // 1. Homepage & verified public static routes
+  // 1. Homepage & verified public static routes (/guides/, /about/, /about-founder/, /contact/, etc.)
   for (const route of STATIC_PUBLIC_ROUTES) {
     pushUnique({
       loc: buildCanonicalUrl(route.path),
@@ -99,13 +102,12 @@ function collectSitemapEntries(): SitemapEntry[] {
     });
   }
 
-  // 4. Country pages (10 countries with trailing slash canonical matching prompt)
-  const base = SITE_CONFIG.url.replace(/\/+$/, '');
-  for (const country of COUNTRIES) {
+  // 4. Published Technology Guides
+  for (const guide of TECH_GUIDES) {
     pushUnique({
-      loc: `${base}/country/${country.slug}/`,
-      lastmod: normalizeIsoDate(SITE_CONFIG.lastUpdated, SITE_CONFIG.lastUpdated),
-      changefreq: 'weekly',
+      loc: buildCanonicalUrl(`/guides/${guide.slug}/`),
+      lastmod: normalizeIsoDate(guide.updatedDate, SITE_CONFIG.lastUpdated),
+      changefreq: 'monthly',
       priority: '0.8',
     });
   }
@@ -133,7 +135,7 @@ ${urlBlocks}
 }
 
 function renderRobotsTxt(): string {
-  return `# Robots.txt for ${SITE_CONFIG.name} (${SITE_CONFIG.parentBrand})
+  return `# Robots.txt for ${SITE_CONFIG.fullName} (${SITE_CONFIG.parentBrand})
 User-agent: *
 Allow: /
 
@@ -154,7 +156,7 @@ function main() {
   fs.writeFileSync(path.join(PUBLIC_DIR, 'sitemap.xml'), renderSitemapXml(entries), 'utf8');
   fs.writeFileSync(path.join(PUBLIC_DIR, 'robots.txt'), renderRobotsTxt(), 'utf8');
   console.log(
-    `[SEO Generator] Wrote ${entries.length} public URLs (${UNIFIED_TOOLS.length} tools, ${CATEGORIES.length} categories, ${COUNTRIES.length} countries) to public/sitemap.xml and updated public/robots.txt.`,
+    `[SEO Generator] Wrote ${entries.length} public URLs (${UNIFIED_TOOLS.length} tools, ${CATEGORIES.length} categories, ${TECH_GUIDES.length} guides) to public/sitemap.xml and updated public/robots.txt.`,
   );
 }
 

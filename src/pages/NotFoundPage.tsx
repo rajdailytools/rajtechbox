@@ -24,8 +24,8 @@ export function NotFoundPage() {
           Page Not Found
         </h1>
         <p className="mt-3 text-sm leading-relaxed text-[#24183B]/75 sm:text-base dark:text-[#F1E9FF]/75">
-          The tool, category, or country page you opened does not exist or may have moved. Search
-          our tools catalog below or return home.
+          The tool, category, or guide URL you opened does not exist or may have moved. Search our
+          catalog below or return home.
         </p>
 
         <div className="mt-7">

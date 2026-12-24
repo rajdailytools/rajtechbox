@@ -1,0 +1,228 @@
+export interface NetworkSiteEntry {
+  id: number;
+  name: string;
+  url: string | null;
+  description: string;
+  iconName: string;
+  tone: 'lavender' | 'bronze' | 'rose' | 'plum' | 'gold';
+  isCurrent?: boolean;
+  statusNote?: string;
+}
+
+/**
+ * Complete 26-site RajToolBox Network directory.
+ * Every URL is strictly verbatim from the verified project list.
+ * RajYouTubeBox has no verified URL yet, so `url` is intentionally null (never invented).
+ */
+export const RAJTOOLBOX_NETWORK_SITES: NetworkSiteEntry[] = [
+  {
+    id: 1,
+    name: 'RajDevBox',
+    url: 'https://www.rajdevbox.online/',
+    description: 'Developer utilities, coding helpers, and web engineering tools built for speed.',
+    iconName: 'Code2',
+    tone: 'lavender',
+  },
+  {
+    id: 2,
+    name: 'RajResumeBox',
+    url: 'https://www.rajresumebox.online/',
+    description: 'Practical resume building, formatting, and career document preparation tools.',
+    iconName: 'FileText',
+    tone: 'bronze',
+  },
+  {
+    id: 3,
+    name: 'RajHRBox',
+    url: 'https://www.rajhrbox.online/',
+    description: 'Human resources calculators, templates, and workplace management utilities.',
+    iconName: 'Users',
+    tone: 'plum',
+  },
+  {
+    id: 4,
+    name: 'RajStudyBox',
+    url: 'https://www.rajstudybox.online/',
+    description: 'Student-focused study planners, learning helpers, and academic tools.',
+    iconName: 'GraduationCap',
+    tone: 'lavender',
+  },
+  {
+    id: 5,
+    name: 'RajJobBox',
+    url: 'https://www.rajjobbox.online/',
+    description: 'Job search helpers, application trackers, and employment readiness utilities.',
+    iconName: 'Briefcase',
+    tone: 'bronze',
+  },
+  {
+    id: 6,
+    name: 'RajBusinessBox',
+    url: 'https://www.rajbusinessbox.online/',
+    description: 'Small business calculators, planning utilities, and everyday operations tools.',
+    iconName: 'Building2',
+    tone: 'gold',
+  },
+  {
+    id: 7,
+    name: 'RajFitBox',
+    url: 'https://www.rajfitbox.online/',
+    description: 'Fitness calculators, wellness trackers, and daily health measurement tools.',
+    iconName: 'HeartPulse',
+    tone: 'rose',
+  },
+  {
+    id: 8,
+    name: 'RajSpeedBox',
+    url: 'https://www.rajspeedbox.online/',
+    description: 'Internet speed, bandwidth, and quick performance testing utilities.',
+    iconName: 'Gauge',
+    tone: 'lavender',
+  },
+  {
+    id: 9,
+    name: 'RajShippingBox',
+    url: 'https://www.rajshippingbox.online/',
+    description: 'Shipping, parcel weight, logistics, and delivery estimation calculators.',
+    iconName: 'Package',
+    tone: 'bronze',
+  },
+  {
+    id: 10,
+    name: 'RajSocialBox',
+    url: 'https://www.rajsocialbox.online/',
+    description: 'Social media formatting, creator workflow, and engagement utilities.',
+    iconName: 'Share2',
+    tone: 'plum',
+  },
+  {
+    id: 11,
+    name: 'RajVideoBox',
+    url: 'https://www.rajvideobox.online/',
+    description: 'Video production calculators, sizing helpers, and creator tools.',
+    iconName: 'Video',
+    tone: 'rose',
+  },
+  {
+    id: 12,
+    name: 'RajMusicBox',
+    url: 'https://www.rajmusicbox.online/',
+    description: 'Audio, music sizing, and sound-focused online utilities.',
+    iconName: 'Music',
+    tone: 'lavender',
+  },
+  {
+    id: 13,
+    name: 'RajYouTubeBox',
+    url: null,
+    description: 'Part of the RajToolBox Network focused on YouTube creator utilities.',
+    iconName: 'PlaySquare',
+    tone: 'bronze',
+    statusNote: 'Verified URL pending',
+  },
+  {
+    id: 14,
+    name: 'RajSolarBox',
+    url: 'https://www.rajsolarbox.online/',
+    description: 'Solar panel, energy output, and renewable power estimation calculators.',
+    iconName: 'Sun',
+    tone: 'gold',
+  },
+  {
+    id: 15,
+    name: 'RajTravelBox',
+    url: 'https://www.rajtravelbox.online/',
+    description: 'Travel planning helpers, trip calculators, and practical journey utilities.',
+    iconName: 'Plane',
+    tone: 'lavender',
+  },
+  {
+    id: 16,
+    name: 'RajClimateBox',
+    url: 'https://www.rajclimatebox.online/',
+    description: 'Climate, weather unit, and environmental awareness tools.',
+    iconName: 'CloudSun',
+    tone: 'plum',
+  },
+  {
+    id: 17,
+    name: 'RajAgriBox',
+    url: 'http://rajagribox.online/',
+    description: 'Agricultural calculators, farm planning utilities, and rural tech helpers.',
+    iconName: 'Sprout',
+    tone: 'bronze',
+  },
+  {
+    id: 18,
+    name: 'RajInvestBox',
+    url: 'http://rajinvestbox.online/',
+    description: 'Personal finance, investment return, and compound planning calculators.',
+    iconName: 'TrendingUp',
+    tone: 'gold',
+  },
+  {
+    id: 19,
+    name: 'RajTechBox',
+    url: 'https://www.rajtechbox.online/',
+    description: 'Phone, laptop, calculator, converter, storage, network, battery, and tech guide platform.',
+    iconName: 'Cpu',
+    tone: 'lavender',
+    isCurrent: true,
+  },
+  {
+    id: 20,
+    name: 'RajFashionBox',
+    url: 'https://rajfashionbox.online/',
+    description: 'Sizing helpers, wardrobe planning, and style utility tools.',
+    iconName: 'Shirt',
+    tone: 'rose',
+  },
+  {
+    id: 21,
+    name: 'RajPropertyBox',
+    url: 'https://www.rajpropertybox.online/',
+    description: 'Real estate area converters, property calculators, and housing tools.',
+    iconName: 'Home',
+    tone: 'bronze',
+  },
+  {
+    id: 22,
+    name: 'RajPetBox',
+    url: 'https://rajpetbox.online/',
+    description: 'Pet care calculators, feeding estimates, and daily pet-owner helpers.',
+    iconName: 'PawPrint',
+    tone: 'plum',
+  },
+  {
+    id: 23,
+    name: 'RajPrintBox',
+    url: 'http://rajprintbox.online/',
+    description: 'Print sizing, DPI, paper layout, and publishing calculation tools.',
+    iconName: 'Printer',
+    tone: 'lavender',
+  },
+  {
+    id: 24,
+    name: 'RajLanguageBox',
+    url: 'https://www.rajlanguagebox.online/',
+    description: 'Language learning, text processing, and writing utility tools.',
+    iconName: 'Languages',
+    tone: 'rose',
+  },
+  {
+    id: 25,
+    name: 'RajMathBox',
+    url: 'https://www.rajmathbox.online/',
+    description: 'Mathematics calculators, equation tools, and learning utilities.',
+    iconName: 'Sigma',
+    tone: 'gold',
+  },
+  {
+    id: 26,
+    name: 'RajParentBox',
+    url: 'https://rajparentbox.online/',
+    description: 'Helpful calculators, planners, and everyday digital tools for parents.',
+    iconName: 'HeartHandshake',
+    tone: 'bronze',
+  },
+];

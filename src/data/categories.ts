@@ -42,7 +42,8 @@ export type CategoryIconName =
   | 'Network'
   | 'Thermometer'
   | 'Percent'
-  | 'Plug';
+  | 'Plug'
+  | 'Layers';
 
 export interface ToolCategory {
   slug: string;

@@ -2,9 +2,9 @@ import { useMemo } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import {
   ArrowRight,
+  BookOpen,
   Check,
   Cloud,
-  Globe2,
   Laptop,
   Layers,
   ShieldCheck,
@@ -13,9 +13,9 @@ import {
 } from 'lucide-react';
 import { CategoryCarousel } from '../components/CategoryCarousel';
 import { CircularMedallion } from '../components/CircularMedallion';
-import { CountryFlag } from '../components/CountryFlag';
 import { FaqAccordion } from '../components/FaqAccordion';
 import { HeroIllustration } from '../components/HeroIllustration';
+import { NetworkGrid } from '../components/NetworkGrid';
 import { SearchBar } from '../components/SearchBar';
 import { SeoHead } from '../components/SeoHead';
 import { ToolCard } from '../components/ToolCard';
@@ -28,13 +28,13 @@ import {
   AdsterraSmartlinkCard,
 } from '../components/ads/AdsterraUnits';
 import {
-  COUNTRIES,
+  getAllGuides,
   getCategoriesWithCounts,
+  getGuideReadingMinutes,
   getPublishedTools,
   HOMEPAGE_FAQS,
   SITE_CONFIG,
 } from '../data';
-import { useCountryPreference } from '../hooks/useCountryPreference';
 
 const SECONDARY_SHORTCUTS = [
   { label: 'Phone Tools', to: '/category/phone-tools', iconName: 'Smartphone', tone: 'lavender' as const },
@@ -55,10 +55,11 @@ const HERO_CHECKLIST = [
 
 export function HomePage() {
   const navigate = useNavigate();
-  const { savedCountry } = useCountryPreference();
 
   const allTools = useMemo(() => getPublishedTools(), []);
   const categories = useMemo(() => getCategoriesWithCounts(), []);
+  const allGuides = useMemo(() => getAllGuides(), []);
+  const featuredGuides = useMemo(() => allGuides.slice(0, 6), [allGuides]);
 
   const featuredTools = useMemo(() => allTools.filter((t) => t.featured).slice(0, 8), [allTools]);
   const popularTools = useMemo(() => allTools.filter((t) => t.popular).slice(0, 8), [allTools]);
@@ -137,21 +138,6 @@ export function HomePage() {
                   <ArrowRight className="h-4 w-4 sm:h-5 sm:w-5" />
                 </Link>
               </div>
-
-              {savedCountry && (
-                <div className="mt-3 flex items-center justify-center lg:justify-start">
-                  <Link
-                    to={`/country/${savedCountry.slug}/`}
-                    className="inline-flex items-center gap-2 rounded-full border border-[#7652C8]/20 bg-white/85 px-3 py-1 text-xs font-bold text-[#24183B] shadow-xs transition hover:border-[#A65A2E] dark:border-[#B99AF7]/25 dark:bg-[#1E1433]/90 dark:text-white"
-                  >
-                    <CountryFlag code={savedCountry.code} className="h-3.5 w-5 rounded-[2px]" />
-                    <span>
-                      Saved region: {savedCountry.name} ({savedCountry.currencyCode}, °
-                      {savedCountry.temperatureUnit})
-                    </span>
-                  </Link>
-                </div>
-              )}
             </div>
 
             {/* Center 3D Devices Showcase */}
@@ -231,43 +217,46 @@ export function HomePage() {
           <CategoryCarousel categories={categories} />
         </section>
 
-        {/* 4. EXPLORE TECH TOOLS BY COUNTRY (10 countries visible) */}
-        <section aria-labelledby="countries-heading" className="w-full min-w-0">
+        {/* 4. TECHNOLOGY GUIDES PREVIEW (Replaces standalone Countries directory) */}
+        <section aria-labelledby="guides-heading" className="w-full min-w-0">
           <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
             <h2
-              id="countries-heading"
+              id="guides-heading"
               className="flex items-center gap-2.5 text-xl font-extrabold text-[#24183B] sm:text-2xl dark:text-white"
             >
               <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-[#B99AF7] to-[#7652C8] text-white shadow-sm">
-                <Globe2 className="h-4 w-4" />
+                <BookOpen className="h-4 w-4" />
               </span>
-              <span>Explore Tech Tools by Country</span>
+              <span>Technology Guides</span>
             </h2>
             <Link
-              to="/countries"
+              to="/guides/"
               className="rtb-pill-shortcut inline-flex items-center gap-1 rounded-full px-4 py-1.5 text-xs font-extrabold text-[#713A24] transition hover:border-[#A65A2E]/60 sm:text-sm dark:text-[#F5D6A6]"
             >
-              <span>View All</span>
+              <span>View All {allGuides.length} Guides</span>
               <ArrowRight className="h-3.5 w-3.5" />
             </Link>
           </div>
 
-          <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-5 lg:grid-cols-10">
-            {COUNTRIES.map((country) => (
+          <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-2 lg:grid-cols-3">
+            {featuredGuides.map((guide) => (
               <Link
-                key={country.slug}
-                to={`/country/${country.slug}/`}
-                className={`rtb-card group flex flex-col items-center justify-center rounded-2xl px-2 py-3 text-center transition hover:-translate-y-0.5 hover:border-[#7652C8]/45 ${
-                  savedCountry?.slug === country.slug ? 'ring-2 ring-[#A65A2E]' : ''
-                }`}
+                key={guide.slug}
+                to={`/guides/${guide.slug}/`}
+                className="rtb-card group flex items-center gap-3.5 rounded-2xl p-4 transition hover:-translate-y-0.5 hover:border-[#7652C8]/45"
               >
-                <CountryFlag
-                  code={country.code}
-                  className="h-7 w-10 transition-transform duration-200 group-hover:scale-110"
-                />
-                <span className="mt-2 text-xs font-extrabold text-[#24183B] dark:text-white">
-                  {country.name}
-                </span>
+                <CircularMedallion iconName={guide.iconName} tone={guide.tone} size="md" />
+                <div className="min-w-0 flex-1">
+                  <div className="text-[11px] font-bold text-[#A65A2E] dark:text-[#F5D6A6]">
+                    {guide.category} · {getGuideReadingMinutes(guide)} min read
+                  </div>
+                  <h3 className="mt-0.5 truncate text-sm font-extrabold text-[#24183B] group-hover:text-[#7652C8] dark:text-white dark:group-hover:text-[#F5D6A6]">
+                    {guide.title}
+                  </h3>
+                  <p className="mt-0.5 line-clamp-1 text-xs text-[#24183B]/70 dark:text-[#F1E9FF]/70">
+                    {guide.summary}
+                  </p>
+                </div>
               </Link>
             ))}
           </div>
@@ -395,11 +384,11 @@ export function HomePage() {
                 <Users className="h-5 w-5" />
               </span>
               <div className="min-w-0">
-                <div className="text-sm font-extrabold text-[#24183B] dark:text-white">
-                  Global Access
+                <div className="text-sm font-extrabold text-[#24183B] tabular-nums dark:text-white">
+                  {allGuides.length} Guides
                 </div>
                 <div className="text-[11px] font-semibold text-[#24183B]/65 dark:text-[#F1E9FF]/65">
-                  10 Country Views
+                  Original Tech Help
                 </div>
               </div>
             </div>
@@ -525,7 +514,10 @@ export function HomePage() {
           </div>
         </section>
 
-        {/* 10. FAQ */}
+        {/* 10. EXPLORE THE RAJTOOLBOX NETWORK (All 26 Websites) */}
+        <NetworkGrid id="network" />
+
+        {/* 11. FAQ */}
         <section aria-labelledby="faq-heading" className="mx-auto w-full max-w-4xl">
           <h2
             id="faq-heading"

@@ -150,7 +150,9 @@ export function Header() {
 
             <div className="mt-4 flex-1 space-y-1 overflow-y-auto pr-1 pb-24">
               {DRAWER_NAVIGATION.map((item) => {
-                const isActive = pathname === item.to;
+                const normPath = pathname.replace(/\/+$/, '') || '/';
+                const normTo = item.to.replace(/\/+$/, '') || '/';
+                const isActive = normPath === normTo;
                 return (
                   <Link
                     key={item.to}

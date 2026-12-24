@@ -5,7 +5,9 @@ interface SeoHeadProps {
   title: string;
   description: string;
   path: string;
-  type?: 'website' | 'article';
+  type?: 'website' | 'article' | 'profile';
+  image?: string;
+  imageAlt?: string;
   noindex?: boolean;
   structuredData?: Record<string, unknown> | Array<Record<string, unknown>>;
 }
@@ -35,12 +37,19 @@ export function SeoHead({
   description,
   path,
   type = 'website',
+  image,
+  imageAlt,
   noindex = false,
   structuredData,
 }: SeoHeadProps) {
   useEffect(() => {
     const normalizedPath = path.startsWith('/') ? path : `/${path}`;
     const canonicalUrl = `${SITE_CONFIG.url}${normalizedPath === '/' ? '/' : normalizedPath}`;
+    const absoluteImage = image
+      ? image.startsWith('http')
+        ? image
+        : `${SITE_CONFIG.url}${image.startsWith('/') ? image : `/${image}`}`
+      : undefined;
 
     document.title = title;
     upsertCanonical(canonicalUrl);
@@ -58,6 +67,15 @@ export function SeoHead({
     upsertMeta('name', 'twitter:title', title);
     upsertMeta('name', 'twitter:description', description);
 
+    if (absoluteImage) {
+      upsertMeta('property', 'og:image', absoluteImage);
+      upsertMeta('name', 'twitter:image', absoluteImage);
+      if (imageAlt) {
+        upsertMeta('property', 'og:image:alt', imageAlt);
+        upsertMeta('name', 'twitter:image:alt', imageAlt);
+      }
+    }
+
     // Manage page-level JSON-LD script tags cleanly
     const existingScripts = document.head.querySelectorAll('script[data-rajtechbox-ld="true"]');
     existingScripts.forEach((node) => node.remove());
@@ -72,7 +90,7 @@ export function SeoHead({
         document.head.appendChild(script);
       });
     }
-  }, [title, description, path, type, noindex, structuredData]);
+  }, [title, description, path, type, image, imageAlt, noindex, structuredData]);
 
   return null;
 }

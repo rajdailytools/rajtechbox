@@ -6,11 +6,21 @@ import { Footer } from './Footer';
 import { Header } from './Header';
 
 export function Layout() {
-  const { pathname } = useLocation();
+  const { pathname, hash } = useLocation();
 
   useEffect(() => {
+    if (hash) {
+      const targetId = hash.slice(1);
+      requestAnimationFrame(() => {
+        const el = document.getElementById(targetId);
+        if (el) {
+          el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      });
+      return;
+    }
     window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior });
-  }, [pathname]);
+  }, [pathname, hash]);
 
   return (
     <div className="flex min-h-screen w-full max-w-full flex-col overflow-x-clip bg-[#FAF7FF] pb-24 text-[#24183B] sm:pb-28 dark:bg-[#160E26] dark:text-[#F1E9FF]">

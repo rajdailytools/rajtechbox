@@ -1,11 +1,12 @@
 import { UNIFIED_TOOLS, type UnifiedTool } from './catalog';
 import { CATEGORIES, type ToolCategory } from './categories';
-import { COUNTRIES } from './countries';
+import { TECH_GUIDES, type TechGuide } from './guides';
 
 export * from './siteConfig';
 export * from './categories';
-export * from './countries';
 export * from './catalog';
+export * from './guides';
+export * from './networkSites';
 export type { ToolDefinition, ToolSlug } from './tools';
 
 export function getPublishedTools(): UnifiedTool[] {
@@ -54,14 +55,14 @@ export function getToolsBySlugs(slugs: string[]): UnifiedTool[] {
 export function searchCatalog(query: string): {
   tools: UnifiedTool[];
   categories: Array<ToolCategory & { toolCount: number }>;
-  countries: typeof COUNTRIES;
+  guides: TechGuide[];
 } {
   const q = query.trim().toLowerCase();
   if (!q) {
     return {
       tools: getPublishedTools(),
       categories: getCategoriesWithCounts(),
-      countries: COUNTRIES,
+      guides: TECH_GUIDES,
     };
   }
   const tokens = q.split(/\s+/).filter(Boolean);
@@ -86,10 +87,10 @@ export function searchCatalog(query: string): {
     return tokens.every((t) => haystack.includes(t));
   });
 
-  const countries = COUNTRIES.filter((c) => {
-    const haystack = `${c.name} ${c.code} ${c.currencyCode} ${c.description}`.toLowerCase();
+  const guides = TECH_GUIDES.filter((g) => {
+    const haystack = `${g.title} ${g.category} ${g.summary} ${g.introduction}`.toLowerCase();
     return tokens.every((t) => haystack.includes(t));
   });
 
-  return { tools, categories, countries };
+  return { tools, categories, guides };
 }

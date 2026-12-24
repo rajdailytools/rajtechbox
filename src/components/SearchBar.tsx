@@ -1,9 +1,8 @@
 import { useEffect, useId, useMemo, useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { Clock, Globe2, Layers, Search, SlidersHorizontal, X } from 'lucide-react';
+import { BookOpen, Clock, Layers, Search, SlidersHorizontal, X } from 'lucide-react';
 import { searchCatalog } from '../data';
 import { CircularMedallion } from './CircularMedallion';
-import { CountryFlag } from './CountryFlag';
 
 const HISTORY_KEY = 'rajtechbox-search-history';
 const MAX_HISTORY = 5;
@@ -13,9 +12,9 @@ const SUGGESTED_SEARCHES = [
   'MB to GB',
   'Subnet',
   'Password',
-  'Screen PPI',
+  'SSD vs HDD',
+  'DNS',
   'JSON Formatter',
-  'Download Time',
 ];
 
 function readHistory(): string[] {
@@ -67,7 +66,7 @@ interface SearchBarProps {
 }
 
 export function SearchBar({
-  placeholder = 'Search tech tools, calculators or categories...',
+  placeholder = 'Search tech tools, guides or categories...',
   autoFocus = false,
   onSelect,
   onOpenFilters,
@@ -99,7 +98,7 @@ export function SearchBar({
   const results = useMemo(() => searchCatalog(query), [query]);
   const hasQuery = query.trim().length > 0;
   const totalCount =
-    results.tools.length + results.categories.length + results.countries.length;
+    results.tools.length + results.categories.length + results.guides.length;
 
   const commitSearch = (term: string) => {
     const clean = term.trim();
@@ -116,7 +115,7 @@ export function SearchBar({
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    if (hasQuery && results.tools.length === 1 && results.categories.length === 0 && results.countries.length === 0) {
+    if (hasQuery && results.tools.length === 1 && results.categories.length === 0 && results.guides.length === 0) {
       saveHistory(query.trim());
       setHistory(readHistory());
       navigate(`/tools/${results.tools[0].slug}`);
@@ -168,7 +167,7 @@ export function SearchBar({
               setOpen(true);
             }}
             placeholder={placeholder}
-            aria-label="Search tech tools, calculators, or categories"
+            aria-label="Search tech tools, guides, or categories"
             aria-expanded={open}
             aria-controls={open ? listId : undefined}
             className="w-full min-w-0 rounded-full bg-transparent py-3 pl-11 pr-10 text-sm font-medium text-[#24183B] placeholder:text-[#24183B]/45 focus:outline-none sm:py-3.5 sm:pl-12 sm:text-[15px] dark:text-white dark:placeholder:text-[#F1E9FF]/45"
@@ -277,7 +276,7 @@ export function SearchBar({
                 No matches for &ldquo;{query}&rdquo;
               </p>
               <p className="mt-1 text-xs text-[#24183B]/65 dark:text-[#F1E9FF]/65">
-                Try searching by task like &ldquo;QR&rdquo;, &ldquo;battery&rdquo;, &ldquo;subnet&rdquo;, &ldquo;MB&rdquo;, or &ldquo;JSON&rdquo;.
+                Try searching for &ldquo;QR&rdquo;, &ldquo;battery&rdquo;, &ldquo;DNS&rdquo;, &ldquo;SSD&rdquo;, or &ldquo;JSON&rdquo;.
               </p>
               <button
                 type="button"
@@ -298,7 +297,7 @@ export function SearchBar({
                   onClick={() => commitSearch(query)}
                   className="font-bold text-[#A65A2E] hover:underline dark:text-[#F5D6A6]"
                 >
-                  View all matching →
+                  View matching tools →
                 </button>
               </div>
 
@@ -330,6 +329,36 @@ export function SearchBar({
                 </div>
               )}
 
+              {results.guides.length > 0 && (
+                <div>
+                  <div className="px-2 pb-1.5 text-[11px] font-bold uppercase tracking-wider text-[#24183B]/50 dark:text-[#F1E9FF]/50">
+                    Technology Guides ({results.guides.length})
+                  </div>
+                  <div className="space-y-1">
+                    {results.guides.slice(0, 4).map((guide) => (
+                      <button
+                        key={guide.slug}
+                        type="button"
+                        onClick={() => handleNavigate(`/guides/${guide.slug}/`, guide.title)}
+                        className="flex w-full items-center gap-3 rounded-2xl px-2.5 py-2 text-left transition hover:bg-[#F1E9FF]/75 dark:hover:bg-[#2A1D42]"
+                      >
+                        <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#FFF3DF] text-[#A65A2E] dark:bg-[#3A2218] dark:text-[#F5D6A6]">
+                          <BookOpen className="h-4 w-4" />
+                        </span>
+                        <div className="min-w-0 flex-1">
+                          <div className="truncate text-sm font-bold text-[#24183B] dark:text-white">
+                            {guide.title}
+                          </div>
+                          <div className="truncate text-xs text-[#24183B]/65 dark:text-[#F1E9FF]/65">
+                            Guide · {guide.category}
+                          </div>
+                        </div>
+                      </button>
+                    ))}
+                  </div>
+                </div>
+              )}
+
               {results.categories.length > 0 && (
                 <div>
                   <div className="px-2 pb-1.5 text-[11px] font-bold uppercase tracking-wider text-[#24183B]/50 dark:text-[#F1E9FF]/50">
@@ -352,35 +381,6 @@ export function SearchBar({
                           </div>
                           <div className="text-xs font-semibold text-[#A65A2E] dark:text-[#F5D6A6]">
                             {cat.toolCount} {cat.toolCount === 1 ? 'Tool' : 'Tools'}
-                          </div>
-                        </div>
-                      </button>
-                    ))}
-                  </div>
-                </div>
-              )}
-
-              {results.countries.length > 0 && (
-                <div>
-                  <div className="px-2 pb-1.5 text-[11px] font-bold uppercase tracking-wider text-[#24183B]/50 dark:text-[#F1E9FF]/50">
-                    Countries ({results.countries.length})
-                  </div>
-                  <div className="space-y-1">
-                    {results.countries.slice(0, 3).map((country) => (
-                      <button
-                        key={country.slug}
-                        type="button"
-                        onClick={() => handleNavigate(`/country/${country.slug}/`, country.name)}
-                        className="flex w-full items-center gap-3 rounded-2xl px-2.5 py-2 text-left transition hover:bg-[#F1E9FF]/75 dark:hover:bg-[#2A1D42]"
-                      >
-                        <CountryFlag code={country.code} className="h-5 w-7 rounded-sm" />
-                        <div className="min-w-0 flex-1">
-                          <div className="flex items-center gap-1.5 truncate text-sm font-bold text-[#24183B] dark:text-white">
-                            <span>{country.name}</span>
-                            <Globe2 className="h-3.5 w-3.5 text-[#7652C8]" />
-                          </div>
-                          <div className="text-xs text-[#24183B]/65 dark:text-[#F1E9FF]/65">
-                            {country.currencyCode} ({country.currencySymbol}) · °{country.temperatureUnit}
                           </div>
                         </div>
                       </button>

@@ -1,49 +1,29 @@
 export const SITE_CONFIG = {
-  name: 'RajTechBox.online',
+  name: 'RajTechBox',
+  fullName: 'RajTechBox.online',
   shortName: 'RajTechBox',
   brandPrefix: 'Raj',
   brandMiddle: 'Tech',
   brandSuffix: 'Box',
   brandAccent: 'TechBox',
   subtitle: 'ALL-IN-ONE TECHNOLOGY TOOLS PLATFORM',
-  url: 'https://rajtechbox.online',
+  url: 'https://www.rajtechbox.online',
   tagline: 'Smart Tech Tools for Everyday Digital Needs.',
   heroBadge: 'ALL-IN-ONE',
   heroHeadlineMain: 'Smart Tech Tools',
   heroHeadlineAccent: 'Platform',
   heroDescription:
-    'Online calculators, device tools, converters, file utilities and useful tech tools for phone, laptop and everyday digital needs.',
+    'Online calculators, device tools, converters, file utilities, tech guides and everyday digital tools for phone, laptop and web users.',
   founder: 'Raj Singh Sengar',
+  founderQualification: 'B.Sc. Physics',
+  founderRole: 'Founder of RajToolBox Network',
+  founderPhoto: '/assets/aistudio/1798105788942_f4e31304.jpg',
   parentBrand: 'RajToolBox Network',
-  contactEmail: 'rajtoolboxofficial@gmail.com',
-  lastUpdated: '2026-12-22',
+  parentUrl: 'https://www.rajtoolbox.com/',
+  contactEmail: 'rajdailytools@gmail.com',
+  copyrightText: '© 2026 RajTechBox. Part of RajToolBox Network. All Rights Reserved.',
+  lastUpdated: '2026-12-24',
 } as const;
-
-export interface NetworkWebsite {
-  name: string;
-  url: string;
-  description: string;
-  badge: string;
-  isCurrent?: boolean;
-}
-
-export const NETWORK_WEBSITES: NetworkWebsite[] = [
-  {
-    name: 'RajTechBox.online',
-    url: 'https://rajtechbox.online/',
-    description:
-      'Dedicated technology tools platform featuring phone, laptop, calculator, converter, storage, network, battery, and code utilities running directly in your browser.',
-    badge: 'Current Platform',
-    isCurrent: true,
-  },
-  {
-    name: 'RajToolBox.com',
-    url: 'https://rajtoolbox.com/',
-    description:
-      'Parent multi-category browser utilities hub offering everyday digital tools, file utilities, and productivity helpers.',
-    badge: 'Parent Network Hub',
-  },
-];
 
 export interface PublicPageRoute {
   path: string;
@@ -54,15 +34,16 @@ export interface PublicPageRoute {
 }
 
 export const STATIC_PUBLIC_ROUTES: PublicPageRoute[] = [
-  { path: '/', title: 'Home', lastMod: '2026-12-22', changeFreq: 'daily', priority: '1.0' },
-  { path: '/tools', title: 'All Tech Tools', lastMod: '2026-12-22', changeFreq: 'daily', priority: '0.9' },
-  { path: '/categories', title: 'Categories', lastMod: '2026-12-22', changeFreq: 'weekly', priority: '0.9' },
-  { path: '/countries', title: 'Countries', lastMod: '2026-12-22', changeFreq: 'weekly', priority: '0.8' },
-  { path: '/about', title: 'About Us', lastMod: '2026-12-22', changeFreq: 'monthly', priority: '0.6' },
-  { path: '/contact', title: 'Contact Us', lastMod: '2026-12-22', changeFreq: 'monthly', priority: '0.6' },
-  { path: '/privacy-policy', title: 'Privacy Policy', lastMod: '2026-12-22', changeFreq: 'monthly', priority: '0.4' },
-  { path: '/terms-and-conditions', title: 'Terms and Conditions', lastMod: '2026-12-22', changeFreq: 'monthly', priority: '0.4' },
-  { path: '/disclaimer', title: 'Disclaimer', lastMod: '2026-12-22', changeFreq: 'monthly', priority: '0.4' },
+  { path: '/', title: 'Home', lastMod: '2026-12-24', changeFreq: 'daily', priority: '1.0' },
+  { path: '/tools', title: 'All Tech Tools', lastMod: '2026-12-24', changeFreq: 'daily', priority: '0.9' },
+  { path: '/categories', title: 'Categories', lastMod: '2026-12-24', changeFreq: 'weekly', priority: '0.9' },
+  { path: '/guides/', title: 'Technology Guides', lastMod: '2026-12-24', changeFreq: 'weekly', priority: '0.9' },
+  { path: '/about/', title: 'About RajTechBox', lastMod: '2026-12-24', changeFreq: 'monthly', priority: '0.7' },
+  { path: '/about-founder/', title: 'About Founder — Raj Singh Sengar', lastMod: '2026-12-24', changeFreq: 'monthly', priority: '0.8' },
+  { path: '/contact/', title: 'Contact Us', lastMod: '2026-12-24', changeFreq: 'monthly', priority: '0.6' },
+  { path: '/privacy-policy', title: 'Privacy Policy', lastMod: '2026-12-24', changeFreq: 'monthly', priority: '0.4' },
+  { path: '/terms-and-conditions', title: 'Terms and Conditions', lastMod: '2026-12-24', changeFreq: 'monthly', priority: '0.4' },
+  { path: '/disclaimer', title: 'Disclaimer', lastMod: '2026-12-24', changeFreq: 'monthly', priority: '0.4' },
 ];
 
 export interface QuickCategoryShortcut {
@@ -92,25 +73,26 @@ export interface NavItem {
 
 export const DRAWER_NAVIGATION: NavItem[] = [
   { label: 'Home', to: '/' },
-  { label: 'All Tech Tools', to: '/tools' },
-  { label: 'All Categories', to: '/categories' },
-  { label: 'Browse by Country', to: '/countries' },
+  { label: 'Tools', to: '/tools' },
+  { label: 'Categories', to: '/categories' },
+  { label: 'Guides', to: '/guides/' },
+  { label: 'About', to: '/about/' },
   { label: 'Saved Tools', to: '/saved' },
+  { label: 'About Founder', to: '/about-founder/' },
+  { label: 'Contact Us', to: '/contact/' },
   { label: 'Phone Tools', to: '/category/phone-tools' },
   { label: 'Laptop Tools', to: '/category/laptop-tools' },
   { label: 'Calculator Tools', to: '/category/calculator-tools' },
   { label: 'Converter Tools', to: '/category/converter-tools' },
   { label: 'Network & Internet Tools', to: '/category/network-internet-tools' },
   { label: 'Battery Tools', to: '/category/battery-tools' },
-  { label: 'About Us', to: '/about' },
-  { label: 'Contact Us', to: '/contact' },
 ];
 
 export const HOMEPAGE_FAQS = [
   {
-    question: 'Are all tools on RajTechBox free to use?',
+    question: 'Are all tools and guides on RajTechBox free to use?',
     answer:
-      'Yes. Every calculator, converter, device utility, network tool, battery estimator, and code utility on RajTechBox.online is completely free with no account required.',
+      'Yes. Every calculator, converter, device utility, network tool, battery estimator, code utility, and educational technology guide on RajTechBox is completely free with no account required.',
   },
   {
     question: 'Do my inputs or files get uploaded to any server?',
@@ -128,9 +110,9 @@ export const HOMEPAGE_FAQS = [
       'No. Because RajTechBox runs strictly in the browser without external paid GeoIP APIs, the IP Address Information Tool validates and inspects IPv4/IPv6 addresses offline—reporting address class, private/public RFC scope, binary, hex, and decimal forms.',
   },
   {
-    question: 'How do Country pages and Remember My Country work?',
+    question: 'What is RajTechBox and who founded it?',
     answer:
-      'Selecting a country lets you browse tools with familiar currency symbols (like INR, USD, GBP, EUR, AED, SGD, JPY) and preferred temperature units. Choosing Remember My Country stores your preference locally in your browser without automatic location redirects.',
+      'RajTechBox is part of the RajToolBox Network (rajtoolbox.com), founded by Raj Singh Sengar (B.Sc. Physics). It brings together practical browser tools and educational technology guides in one responsive platform.',
   },
   {
     question: 'Can I save my favourite tools for quick access?',

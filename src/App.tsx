@@ -1,10 +1,11 @@
 import { BrowserRouter, Route, Routes } from 'react-router-dom';
 import { Layout } from './components/Layout';
+import { AboutFounderPage } from './pages/AboutFounderPage';
 import { AllToolsPage } from './pages/AllToolsPage';
 import { CategoriesPage } from './pages/CategoriesPage';
 import { CategoryPage } from './pages/CategoryPage';
-import { CountriesPage } from './pages/CountriesPage';
-import { CountryDetailPage } from './pages/CountryDetailPage';
+import { GuideDetailPage } from './pages/GuideDetailPage';
+import { GuidesPage } from './pages/GuidesPage';
 import { HomePage } from './pages/HomePage';
 import { NotFoundPage } from './pages/NotFoundPage';
 import { SavedPage } from './pages/SavedPage';
@@ -27,10 +28,11 @@ export default function App() {
           <Route path="/tools/:slug" element={<ToolDetailPage />} />
           <Route path="/categories" element={<CategoriesPage />} />
           <Route path="/category/:slug" element={<CategoryPage />} />
-          <Route path="/countries" element={<CountriesPage />} />
-          <Route path="/country/:slug" element={<CountryDetailPage />} />
-          <Route path="/saved" element={<SavedPage />} />
+          <Route path="/guides" element={<GuidesPage />} />
+          <Route path="/guides/:slug" element={<GuideDetailPage />} />
           <Route path="/about" element={<AboutPage />} />
+          <Route path="/about-founder" element={<AboutFounderPage />} />
+          <Route path="/saved" element={<SavedPage />} />
           <Route path="/contact" element={<ContactPage />} />
           <Route path="/privacy-policy" element={<PrivacyPolicyPage />} />
           <Route path="/terms-and-conditions" element={<TermsPage />} />
